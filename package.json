@@ -5,8 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "PORT=5050 next start",
-    "start:prod": "PORT=5050 next start",
+    "start": "next start",
     "lint": "eslint"
   },
   "dependencies": {
