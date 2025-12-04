@@ -3,7 +3,6 @@
 import React from "react";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
-import Footer from "../../components/Footer";
 
 export default function PrivacyPolicy() {
   return (

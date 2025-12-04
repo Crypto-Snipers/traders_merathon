@@ -1,5 +1,6 @@
 "use client";
 import Image from "next/image";
+import Link from "next/link";
 import React, { useState, useEffect } from 'react';
 import { Menu, X, ArrowRight, TrendingUp, BookOpen, Users, Award, DollarSign, Mail, Phone, MapPin, Clock, HousePlus } from 'lucide-react';
 import YashSirImg from "./assets/yash_sir_profile.jpg";
@@ -1039,8 +1040,8 @@ export default function TradersMarathon() {
             <div className="flex flex-col md:flex-row justify-between items-center gap-4">
               <p className="text-gray-500 text-sm">© 2024 Trade Cartel. All rights reserved.</p>
               <div className="flex gap-6 text-sm text-gray-500">
-                <button className="hover:text-green-500 transition-colors">Privacy Policy</button>
-                <button className="hover:text-green-500 transition-colors">Terms of Service</button>
+                <Link href="/privacy-policy" className="hover:text-green-500 transition-colors">Privacy Policy</Link>
+                <Link href="/terms-of-service" className="hover:text-green-500 transition-colors">Terms of Service</Link>
               </div>
             </div>
             <p className="text-xs text-emerald-700 mt-10 text-center">
