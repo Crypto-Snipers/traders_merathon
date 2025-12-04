@@ -133,7 +133,6 @@ export default function PrivacyPolicy() {
           </p>
         </div>
       </div>
-      <Footer />
     </div>
   );
 }

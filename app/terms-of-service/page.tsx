@@ -123,7 +123,6 @@ export default function TermsOfService() {
           </p>
         </div>
       </div>
-      <Footer />
     </div>
   );
 }
