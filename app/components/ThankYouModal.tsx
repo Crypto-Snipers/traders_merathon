@@ -28,7 +28,7 @@ export default function ThankYouModal({
 
   return (
     <div className="fixed inset-0 bg-transparent flex items-center justify-center z-50 rounded-2xl">
-      <div className="bg-black/95 border border-orange-500/20 backdrop-blur-xl rounded-lg shadow-xl max-w-lg w-full mx-4 pt-8 text-center relative">
+      <div className="bg-black/95 border border-green-500/20 backdrop-blur-xl rounded-lg shadow-xl max-w-lg w-full mx-4 pt-8 text-center relative">
         <h2 className="text-xl font-semibold text-white mb-3">
           Thank You For Contacting Us!
         </h2>
@@ -38,7 +38,7 @@ export default function ThankYouModal({
         </p>
 
         {/* Decorative Gradient Bar */}
-        <div className="h-8 w-full rounded-b-lg mt-6 bg-gradient-to-r from-amber-600 to-amber-500"></div>
+        <div className="h-8 w-full rounded-b-lg mt-6 bg-gradient-to-r from-emerald-600 to-emerald-500"></div>
 
         {/* Close button */}
         <button
@@ -51,4 +51,5 @@ export default function ThankYouModal({
     </div>
   );
 }
+
 

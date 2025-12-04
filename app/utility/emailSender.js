@@ -1,60 +1,21 @@
 // emailSender.js
 
-const GRAPH_SCOPE = "https://graph.microsoft.com/.default";
-
-const requiredEnv = (name) => {
-  const value = process.env[name];
-  if (!value) {
-    throw new Error(`Missing required environment variable: ${name}`);
-  }
-  return value;
-};
-
 const getEmailConfig = () => {
-//   const clientId = requiredEnv("MS_GRAPH_CLIENT_ID");
-//   const tenantId = requiredEnv("MS_GRAPH_TENANT_ID");
-//   const clientSecret = requiredEnv("MS_GRAPH_CLIENT_SECRET");
-//   const senderEmail = requiredEnv("MS_GRAPH_SENDER_EMAIL");
-//   const defaultRecipient = process.env.MS_GRAPH_DEFAULT_RECIPIENT_EMAIL || senderEmail;
-const clientId = "357c52d4-47da-4084-997a-d89e3f7415a9"
-const tenantId = "af219ace-e6c6-48f7-af6c-a7b8aecd7052"
-const clientSecret = "lTa8Q~4V1pnOs3l6cbO.LFGsvgKjpajJAcB99cUR"
-const senderEmail = "admission@aspirenowglobal.com"
-const defaultRecipient = "abhyaa.sharma@aspirenowglobal.com"
+  const senderEmail = "support@tradecartel.in";
+  const emailPassword = "Manisha@ANG#13";
+  const defaultRecipient = "upadhyaymanisha13@gmail.com";
+  const smtpServer = "smtpout.secureserver.net";
+  const smtpPort = 465;
+  const companyName = "Trade Cartel";
 
   return {
-    clientId,
-    tenantId,
-    clientSecret,
     senderEmail,
+    emailPassword,
     defaultRecipient,
+    smtpServer,
+    smtpPort,
+    companyName,
   };
-};
-
-const getAccessToken = async ({ clientId, tenantId, clientSecret }) => {
-  const tokenUrl = `https://login.microsoftonline.com/${tenantId}/oauth2/v2.0/token`;
-
-  const params = new URLSearchParams();
-  params.append("client_id", clientId);
-  params.append("client_secret", clientSecret);
-  params.append("scope", GRAPH_SCOPE);
-  params.append("grant_type", "client_credentials");
-
-  const response = await fetch(tokenUrl, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/x-www-form-urlencoded",
-    },
-    body: params.toString(),
-  });
-
-  if (!response.ok) {
-    const errorText = await response.text();
-    throw new Error(`Failed to obtain access token (${response.status}): ${errorText}`);
-  }
-
-  const tokenData = await response.json();
-  return tokenData.access_token;
 };
 
 export async function sendEmail(subject, htmlBody, toEmail) {
@@ -62,51 +23,39 @@ export async function sendEmail(subject, htmlBody, toEmail) {
     throw new Error("Email subject is required");
   }
 
+  // Dynamically import nodemailer only when function is called (server-side)
+  const nodemailer = await import('nodemailer');
+  
   const config = getEmailConfig();
   const recipient = toEmail || config.defaultRecipient;
 
-  const accessToken = await getAccessToken(config);
-
-  const emailPayload = {
-    message: {
-      subject,
-      body: {
-        contentType: "HTML",
-        content: htmlBody,
-      },
-      toRecipients: [
-        {
-          emailAddress: {
-            address: recipient,
-          },
-        },
-      ],
-      from: {
-        emailAddress: {
-          address: config.senderEmail,
-        },
-      },
+  const transporter = nodemailer.default.createTransport({
+    host: config.smtpServer,
+    port: config.smtpPort,
+    secure: true, // true for port 465, false for other ports
+    auth: {
+      user: config.senderEmail,
+      pass: config.emailPassword,
     },
-    saveToSentItems: true,
-  };
-
-  const graphUrl = `https://graph.microsoft.com/v1.0/users/${encodeURIComponent(
-    config.senderEmail,
-  )}/sendMail`;
-
-  const response = await fetch(graphUrl, {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${accessToken}`,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify(emailPayload),
+    // Optional: Add these if you face connection issues
+    tls: {
+      rejectUnauthorized: false
+    }
   });
 
-  if (response.status === 202) {
-    return true;
-  }
+  const mailOptions = {
+    from: `"${config.companyName}" <${config.senderEmail}>`,
+    to: recipient,
+    subject: subject,
+    html: htmlBody,
+  };
 
-  const errorText = await response.text();
-  throw new Error(`Failed to send email (${response.status}): ${errorText}`);
+  try {
+    const info = await transporter.sendMail(mailOptions);
+    console.log('Email sent successfully:', info.messageId);
+    return true;
+  } catch (error) {
+    console.error('Email sending error:', error);
+    throw new Error(`Failed to send email: ${error.message}`);
+  }
 }

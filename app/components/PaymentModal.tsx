@@ -103,7 +103,7 @@ const PaymentModal: React.FC<PaymentModalProps> = ({ isOpen, onClose, onPaymentS
           contact: ""
         },
         theme: {
-          color: "#f97316" // Orange-500
+          color: "#16b67e" // green-500
         }
       };
       console.log('Razorpay options:', options);
@@ -134,7 +134,7 @@ const PaymentModal: React.FC<PaymentModalProps> = ({ isOpen, onClose, onPaymentS
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-      <div className="relative w-full max-w-md bg-zinc-900 border border-orange-500/20 rounded-2xl shadow-2xl overflow-hidden animate-in fade-in zoom-in duration-200">
+      <div className="relative w-full max-w-md bg-zinc-900 border border-green-500/20 rounded-2xl shadow-2xl overflow-hidden animate-in fade-in zoom-in duration-200">
         
         {/* Header */}
         <div className="flex items-center justify-between p-6 border-b border-white/10">
@@ -155,7 +155,7 @@ const PaymentModal: React.FC<PaymentModalProps> = ({ isOpen, onClose, onPaymentS
             onClick={() => setSelectedAmount(5000)}
             className={`relative p-4 rounded-xl border-2 cursor-pointer transition-all ${
               selectedAmount === 5000 
-                ? 'border-orange-500 bg-orange-500/10' 
+                ? 'border-green-500 bg-green-500/10' 
                 : 'border-white/10 hover:border-white/20 bg-white/5'
             }`}
           >
@@ -165,11 +165,11 @@ const PaymentModal: React.FC<PaymentModalProps> = ({ isOpen, onClose, onPaymentS
                 <p className="text-sm text-gray-400">Secure your seat now</p>
               </div>
               <div className="text-right">
-                <span className="text-xl font-bold text-orange-500">₹5,000</span>
+                <span className="text-xl font-bold text-green-500">₹5,000</span>
               </div>
             </div>
             {selectedAmount === 5000 && (
-              <div className="absolute top-3 right-3 text-orange-500">
+              <div className="absolute top-3 right-3 text-green-500">
                 <Check size={16} strokeWidth={3} />
               </div>
             )}
@@ -180,7 +180,7 @@ const PaymentModal: React.FC<PaymentModalProps> = ({ isOpen, onClose, onPaymentS
             onClick={() => setSelectedAmount(50000)}
             className={`relative p-4 rounded-xl border-2 cursor-pointer transition-all ${
               selectedAmount === 50000 
-                ? 'border-orange-500 bg-orange-500/10' 
+                ? 'border-green-500 bg-green-500/10' 
                 : 'border-white/10 hover:border-white/20 bg-white/5'
             }`}
           >
@@ -190,11 +190,11 @@ const PaymentModal: React.FC<PaymentModalProps> = ({ isOpen, onClose, onPaymentS
                 <p className="text-sm text-gray-400">Pay full amount upfront</p>
               </div>
               <div className="text-right">
-                <span className="text-xl font-bold text-orange-500">₹50,000</span>
+                <span className="text-xl font-bold text-green-500">₹50,000</span>
               </div>
             </div>
              {selectedAmount === 50000 && (
-              <div className="absolute top-3 right-3 text-orange-500">
+              <div className="absolute top-3 right-3 text-green-500">
                 <Check size={16} strokeWidth={3} />
               </div>
             )}
@@ -213,7 +213,7 @@ const PaymentModal: React.FC<PaymentModalProps> = ({ isOpen, onClose, onPaymentS
           <button
             onClick={handlePayment}
             disabled={isProcessing}
-            className="w-full py-3 px-4 bg-gradient-to-r from-orange-600 to-orange-500 hover:from-orange-500 hover:to-orange-400 text-white font-bold rounded-xl shadow-lg shadow-orange-500/20 disabled:opacity-50 disabled:cursor-not-allowed transition-all transform active:scale-[0.98]"
+            className="w-full py-3 px-4 bg-gradient-to-r from-green-600 to-green-500 hover:from-green-500 hover:to-green-400 text-white font-bold rounded-xl shadow-lg shadow-green-500/20 disabled:opacity-50 disabled:cursor-not-allowed transition-all transform active:scale-[0.98]"
           >
             {isProcessing ? 'Processing...' : `Pay ₹${selectedAmount.toLocaleString()}`}
           </button>
@@ -228,3 +228,4 @@ const PaymentModal: React.FC<PaymentModalProps> = ({ isOpen, onClose, onPaymentS
 };
 
 export default PaymentModal;
+

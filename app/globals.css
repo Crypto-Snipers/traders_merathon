@@ -10,7 +10,25 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  
+  /* Custom green color palette */
+  --color-green-300: #5dd4a8;
+  --color-green-400: #3ac899;
+  --color-green-500: #16b67e;
+  --color-green-600: #12935f;
+  --color-green-700: #0e7048;
+  --color-green-800: #0a4d30;
+  --color-green-900: #073525;
+  --color-green-950: #041f16;
+  
+  --color-emerald-400: #5dd4a8;
+  --color-emerald-500: #3ac899;
+  --color-emerald-600: #16b67e;
+  --color-emerald-700: #12935f;
+  --color-emerald-900: #073525;
+  --color-emerald-950: #041f16;
 }
+
 
 @media (prefers-color-scheme: dark) {
   :root {

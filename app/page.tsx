@@ -11,7 +11,7 @@ import YashSirteaching from "./assets/gallery/1A6A0132.jpg";
 import Students from "./assets/gallery/1A6A3684.jpg";
 import YashSirTeachingPortrait from "./assets/gallery/IMG_6245.jpg";
 import Trading from "./assets/gallery/1A6A3704.jpg";
-import AngLogo from "../public/ang_BLUE-01.png";
+import AngLogo from "../public/tc_logo.png";
 import TradersMarathonLogo from "./assets/tm.png";
 import ThankYouModal from "./components/ThankYouModal";
 import PaymentModal from "./components/PaymentModal";
@@ -225,7 +225,7 @@ export default function TradersMarathon() {
       />
 
       {/* Navigation */}
-      <nav className={`fixed w-full z-50 transition-all duration-300 ${isScrolled ? 'bg-black/95 backdrop-blur-xl border-b border-orange-500/20' : 'bg-transparent'}`}>
+      <nav className={`fixed w-full z-50 transition-all duration-300 ${isScrolled ? 'bg-black/95 backdrop-blur-xl border-b border-green-500/20' : 'bg-transparent'}`}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16 md:h-20">
             <div className="shrink-0">
@@ -241,11 +241,11 @@ export default function TradersMarathon() {
             
             {/* Desktop Menu */}
             <div className="hidden md:flex items-center space-x-8">
-              <button onClick={() => scrollToSection('home')} className="text-sm hover:text-orange-500 transition-colors">Home</button>
-              <button onClick={() => scrollToSection('features')} className="text-sm hover:text-orange-500 transition-colors">Features</button>
-              <button onClick={() => scrollToSection('mentors')} className="text-sm hover:text-orange-500 transition-colors">Mentors</button>
-              <button onClick={() => scrollToSection('pricing')} className="text-sm hover:text-orange-500 transition-colors">Pricing</button>
-              <button onClick={() => scrollToSection('pricing')} className="bg-linear-to-r from-orange-600 to-orange-500 px-6 py-2.5 rounded-full text-sm font-semibold hover:shadow-lg hover:shadow-orange-500/50 transition-all duration-300">
+              <button onClick={() => scrollToSection('home')} className="text-sm hover:text-green-500 transition-colors">Home</button>
+              <button onClick={() => scrollToSection('features')} className="text-sm hover:text-green-500 transition-colors">Features</button>
+              <button onClick={() => scrollToSection('mentors')} className="text-sm hover:text-green-500 transition-colors">Mentors</button>
+              <button onClick={() => scrollToSection('pricing')} className="text-sm hover:text-green-500 transition-colors">Pricing</button>
+              <button onClick={() => scrollToSection('pricing')} className="bg-linear-to-r from-green-600 to-green-500 px-6 py-2.5 rounded-full text-sm font-semibold hover:shadow-lg hover:shadow-green-500/50 transition-all duration-300">
                 Get Started
               </button>
             </div>
@@ -259,13 +259,13 @@ export default function TradersMarathon() {
 
         {/* Mobile Menu */}
         {isMobileMenuOpen && (
-          <div className="md:hidden bg-black/98 backdrop-blur-xl border-t border-orange-500/20">
+          <div className="md:hidden bg-black/98 backdrop-blur-xl border-t border-green-500/20">
             <div className="px-4 pt-2 pb-4 space-y-3">
-              <button onClick={() => scrollToSection('home')} className="block w-full text-left py-2 hover:text-orange-500">Home</button>
-              <button onClick={() => scrollToSection('features')} className="block w-full text-left py-2 hover:text-orange-500">Features</button>
-              <button onClick={() => scrollToSection('mentors')} className="block w-full text-left py-2 hover:text-orange-500">Mentors</button>
-              <button onClick={() => scrollToSection('pricing')} className="block w-full text-left py-2 hover:text-orange-500">Pricing</button>
-              <button onClick={() => scrollToSection('pricing')} className="w-full bg-linear-to-r from-orange-600 to-orange-500 px-6 py-3 rounded-full font-semibold mt-2">
+              <button onClick={() => scrollToSection('home')} className="block w-full text-left py-2 hover:text-green-500">Home</button>
+              <button onClick={() => scrollToSection('features')} className="block w-full text-left py-2 hover:text-green-500">Features</button>
+              <button onClick={() => scrollToSection('mentors')} className="block w-full text-left py-2 hover:text-green-500">Mentors</button>
+              <button onClick={() => scrollToSection('pricing')} className="block w-full text-left py-2 hover:text-green-500">Pricing</button>
+              <button onClick={() => scrollToSection('pricing')} className="w-full bg-linear-to-r from-green-600 to-green-500 px-6 py-3 rounded-full font-semibold mt-2">
                 Get Started
               </button>
             </div>
@@ -298,12 +298,12 @@ export default function TradersMarathon() {
           suppressHydrationWarning
         />
         <div className="absolute inset-0 bg-linear-to-b from-black/30 via-black/40 to-black"></div>
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-full max-w-4xl h-64 bg-orange-600/10 rounded-full blur-2xl"></div>
+        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-full max-w-4xl h-64 bg-green-600/10 rounded-full blur-2xl"></div>
         
         <div className="relative z-10 w-full max-w-6xl mx-auto mt-26 text-center flex flex-col items-center justify-center">
           {/* Badge */}
-          <div className="inline-block mb-6 px-4 py-2 border border-orange-500/30 rounded-full">
-            <span className="bg-linear-to-r from-orange-600 to-orange-500 bg-clip-text text-transparent text-2xl sm:text-2xl md:text-3xl font-bold">Online</span>
+          <div className="inline-block mb-6 px-4 py-2 border border-green-500/30 rounded-full">
+            <span className="bg-linear-to-r from-green-600 to-green-500 bg-clip-text text-transparent text-2xl sm:text-2xl md:text-3xl font-bold">Online</span>
           </div>
           
           {/* Main Heading */}
@@ -329,30 +329,30 @@ export default function TradersMarathon() {
           
           {/* CTA Buttons */}
           <div className="flex flex-row gap-4 justify-center items-center mb-16 px-4">
-            <button onClick={() => scrollToSection('pricing')} className="w-auto bg-linear-to-r from-orange-600 to-orange-500 px-5 py-3 md:px-8 md:py-4 rounded-full font-semibold text-sm md:text-lg hover:shadow-2xl hover:shadow-orange-500/50 transition-all duration-300 flex items-center justify-center gap-2">
+            <button onClick={() => scrollToSection('pricing')} className="w-auto bg-linear-to-r from-green-600 to-green-500 px-5 py-3 md:px-8 md:py-4 rounded-full font-semibold text-sm md:text-lg hover:shadow-2xl hover:shadow-green-500/50 transition-all duration-300 flex items-center justify-center gap-2">
               Enroll Now <ArrowRight size={20} className="hidden md:block" />
             </button>
-            <button onClick={() => scrollToSection('features')} className="w-auto border border-orange-500/60 px-5 py-3 md:px-8 md:py-4 rounded-full font-semibold text-sm md:text-lg hover:bg-orange-500/10 transition-all duration-300">
+            <button onClick={() => scrollToSection('features')} className="w-auto border border-green-500/60 px-5 py-3 md:px-8 md:py-4 rounded-full font-semibold text-sm md:text-lg hover:bg-green-500/10 transition-all duration-300">
               Learn More
             </button>
           </div>
 
           {/* Stats */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 w-full px-4">
-            <div className="bg-linear-to-br from-orange-500/10 to-transparent border border-orange-500/20 rounded-2xl p-6 text-center">
-              <div className="text-3xl md:text-4xl font-bold text-orange-500 mb-2">2</div>
+            <div className="bg-linear-to-br from-green-500/10 to-transparent border border-green-500/20 rounded-2xl p-6 text-center">
+              <div className="text-3xl md:text-4xl font-bold text-green-500 mb-2">2</div>
               <div className="text-sm text-gray-400">Weeks Program</div>
             </div>
-            <div className="bg-linear-to-br from-orange-500/10 to-transparent border border-orange-500/20 rounded-2xl p-6 text-center">
-              <div className="text-3xl md:text-4xl font-bold text-orange-500 mb-2">3</div>
+            <div className="bg-linear-to-br from-green-500/10 to-transparent border border-green-500/20 rounded-2xl p-6 text-center">
+              <div className="text-3xl md:text-4xl font-bold text-green-500 mb-2">3</div>
               <div className="text-sm text-gray-400">Markets Covered</div>
             </div>
-            <div className="bg-linear-to-br from-orange-500/10 to-transparent border border-orange-500/20 rounded-2xl p-6 text-center">
-              <div className="text-3xl md:text-4xl font-bold text-orange-500 mb-2">8</div>
+            <div className="bg-linear-to-br from-green-500/10 to-transparent border border-green-500/20 rounded-2xl p-6 text-center">
+              <div className="text-3xl md:text-4xl font-bold text-green-500 mb-2">8</div>
               <div className="text-sm text-gray-400">Strategies Taught</div>
             </div>
-            <div className="bg-linear-to-br from-orange-500/10 to-transparent border border-orange-500/20 rounded-2xl p-6 text-center">
-              <div className="text-3xl md:text-4xl font-bold text-orange-500 mb-2">5x</div>
+            <div className="bg-linear-to-br from-green-500/10 to-transparent border border-green-500/20 rounded-2xl p-6 text-center">
+              <div className="text-3xl md:text-4xl font-bold text-green-500 mb-2">5x</div>
               <div className="text-sm text-gray-400">Growth Target</div>
             </div>
           </div>
@@ -363,31 +363,31 @@ export default function TradersMarathon() {
       <section className="py-20 px-4 relative">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-5xl font-bold mb-4">What is <span className="text-orange-500">Traders Marathon?</span></h2>
-            <div className="w-24 h-1 bg-linear-to-r from-orange-600 to-orange-400 mx-auto rounded-full"></div>
+            <h2 className="text-3xl md:text-5xl font-bold mb-4">What is <span className="text-green-500">Traders Marathon?</span></h2>
+            <div className="w-24 h-1 bg-linear-to-r from-green-600 to-green-400 mx-auto rounded-full"></div>
           </div>
 
           <div className="grid md:grid-cols-2 gap-8 items-center">
-            <div className="bg-linear-to-br from-orange-500/5 to-transparent border border-orange-500/20 rounded-3xl p-8 md:p-12">
+            <div className="bg-linear-to-br from-green-500/5 to-transparent border border-green-500/20 rounded-3xl p-8 md:p-12">
               <h3 className="text-2xl md:text-3xl font-bold mb-6">Your Fast-Track to Profitable Trading</h3>
               <p className="text-gray-400 mb-6 leading-relaxed">
-                An intensive <span className="text-orange-500 font-semibold">2-week trading bootcamp</span> designed for serious traders who want to master Crypto, Forex, and Gold markets.
+                An intensive <span className="text-green-500 font-semibold">2-week trading bootcamp</span> designed for serious traders who want to master Crypto, Forex, and Gold markets.
               </p>
               <p className="text-gray-400 mb-6 leading-relaxed">
-                This isn't just another theory-heavy course—it's a <span className="text-orange-500 font-semibold">hands-on, profit-focused program</span> where you'll learn proven strategies and trade alongside experienced mentors in real market conditions.
+                This isn't just another theory-heavy course—it's a <span className="text-green-500 font-semibold">hands-on, profit-focused program</span> where you'll learn proven strategies and trade alongside experienced mentors in real market conditions.
               </p>
-              <div className="bg-orange-500/10 border border-orange-500/30 rounded-xl p-4">
-                <p className="text-sm text-orange-300">
+              <div className="bg-green-500/10 border border-green-500/30 rounded-xl p-4">
+                <p className="text-sm text-green-300">
                   <strong>Our Mission:</strong> Help you grow your trading capital from $1,000 to $5,000+ using professional strategies
                 </p>
               </div>
             </div>
 
             <div className="space-y-4">
-              <div className="bg-linear-to-br from-orange-500/10 to-transparent border border-orange-500/20 rounded-2xl p-6 hover:border-orange-500/40 transition-all">
+              <div className="bg-linear-to-br from-green-500/10 to-transparent border border-green-500/20 rounded-2xl p-6 hover:border-green-500/40 transition-all">
                 <div className="flex items-start gap-4">
-                  <div className="bg-orange-500/20 p-3 rounded-xl">
-                    <BookOpen className="text-orange-500" size={24} />
+                  <div className="bg-green-500/20 p-3 rounded-xl">
+                    <BookOpen className="text-green-500" size={24} />
                   </div>
                   <div>
                     <h4 className="font-semibold text-lg mb-2">2 Week Intensive Learning</h4>
@@ -396,10 +396,10 @@ export default function TradersMarathon() {
                 </div>
               </div>
 
-              <div className="bg-linear-to-br from-orange-500/10 to-transparent border border-orange-500/20 rounded-2xl p-6 hover:border-orange-500/40 transition-all">
+              <div className="bg-linear-to-br from-green-500/10 to-transparent border border-green-500/20 rounded-2xl p-6 hover:border-green-500/40 transition-all">
                 <div className="flex items-start gap-4">
-                  <div className="bg-orange-500/20 p-3 rounded-xl">
-                    <TrendingUp className="text-orange-500" size={24} />
+                  <div className="bg-green-500/20 p-3 rounded-xl">
+                    <TrendingUp className="text-green-500" size={24} />
                   </div>
                   <div>
                     <h4 className="font-semibold text-lg mb-2">1 Month Live Trading</h4>
@@ -408,10 +408,10 @@ export default function TradersMarathon() {
                 </div>
               </div>
 
-              <div className="bg-linear-to-br from-orange-500/10 to-transparent border border-orange-500/20 rounded-2xl p-6 hover:border-orange-500/40 transition-all">
+              <div className="bg-linear-to-br from-green-500/10 to-transparent border border-green-500/20 rounded-2xl p-6 hover:border-green-500/40 transition-all">
                 <div className="flex items-start gap-4">
-                  <div className="bg-orange-500/20 p-3 rounded-xl">
-                    <Users className="text-orange-500" size={24} />
+                  <div className="bg-green-500/20 p-3 rounded-xl">
+                    <Users className="text-green-500" size={24} />
                   </div>
                   <div>
                     <h4 className="font-semibold text-lg mb-2">Lifetime Community Access</h4>
@@ -425,7 +425,7 @@ export default function TradersMarathon() {
       </section>
 
       {/* Prerequisites */}
-      <section className="py-20 px-4 bg-linear-to-b from-black via-orange-950/5 to-black">
+      <section className="py-20 px-4 bg-linear-to-b from-black via-green-950/5 to-black">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
             <h2 className="text-3xl md:text-5xl font-bold mb-4">Prerequisites</h2>
@@ -439,8 +439,8 @@ export default function TradersMarathon() {
               { title: "Time Commitment", desc: "8 hours daily for learning and practice" },
               { title: "Serious Mindset", desc: "Dedication to complete all sessions" }
             ].map((item, idx) => (
-              <div key={idx} className="bg-linear-to-br from-orange-500/5 to-transparent border border-orange-500/20 rounded-2xl p-6 hover:border-orange-500/40 transition-all">
-                <div className="text-orange-500 font-bold text-2xl mb-3">0{idx + 1}</div>
+              <div key={idx} className="bg-linear-to-br from-green-500/5 to-transparent border border-green-500/20 rounded-2xl p-6 hover:border-green-500/40 transition-all">
+                <div className="text-green-500 font-bold text-2xl mb-3">0{idx + 1}</div>
                 <h3 className="font-semibold text-lg mb-2">{item.title}</h3>
                 <p className="text-gray-400 text-sm">{item.desc}</p>
               </div>
@@ -453,13 +453,13 @@ export default function TradersMarathon() {
       <section className="py-20 px-4">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-5xl font-bold mb-4">Markets <span className="text-orange-500">Covered</span></h2>
-            <div className="w-24 h-1 bg-linear-to-r from-orange-600 to-orange-400 mx-auto rounded-full"></div>
+            <h2 className="text-3xl md:text-5xl font-bold mb-4">Markets <span className="text-green-500">Covered</span></h2>
+            <div className="w-24 h-1 bg-linear-to-r from-green-600 to-green-400 mx-auto rounded-full"></div>
           </div>
 
           <div className="grid md:grid-cols-3 gap-8">
-            <div className="group relative bg-linear-to-br from-orange-500/10 to-transparent border border-orange-500/20 rounded-3xl p-8 hover:border-orange-500/60 transition-all hover:scale-105">
-              <div className="absolute inset-0 bg-linear-to-br from-orange-600/10 to-transparent opacity-0 group-hover:opacity-100 rounded-3xl transition-opacity"></div>
+            <div className="group relative bg-linear-to-br from-green-500/10 to-transparent border border-green-500/20 rounded-3xl p-8 hover:border-green-500/60 transition-all hover:scale-105">
+              <div className="absolute inset-0 bg-linear-to-br from-green-600/10 to-transparent opacity-0 group-hover:opacity-100 rounded-3xl transition-opacity"></div>
               <div className="relative">
                 <div className="text-4xl mb-4">
                   <svg className="w-10 h-10" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path fill="#FFD43B" d="M72 320C72 183 183 72 320 72C457 72 568 183 568 320C568 457 457 568 320 568C183 568 72 457 72 320zM426.3 284.7C431.2 251.7 406.1 234 371.7 222.1L382.8 177.4L355.6 170.6L344.7 214.1C337.5 212.3 330.2 210.6 322.9 209L333.8 165.2L306.6 158.4L295.4 203.1C289.5 201.8 283.7 200.4 278 199L278 198.9L240.5 189.5L233.3 218.6C233.3 218.6 253.5 223.2 253.1 223.5C264.1 226.3 266.1 233.5 265.8 239.3L253.1 290.2C253.9 290.4 254.8 290.7 255.9 291.1C255 290.9 254 290.6 253 290.4L235.2 361.7C233.9 365 230.4 370.1 222.7 368.2C223 368.6 202.9 363.3 202.9 363.3L189.4 394.4L224.8 403.2C231.4 404.9 237.8 406.6 244.2 408.2L232.9 453.4L260.1 460.2L271.3 415.5C278.5 417.5 285.7 419.3 293 421.1L281.9 465.6L309.1 472.4L320.4 427.3C366.8 436.1 401.7 432.5 416.4 390.6C428.2 356.8 415.8 337.3 391.4 324.6C409.2 320.5 422.6 308.8 426.1 284.7zM364.1 371.9C355.7 405.7 298.8 387.4 280.3 382.8L295.2 322.9C313.6 327.5 372.8 336.6 364 371.9zM372.5 284.2C364.8 314.9 317.5 299.3 302.1 295.5L315.6 241.2C331 245 380.4 252.2 372.4 284.2z"/></svg>
@@ -467,29 +467,29 @@ export default function TradersMarathon() {
                 <h3 className="text-2xl font-bold mb-3">Cryptocurrency</h3>
                 <p className="text-gray-400 mb-4">Bitcoin (BTC), Ethereum (ETH), and major altcoins</p>
                 <div className="flex flex-wrap gap-2">
-                  <span className="px-3 py-1 bg-orange-500/20 rounded-full text-xs">BTC</span>
-                  <span className="px-3 py-1 bg-orange-500/20 rounded-full text-xs">ETH</span>
-                  <span className="px-3 py-1 bg-orange-500/20 rounded-full text-xs">Altcoins</span>
+                  <span className="px-3 py-1 bg-green-500/20 rounded-full text-xs">BTC</span>
+                  <span className="px-3 py-1 bg-green-500/20 rounded-full text-xs">ETH</span>
+                  <span className="px-3 py-1 bg-green-500/20 rounded-full text-xs">Altcoins</span>
                 </div>
               </div>
             </div>
 
-            <div className="group relative bg-linear-to-br from-orange-500/10 to-transparent border border-orange-500/20 rounded-3xl p-8 hover:border-orange-500/60 transition-all hover:scale-105">
-              <div className="absolute inset-0 bg-linear-to-br from-orange-600/10 to-transparent opacity-0 group-hover:opacity-100 rounded-3xl transition-opacity"></div>
+            <div className="group relative bg-linear-to-br from-green-500/10 to-transparent border border-green-500/20 rounded-3xl p-8 hover:border-green-500/60 transition-all hover:scale-105">
+              <div className="absolute inset-0 bg-linear-to-br from-green-600/10 to-transparent opacity-0 group-hover:opacity-100 rounded-3xl transition-opacity"></div>
               <div className="relative">
                 <div className="text-4xl mb-4">💱</div>
                 <h3 className="text-2xl font-bold mb-3">Forex</h3>
                 <p className="text-gray-400 mb-4">All major currency pairs and cross pairs</p>
                 <div className="flex flex-wrap gap-2">
-                  <span className="px-3 py-1 bg-orange-500/20 rounded-full text-xs">EUR/USD</span>
-                  <span className="px-3 py-1 bg-orange-500/20 rounded-full text-xs">GBP/USD</span>
-                  <span className="px-3 py-1 bg-orange-500/20 rounded-full text-xs">USD/JPY</span>
+                  <span className="px-3 py-1 bg-green-500/20 rounded-full text-xs">EUR/USD</span>
+                  <span className="px-3 py-1 bg-green-500/20 rounded-full text-xs">GBP/USD</span>
+                  <span className="px-3 py-1 bg-green-500/20 rounded-full text-xs">USD/JPY</span>
                 </div>
               </div>
             </div>
 
-            <div className="group relative bg-linear-to-br from-orange-500/10 to-transparent border border-orange-500/20 rounded-3xl p-8 hover:border-orange-500/60 transition-all hover:scale-105">
-              <div className="absolute inset-0 bg-linear-to-br from-orange-600/10 to-transparent opacity-0 group-hover:opacity-100 rounded-3xl transition-opacity"></div>
+            <div className="group relative bg-linear-to-br from-green-500/10 to-transparent border border-green-500/20 rounded-3xl p-8 hover:border-green-500/60 transition-all hover:scale-105">
+              <div className="absolute inset-0 bg-linear-to-br from-green-600/10 to-transparent opacity-0 group-hover:opacity-100 rounded-3xl transition-opacity"></div>
               <div className="relative">
                 <div className="text-4xl mb-4">
                   <svg className="w-10 h-10" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path fill="#FFD43B" d="M192 160L192 144C192 99.8 278 64 384 64C490 64 576 99.8 576 144L576 160C576 190.6 534.7 217.2 474 230.7C471.6 227.9 469.1 225.2 466.6 222.7C451.1 207.4 431.1 195.8 410.2 187.2C368.3 169.7 313.7 160.1 256 160.1C234.1 160.1 212.7 161.5 192.2 164.2C192 162.9 192 161.5 192 160.1zM496 417L496 370.8C511.1 366.9 525.3 362.3 538.2 356.9C551.4 351.4 564.3 344.7 576 336.6L576 352C576 378.8 544.5 402.5 496 417zM496 321L496 288C496 283.5 495.6 279.2 495 275C510.5 271.1 525 266.4 538.2 260.8C551.4 255.2 564.3 248.6 576 240.5L576 255.9C576 282.7 544.5 306.4 496 320.9zM64 304L64 288C64 243.8 150 208 256 208C362 208 448 243.8 448 288L448 304C448 348.2 362 384 256 384C150 384 64 348.2 64 304zM448 400C448 444.2 362 480 256 480C150 480 64 444.2 64 400L64 384.6C75.6 392.7 88.5 399.3 101.8 404.9C143.7 422.4 198.3 432 256 432C313.7 432 368.3 422.3 410.2 404.9C423.4 399.4 436.3 392.7 448 384.6L448 400zM448 480.6L448 496C448 540.2 362 576 256 576C150 576 64 540.2 64 496L64 480.6C75.6 488.7 88.5 495.3 101.8 500.9C143.7 518.4 198.3 528 256 528C313.7 528 368.3 518.3 410.2 500.9C423.4 495.4 436.3 488.7 448 480.6z"/></svg>
@@ -497,8 +497,8 @@ export default function TradersMarathon() {
                 <h3 className="text-2xl font-bold mb-3">Gold</h3>
                 <p className="text-gray-400 mb-4">Spot Gold and Gold Futures trading</p>
                 <div className="flex flex-wrap gap-2">
-                  <span className="px-3 py-1 bg-orange-500/20 rounded-full text-xs">XAU/USD</span>
-                  <span className="px-3 py-1 bg-orange-500/20 rounded-full text-xs">Futures</span>
+                  <span className="px-3 py-1 bg-green-500/20 rounded-full text-xs">XAU/USD</span>
+                  <span className="px-3 py-1 bg-green-500/20 rounded-full text-xs">Futures</span>
                 </div>
               </div>
             </div>
@@ -507,10 +507,10 @@ export default function TradersMarathon() {
       </section>
 
       {/* Features/What You'll Learn */}
-      <section id="features" className="py-20 px-4 bg-linear-to-b from-black via-orange-950/5 to-black">
+      <section id="features" className="py-20 px-4 bg-linear-to-b from-black via-green-950/5 to-black">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-5xl font-bold mb-4">What You'll <span className="text-orange-500">Learn</span></h2>
+            <h2 className="text-3xl md:text-5xl font-bold mb-4">What You'll <span className="text-green-500">Learn</span></h2>
             <p className="text-gray-400">Comprehensive curriculum designed for results</p>
           </div>
 
@@ -556,12 +556,12 @@ export default function TradersMarathon() {
                 ]
               }
             ].map((section, idx) => (
-              <div key={idx} className="bg-linear-to-br from-orange-500/5 to-transparent border border-orange-500/20 rounded-2xl p-6 md:p-8">
-                <h3 className="text-xl md:text-2xl font-bold mb-4 text-orange-500">{section.title}</h3>
+              <div key={idx} className="bg-linear-to-br from-green-500/5 to-transparent border border-green-500/20 rounded-2xl p-6 md:p-8">
+                <h3 className="text-xl md:text-2xl font-bold mb-4 text-green-500">{section.title}</h3>
                 <div className="grid sm:grid-cols-2 gap-3">
                   {section.items.map((item, i) => (
                     <div key={i} className="flex items-center gap-3">
-                      <div className="w-2 h-2 bg-orange-500 rounded-full shrink-0"></div>
+                      <div className="w-2 h-2 bg-green-500 rounded-full shrink-0"></div>
                       <span className="text-gray-300 text-sm md:text-base">{item}</span>
                     </div>
                   ))}
@@ -576,8 +576,8 @@ export default function TradersMarathon() {
       <section className="py-20 px-4">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-5xl font-bold mb-4">Why <span className="text-orange-500">This Marathon?</span></h2>
-            <div className="w-24 h-1 bg-linear-to-r from-orange-600 to-orange-400 mx-auto rounded-full"></div>
+            <h2 className="text-3xl md:text-5xl font-bold mb-4">Why <span className="text-green-500">This Marathon?</span></h2>
+            <div className="w-24 h-1 bg-linear-to-r from-green-600 to-green-400 mx-auto rounded-full"></div>
           </div>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -591,7 +591,7 @@ export default function TradersMarathon() {
               { icon: "🎓", title: "Same Strategies Used by Our Mentors", desc: "Learn same strategies used by our mentors" },
               { icon: "💲", title: "Risk Management Capital Multiplier", desc: "See how the Risk Management Capital Multiplier helps traders scale smarter, protect capital, and achieve steady long-term growth." }
             ].map((item, idx) => (
-              <div key={idx} className="bg-linear-to-br from-orange-500/10 to-transparent border border-orange-500/20 rounded-2xl p-6 hover:border-orange-500/40 transition-all group hover:scale-105">
+              <div key={idx} className="bg-linear-to-br from-green-500/10 to-transparent border border-green-500/20 rounded-2xl p-6 hover:border-green-500/40 transition-all group hover:scale-105">
                 <div className="text-4xl mb-4 group-hover:scale-110 transition-transform">{item.icon}</div>
                 <h3 className="text-xl font-bold mb-2">{item.title}</h3>
                 <p className="text-gray-400 text-sm">{item.desc}</p>
@@ -602,22 +602,22 @@ export default function TradersMarathon() {
       </section>
 
       {/* Perks */}
-      <section className="py-20 px-4 bg-linear-to-b from-black via-orange-950/5 to-black">
+      <section className="py-20 px-4 bg-linear-to-b from-black via-green-950/5 to-black">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-5xl font-bold mb-4">Exclusive <span className="text-orange-500">Perks</span></h2>
+            <h2 className="text-3xl md:text-5xl font-bold mb-4">Exclusive <span className="text-green-500">Perks</span></h2>
             <p className="text-gray-400">Everything you get with enrollment</p>
           </div>
 
           <div className="grid md:grid-cols-2 gap-8">
             <div className="space-y-4">
               {[
-                { icon: <Award className="text-orange-500" size={24} />, title: "ANG Classroom Access", desc: "Get full access to our structured ANG Classroom, designed to take you from basics to advanced trading concepts. Experience practical trading with other students and traders at our office." },
-                { icon: <Users className="text-orange-500" size={24} />, title: "Direct Mentorship", desc: "Learn directly from expert traders who guide you step-by-step with personalised support. Resolve doubts instantly and follow a clear roadmap built for your growth." },
-                { icon: <BookOpen className="text-orange-500" size={24} />, title: "Lifetime Access", desc: "Enjoy lifetime access to all course materials, updates, and new modules. Revisit lessons anytime so your learning stays relevant as markets evolve." }
+                { icon: <Award className="text-green-500" size={24} />, title: "ANG Classroom Access", desc: "Get full access to our structured ANG Classroom, designed to take you from basics to advanced trading concepts. Experience practical trading with other students and traders at our office." },
+                { icon: <Users className="text-green-500" size={24} />, title: "Direct Mentorship", desc: "Learn directly from expert traders who guide you step-by-step with personalised support. Resolve doubts instantly and follow a clear roadmap built for your growth." },
+                { icon: <BookOpen className="text-green-500" size={24} />, title: "Lifetime Access", desc: "Enjoy lifetime access to all course materials, updates, and new modules. Revisit lessons anytime so your learning stays relevant as markets evolve." }
               ].map((perk, idx) => (
-                <div key={idx} className="flex items-start gap-4 bg-linear-to-br from-orange-500/5 to-transparent border border-orange-500/20 rounded-xl p-6 hover:border-orange-500/40 transition-all">
-                  <div className="bg-orange-500/20 p-3 rounded-lg shrink-0">{perk.icon}</div>
+                <div key={idx} className="flex items-start gap-4 bg-linear-to-br from-green-500/5 to-transparent border border-green-500/20 rounded-xl p-6 hover:border-green-500/40 transition-all">
+                  <div className="bg-green-500/20 p-3 rounded-lg shrink-0">{perk.icon}</div>
                   <div>
                     <h4 className="font-semibold text-lg mb-1">{perk.title}</h4>
                     <p className="text-gray-400 text-sm">{perk.desc}</p>
@@ -628,12 +628,12 @@ export default function TradersMarathon() {
 
             <div className="space-y-4">
               {[
-                { icon: <TrendingUp className="text-orange-500" size={24} />, title: "Live Trading Sessions", desc: "Join live market sessions where mentors analyse charts, take trades, and explain real-time strategies. Experience practical learning and learn to trade with confidence." },
-                { icon: <HousePlus className="text-orange-500" size={24} />, title: "Exclusive Community", desc: "Be part of a private, high-value trader community where learners, experts, and mentors share insights daily. Stay motivated and grow together with like-minded traders." },
-                { icon: <DollarSign className="text-orange-500" size={24} />, title: "Capital Growth Focus", desc: "Every lesson, strategy, and session is designed with one aim—building your trading capital. Learn practical methods to scale smartly, reduce risks, and grow sustainably." }
+                { icon: <TrendingUp className="text-green-500" size={24} />, title: "Live Trading Sessions", desc: "Join live market sessions where mentors analyse charts, take trades, and explain real-time strategies. Experience practical learning and learn to trade with confidence." },
+                { icon: <HousePlus className="text-green-500" size={24} />, title: "Exclusive Community", desc: "Be part of a private, high-value trader community where learners, experts, and mentors share insights daily. Stay motivated and grow together with like-minded traders." },
+                { icon: <DollarSign className="text-green-500" size={24} />, title: "Capital Growth Focus", desc: "Every lesson, strategy, and session is designed with one aim—building your trading capital. Learn practical methods to scale smartly, reduce risks, and grow sustainably." }
               ].map((perk, idx) => (
-                <div key={idx} className="flex items-start gap-4 bg-linear-to-br from-orange-500/5 to-transparent border border-orange-500/20 rounded-xl p-6 hover:border-orange-500/40 transition-all">
-                  <div className="bg-orange-500/20 p-3 rounded-lg shrink-0">{perk.icon}</div>
+                <div key={idx} className="flex items-start gap-4 bg-linear-to-br from-green-500/5 to-transparent border border-green-500/20 rounded-xl p-6 hover:border-green-500/40 transition-all">
+                  <div className="bg-green-500/20 p-3 rounded-lg shrink-0">{perk.icon}</div>
                   <div>
                     <h4 className="font-semibold text-lg mb-1">{perk.title}</h4>
                     <p className="text-gray-400 text-sm">{perk.desc}</p>
@@ -649,17 +649,17 @@ export default function TradersMarathon() {
       <section id="mentors" className="py-20 px-4">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-5xl font-bold mb-4">Meet Your <span className="text-orange-500">Mentors</span></h2>
+            <h2 className="text-3xl md:text-5xl font-bold mb-4">Meet Your <span className="text-green-500">Mentors</span></h2>
             <p className="text-gray-400">Learn from industry experts with proven track records</p>
           </div>
 
           <div className="grid md:grid-cols-2 gap-8">
-            <div className="group bg-linear-to-br from-orange-500/10 to-transparent border border-orange-500/20 rounded-3xl p-8 hover:border-orange-500/60 transition-all">
-              <div className="w-64 h-68 bg-linear-to-br from-orange-600 to-orange-400 rounded-2xl mb-6 flex items-center justify-center text-4xl font-bold">
-                <Image src={NiteshSirImg} alt="Nitesh Choudhary" width={100} height={100} className="w-64 h-68 rounded-2xl border-2 border-orange-500/20" suppressHydrationWarning/>
+            <div className="group bg-linear-to-br from-green-500/10 to-transparent border border-green-500/20 rounded-3xl p-8 hover:border-green-500/60 transition-all">
+              <div className="w-64 h-68 bg-linear-to-br from-green-600 to-green-400 rounded-2xl mb-6 flex items-center justify-center text-4xl font-bold">
+                <Image src={NiteshSirImg} alt="Nitesh Choudhary" width={100} height={100} className="w-64 h-68 rounded-2xl border-2 border-green-500/20" suppressHydrationWarning/>
               </div>
               <h3 className="text-2xl font-bold mb-2">Nitesh Choudhary</h3>
-              <div className="text-orange-500 font-semibold mb-4">5+ Years of Experience</div>
+              <div className="text-green-500 font-semibold mb-4">5+ Years of Experience</div>
               <p className="text-gray-300 mb-4">Specialization: Forex & Crypto Trading</p>
               <p className="text-sm text-gray-400">
                 Mr. Nitesh Choudhary fondly known as the Wizard of the Forex Market, brings over 5
@@ -673,12 +673,12 @@ export default function TradersMarathon() {
               </p>
             </div>
 
-            <div className="group bg-linear-to-br from-orange-500/10 to-transparent border border-orange-500/20 rounded-3xl p-8 hover:border-orange-500/60 transition-all">
-              <div className="w-68 h-68 bg-linear-to-br from-orange-600 to-orange-400 rounded-2xl mb-6 flex items-center justify-center text-4xl font-bold">
-                <Image src={YashSirImg} alt="Yash Gupta" width={100} height={100} className="w-68 h-68 rounded-2xl border-2 border-orange-500/20" suppressHydrationWarning/>
+            <div className="group bg-linear-to-br from-green-500/10 to-transparent border border-green-500/20 rounded-3xl p-8 hover:border-green-500/60 transition-all">
+              <div className="w-68 h-68 bg-linear-to-br from-green-600 to-green-400 rounded-2xl mb-6 flex items-center justify-center text-4xl font-bold">
+                <Image src={YashSirImg} alt="Yash Gupta" width={100} height={100} className="w-68 h-68 rounded-2xl border-2 border-green-500/20" suppressHydrationWarning/>
               </div>
               <h3 className="text-2xl font-bold mb-2">Yash Gupta</h3>
-              <div className="text-orange-500 font-semibold mb-4">12+ Years of Experience</div>
+              <div className="text-green-500 font-semibold mb-4">12+ Years of Experience</div>
               <p className="text-gray-300 mb-4">Specialization: Crypto & Gold Markets</p>
               <p className="text-sm text-gray-400">
                 With over 10+ years of experience in the Crypto and Financial
@@ -697,7 +697,7 @@ export default function TradersMarathon() {
       </section>
 
       {/* Join Our Dicord */}
-      <section className="py-20 px-4 bg-linear-to-b from-black via-orange-950/5 to-black">
+      <section className="py-20 px-4 bg-linear-to-b from-black via-green-950/5 to-black">
         {/* Main container for the two-column layout */}
         <div className="container mx-auto max-w-7xl">
           <div className="flex flex-col md:flex-row md:space-x-8 lg:space-x-12">
@@ -772,7 +772,7 @@ export default function TradersMarathon() {
       
               {/* Text Content */}
               <div className="text-center md:text-left">
-                <h2 className="text-2xl lg:text-3xl font-bold text-orange-500 mb-4">
+                <h2 className="text-2xl lg:text-3xl font-bold text-green-500 mb-4">
                   Join Our Trading Community
                 </h2>
                 <p className="text-md text-gray-400">
@@ -786,29 +786,29 @@ export default function TradersMarathon() {
       </section>
 
       {/* Profits/Results */}
-      <section className="py-20 px-4 bg-linear-to-b from-black via-orange-950/5 to-black">
+      <section className="py-20 px-4 bg-linear-to-b from-black via-green-950/5 to-black">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-5xl font-bold mb-4">Proven <span className="text-orange-500">Results</span></h2>
+            <h2 className="text-3xl md:text-5xl font-bold mb-4">Proven <span className="text-green-500">Results</span></h2>
             <p className="text-gray-400">Real success stories from previous marathoners</p>
           </div>
 
-          <div className="bg-linear-to-br from-orange-500/10 to-transparent border border-orange-500/20 rounded-3xl p-8 md:p-12">
+          <div className="bg-linear-to-br from-green-500/10 to-transparent border border-green-500/20 rounded-3xl p-8 md:p-12">
             <h3 className="text-2xl font-bold mb-6 text-center">Success from Seasons 1, 2, 3 & 4</h3>
             
             <div className="grid md:grid-cols-3 gap-6 mb-8">
-              <div className="bg-black/40 border border-orange-500/30 rounded-xl p-6 text-center">
-                <div className="text-orange-500 text-3xl font-bold mb-2">2x</div>
+              <div className="bg-black/40 border border-green-500/30 rounded-xl p-6 text-center">
+                <div className="text-green-500 text-3xl font-bold mb-2">2x</div>
                 <p className="text-gray-400">Capital Doubled</p>
                 <p className="text-xs text-gray-500 mt-2">Within first month</p>
               </div>
-              <div className="bg-black/40 border border-orange-500/30 rounded-xl p-6 text-center">
-                <div className="text-orange-500 text-3xl font-bold mb-2">3-4%</div>
+              <div className="bg-black/40 border border-green-500/30 rounded-xl p-6 text-center">
+                <div className="text-green-500 text-3xl font-bold mb-2">3-4%</div>
                 <p className="text-gray-400">Monthly Returns</p>
                 <p className="text-xs text-gray-500 mt-2">Consistent profits</p>
               </div>
-              <div className="bg-black/40 border border-orange-500/30 rounded-xl p-6 text-center">
-                <div className="text-orange-500 text-3xl font-bold mb-2">100+</div>
+              <div className="bg-black/40 border border-green-500/30 rounded-xl p-6 text-center">
+                <div className="text-green-500 text-3xl font-bold mb-2">100+</div>
                 <p className="text-gray-400">Successful Traders</p>
                 <p className="text-xs text-gray-500 mt-2">From all seasons</p>
               </div>
@@ -825,58 +825,58 @@ export default function TradersMarathon() {
       <section id="pricing" className="py-20 px-4">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-5xl font-bold mb-4">Simple <span className="text-orange-500">Pricing</span></h2>
+            <h2 className="text-3xl md:text-5xl font-bold mb-4">Simple <span className="text-green-500">Pricing</span></h2>
             <p className="text-gray-400">Invest in your trading future</p>
           </div>
 
           <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
             {/* Payment Plan */}
-            <div className="bg-linear-to-br from-orange-500/10 to-transparent border border-orange-500/20 rounded-3xl p-8 hover:border-orange-500/60 transition-all">
+            <div className="bg-linear-to-br from-green-500/10 to-transparent border border-green-500/20 rounded-3xl p-8 hover:border-green-500/60 transition-all">
               <h3 className="text-2xl font-bold mb-6">Program Fee</h3>
               <div className="mb-6">
-                <div className="text-5xl font-bold text-orange-500 mb-2">₹50,000</div>
+                <div className="text-5xl font-bold text-green-500 mb-2">₹50,000</div>
                 <p className="text-gray-400">Total Program Investment</p>
               </div>
               <div className="space-y-3 mb-8">
                 <div className="flex items-center gap-3">
-                  <div className="w-2 h-2 bg-orange-500 rounded-full"></div>
+                  <div className="w-2 h-2 bg-green-500 rounded-full"></div>
                   <span className="text-gray-300">Inclusive of all taxes</span>
                 </div>
                 <div className="flex items-center gap-3">
-                  <div className="w-2 h-2 bg-orange-500 rounded-full"></div>
+                  <div className="w-2 h-2 bg-green-500 rounded-full"></div>
                   <span className="text-gray-300">Registration: ₹5,000</span>
                 </div>
                 <div className="flex items-center gap-3">
-                  <div className="w-2 h-2 bg-orange-500 rounded-full"></div>
+                  <div className="w-2 h-2 bg-green-500 rounded-full"></div>
                   <span className="text-gray-300">Balance: ₹45,000</span>
                 </div>
                 <div className="flex items-center gap-3">
-                  <div className="w-2 h-2 bg-orange-500 rounded-full"></div>
+                  <div className="w-2 h-2 bg-green-500 rounded-full"></div>
                   <span className="text-gray-300">Before program starts</span>
                 </div>
               </div>
             </div>
 
             {/* Payment Methods */}
-            <div className="bg-linear-to-br from-orange-500/10 to-transparent border border-orange-500/20 rounded-3xl p-8 hover:border-orange-500/60 transition-all">
+            <div className="bg-linear-to-br from-green-500/10 to-transparent border border-green-500/20 rounded-3xl p-8 hover:border-green-500/60 transition-all">
               <h3 className="text-2xl font-bold mb-6">Payment Methods</h3>
               <div className="space-y-3">
-                <div className="flex items-center gap-3 p-4 bg-black/40 rounded-lg border border-orange-500/20">
+                <div className="flex items-center gap-3 p-4 bg-black/40 rounded-lg border border-green-500/20">
                   <span className="text-2xl">💳</span>
                   <span className="text-gray-300">Credit/Debit Cards</span>
                   <span className="text-yellow-400 text-xs">*Charges applicable</span>
                 </div>
-                <div className="flex items-center gap-3 p-4 bg-black/40 rounded-lg border border-orange-500/20">
+                <div className="flex items-center gap-3 p-4 bg-black/40 rounded-lg border border-green-500/20">
                   <span className="text-2xl">🏦</span>
                   <span className="text-gray-300">Net Banking</span>
                   <span className="text-yellow-400 text-xs">*Available</span>
                 </div>
-                <div className="flex items-center gap-3 p-4 bg-black/40 rounded-lg border border-orange-500/20">
+                <div className="flex items-center gap-3 p-4 bg-black/40 rounded-lg border border-green-500/20">
                   <span className="text-2xl">📱</span>
                   <span className="text-gray-300">UPI Payment</span>
                   <span className="text-yellow-400 text-xs">*No charges</span>
                 </div>
-                <div className="flex items-center gap-3 p-4 bg-black/40 rounded-lg border border-orange-500/20">
+                <div className="flex items-center gap-3 p-4 bg-black/40 rounded-lg border border-green-500/20">
                   <span className="text-2xl">💰</span>
                   <span className="text-gray-300">Bank Transfer</span>
                 </div>
@@ -885,8 +885,8 @@ export default function TradersMarathon() {
           </div>
 
           <div className="text-center mt-12">
-            {/* <p className="text-orange-500 font-semibold mb-4">⚠️ Limited Seats Available</p> */}
-            <button onClick={() => setIsPaymentModalOpen(true)} className="bg-linear-to-r from-orange-600 to-orange-500 px-10 py-4 rounded-full font-semibold text-lg hover:shadow-2xl hover:shadow-orange-500/50 transition-all duration-300">
+            {/* <p className="text-green-500 font-semibold mb-4">⚠️ Limited Seats Available</p> */}
+            <button onClick={() => setIsPaymentModalOpen(true)} className="bg-linear-to-r from-green-600 to-green-500 px-10 py-4 rounded-full font-semibold text-lg hover:shadow-2xl hover:shadow-green-500/50 transition-all duration-300">
               Register Now
             </button>
           </div>
@@ -894,35 +894,35 @@ export default function TradersMarathon() {
       </section>
 
       {/* Contact */}
-      <section id="contact" className="py-20 px-4 bg-linear-to-b from-black via-orange-950/5 to-black">
+      <section id="contact" className="py-20 px-4 bg-linear-to-b from-black via-green-950/5 to-black">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-5xl font-bold mb-4">Ready to <span className="text-orange-500">Transform?</span></h2>
+            <h2 className="text-3xl md:text-5xl font-bold mb-4">Ready to <span className="text-green-500">Transform?</span></h2>
             <p className="text-gray-400">Join Traders Marathon 5.0 and start your journey toward consistent profits</p>
           </div>
 
           <div className="grid md:grid-cols-3 gap-8 mb-12">
-            <div className="bg-linear-to-br from-orange-500/10 to-transparent border border-orange-500/20 rounded-2xl p-8 text-center hover:border-orange-500/40 transition-all">
-              <div className="bg-orange-500/20 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
-                <Phone className="text-orange-500" size={28} />
+            <div className="bg-linear-to-br from-green-500/10 to-transparent border border-green-500/20 rounded-2xl p-8 text-center hover:border-green-500/40 transition-all">
+              <div className="bg-green-500/20 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                <Phone className="text-green-500" size={28} />
               </div>
               <h3 className="font-semibold text-lg mb-2">Call Us</h3>
               <p className="text-gray-400 mb-2">+91 9266400402</p>
               <p className="text-sm text-gray-500">Available Mon-Fri, 10 AM - 6 PM</p>
             </div>
 
-            <div className="bg-linear-to-br from-orange-500/10 to-transparent border border-orange-500/20 rounded-2xl p-8 text-center hover:border-orange-500/40 transition-all">
-              <div className="bg-orange-500/20 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
-                <Mail className="text-orange-500" size={28} />
+            <div className="bg-linear-to-br from-green-500/10 to-transparent border border-green-500/20 rounded-2xl p-8 text-center hover:border-green-500/40 transition-all">
+              <div className="bg-green-500/20 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                <Mail className="text-green-500" size={28} />
               </div>
               <h3 className="font-semibold text-lg mb-2">Email Us</h3>
-              <p className="text-gray-400 mb-2">admissions@aspirenowglobal.com</p>
+              <p className="text-gray-400 mb-2">support@tradecartel.in</p>
               <p className="text-sm text-gray-500">We'll respond within 24 hours</p>
             </div>
 
-            <div className="bg-linear-to-br from-orange-500/10 to-transparent border border-orange-500/20 rounded-2xl p-8 text-center hover:border-orange-500/40 transition-all">
-              <div className="bg-orange-500/20 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
-                <MapPin className="text-orange-500" size={28} />
+            <div className="bg-linear-to-br from-green-500/10 to-transparent border border-green-500/20 rounded-2xl p-8 text-center hover:border-green-500/40 transition-all">
+              <div className="bg-green-500/20 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                <MapPin className="text-green-500" size={28} />
               </div>
               <h3 className="font-semibold text-lg mb-2">Visit Us</h3>
               <p className="text-gray-400 mb-2">ERA CASA PICASSO, Tower A, 8th floor, Baharampur Naya, Sector 61, Gurugram, Ghata, Haryana 122098</p>
@@ -930,7 +930,7 @@ export default function TradersMarathon() {
             </div>
           </div>
 
-          <div className="bg-linear-to-br from-orange-500/5 to-transparent border border-orange-500/20 rounded-3xl p-8 md:p-12">
+          <div className="bg-linear-to-br from-green-500/5 to-transparent border border-green-500/20 rounded-3xl p-8 md:p-12">
             <h3 className="text-2xl font-bold mb-6 text-center">Enquire Now</h3>
             <form
               className={`space-y-4 max-w-2xl mx-auto transition-opacity duration-300 ${isSubmitting ? "opacity-60" : ""}`}
@@ -945,17 +945,17 @@ export default function TradersMarathon() {
                 </div>
               )}
               <div className="grid md:grid-cols-2 gap-4">
-                <input name="name" type="text" placeholder="Your Full Name" className="bg-black/40 border border-orange-500/20 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-orange-500/60 transition-all" />
-                <input name="email" type="email" placeholder="Your Email" className="bg-black/40 border border-orange-500/20 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-orange-500/60 transition-all" suppressHydrationWarning autoComplete="off" />
+                <input name="name" type="text" placeholder="Your Full Name" className="bg-black/40 border border-green-500/20 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-green-500/60 transition-all" />
+                <input name="email" type="email" placeholder="Your Email" className="bg-black/40 border border-green-500/20 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-green-500/60 transition-all" suppressHydrationWarning autoComplete="off" />
               </div>
               <div className="grid md:grid-cols-2 gap-4">
-                <input name="phone" type="tel" placeholder="+91" pattern="[0-9]{10}" className="bg-black/40 border border-orange-500/20 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-orange-500/60 transition-all" />
-                <input name="experience" type="number" placeholder="Trading Experience" pattern="[0-1]{2}" className="bg-black/40 border border-orange-500/20 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-orange-500/60 transition-all" />
+                <input name="phone" type="tel" placeholder="+91" pattern="[0-9]{10}" className="bg-black/40 border border-green-500/20 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-green-500/60 transition-all" />
+                <input name="experience" type="number" placeholder="Trading Experience" pattern="[0-1]{2}" className="bg-black/40 border border-green-500/20 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-green-500/60 transition-all" />
               </div>
-              <textarea name="message" placeholder="Any questions or comments?" rows={4} className="w-full bg-black/40 border border-orange-500/20 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-orange-500/60 transition-all"></textarea>
+              <textarea name="message" placeholder="Any questions or comments?" rows={4} className="w-full bg-black/40 border border-green-500/20 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-green-500/60 transition-all"></textarea>
               <button
                 type="submit"
-                className="w-full bg-linear-to-r from-orange-600 to-orange-500 px-8 py-4 rounded-full font-semibold text-lg hover:shadow-2xl hover:shadow-orange-500/50 transition-all duration-300 disabled:opacity-70 disabled:cursor-not-allowed"
+                className="w-full bg-linear-to-r from-green-600 to-green-500 px-8 py-4 rounded-full font-semibold text-lg hover:shadow-2xl hover:shadow-green-500/50 transition-all duration-300 disabled:opacity-70 disabled:cursor-not-allowed"
                 disabled={isSubmitting}
               >
                 {isSubmitting ? "Submitting..." : "Submit"}
@@ -966,11 +966,11 @@ export default function TradersMarathon() {
       </section>
 
       {/* Gallery Section */}
-      <section className="py-20 px-4 bg-linear-to-b from-black via-orange-950/5 to-black">
+      <section className="py-20 px-4 bg-linear-to-b from-black via-green-950/5 to-black">
         <div className="w-full max-w-7xl mx-auto">
           <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white mb-6 text-center">
             Explore Our 
-            <span className="text-orange-500"> Gallery</span>
+            <span className="text-green-500"> Gallery</span>
           </h1>
           
           {/* Gallery Container */}
@@ -986,7 +986,7 @@ export default function TradersMarathon() {
       </section>
 
       {/* Footer */}
-      <footer className="py-12 px-4 border-t border-orange-500/20">
+      <footer className="py-12 px-4 border-t border-green-500/20">
         <div className="max-w-6xl mx-auto">
           <div className="grid md:grid-cols-4 gap-8 mb-8">
             <div>
@@ -996,54 +996,54 @@ export default function TradersMarathon() {
             <div>
               <h4 className="font-semibold mb-4">Quick Links</h4>
               <ul className="space-y-2 text-sm text-gray-400">
-                <li><button onClick={() => scrollToSection('home')} className="hover:text-orange-500 transition-colors">Home</button></li>
-                <li><button onClick={() => scrollToSection('features')} className="hover:text-orange-500 transition-colors">Features</button></li>
-                <li><button onClick={() => scrollToSection('mentors')} className="hover:text-orange-500 transition-colors">Mentors</button></li>
-                <li><button onClick={() => scrollToSection('pricing')} className="hover:text-orange-500 transition-colors">Pricing</button></li>
+                <li><button onClick={() => scrollToSection('home')} className="hover:text-green-500 transition-colors">Home</button></li>
+                <li><button onClick={() => scrollToSection('features')} className="hover:text-green-500 transition-colors">Features</button></li>
+                <li><button onClick={() => scrollToSection('mentors')} className="hover:text-green-500 transition-colors">Mentors</button></li>
+                <li><button onClick={() => scrollToSection('pricing')} className="hover:text-green-500 transition-colors">Pricing</button></li>
               </ul>
             </div>
             <div>
               <h4 className="font-semibold mb-4">Program</h4>
               <ul className="space-y-2 text-sm text-gray-400">
-                <li><button onClick={() => scrollToSection('features')} className="hover:text-orange-500 transition-colors">What You'll Learn</button></li>
-                <li><button onClick={() => scrollToSection('mentors')} className="hover:text-orange-500 transition-colors">Meet Mentors</button></li>
-                <li><button onClick={() => scrollToSection('pricing')} className="hover:text-orange-500 transition-colors">Pricing</button></li>
-                <li><button onClick={() => scrollToSection('contact')} className="hover:text-orange-500 transition-colors">Contact</button></li>
+                <li><button onClick={() => scrollToSection('features')} className="hover:text-green-500 transition-colors">What You'll Learn</button></li>
+                <li><button onClick={() => scrollToSection('mentors')} className="hover:text-green-500 transition-colors">Meet Mentors</button></li>
+                <li><button onClick={() => scrollToSection('pricing')} className="hover:text-green-500 transition-colors">Pricing</button></li>
+                <li><button onClick={() => scrollToSection('contact')} className="hover:text-green-500 transition-colors">Contact</button></li>
               </ul>
             </div>
             <div>
               <h4 className="font-semibold mb-4">Support</h4>
               <ul className="space-y-3 text-sm text-gray-400">
                 <li className="flex items-center gap-2">
-                  <Phone className="w-4 h-4 text-orange-500"/> 
+                  <Phone className="w-4 h-4 text-green-500"/> 
                   +91 9266400402
                 </li>
                 <li className="flex items-center gap-2">
-                  <Mail className="w-4 h-4 text-orange-500"/> 
-                  admissions@aspirenowglobal.com
+                  <Mail className="w-4 h-4 text-green-500"/> 
+                  support@tradecartel.in
                 </li>
                 <li className="flex items-start gap-2">
                   <div className="flex items-start gap-2">
-                  <MapPin className="w-4 h-4 text-orange-500"/> 
+                  <MapPin className="w-4 h-4 text-green-500"/> 
                   </div>
                   ERA CASA PICASSO, Tower A, 8th floor, Baharampur Naya, Sector 61, Gurugram, Ghata, Haryana 122098
                 </li>
                 <li className="flex items-center gap-2">
-                  <Clock className="w-4 h-4 text-orange-500"/> 
+                  <Clock className="w-4 h-4 text-green-500"/> 
                   Mon-Fri, 11 AM - 7 PM
                 </li>
               </ul>
             </div>
           </div>
-          <div className="border-t border-orange-500/20 pt-8">
+          <div className="border-t border-green-500/20 pt-8">
             <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-              <p className="text-gray-500 text-sm">© 2024 Traders Marathon. All rights reserved.</p>
+              <p className="text-gray-500 text-sm">© 2024 Trade Cartel. All rights reserved.</p>
               <div className="flex gap-6 text-sm text-gray-500">
-                <button className="hover:text-orange-500 transition-colors">Privacy Policy</button>
-                <button className="hover:text-orange-500 transition-colors">Terms of Service</button>
+                <button className="hover:text-green-500 transition-colors">Privacy Policy</button>
+                <button className="hover:text-green-500 transition-colors">Terms of Service</button>
               </div>
             </div>
-            <p className="text-xs text-amber-700 mt-10 text-center">
+            <p className="text-xs text-emerald-700 mt-10 text-center">
               Disclaimer: Trading involves risk. Past performance does not guarantee future results. Only trade with capital you can afford to lose.
             </p>
           </div>
@@ -1059,4 +1059,5 @@ function setIsFading(arg0: boolean) {
 function setDisplayedImages(arg0: any[]) {
   throw new Error("Function not implemented.");
 }
+
 

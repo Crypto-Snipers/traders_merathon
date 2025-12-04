@@ -40,7 +40,7 @@ const PaymentSuccessModal: React.FC<PaymentSuccessModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="relative w-full max-w-md bg-gradient-to-br from-amber-900/90 to-amber-950/90 border-2 border-amber-500/50 rounded-2xl shadow-2xl overflow-hidden animate-in zoom-in slide-in-from-bottom-4 duration-300">
+      <div className="relative w-full max-w-md bg-gradient-to-br from-emerald-900/90 to-emerald-950/90 border-2 border-emerald-500/50 rounded-2xl shadow-2xl overflow-hidden animate-in zoom-in slide-in-from-bottom-4 duration-300">
         
         {/* Success Icon */}
         <div className="flex flex-col items-center justify-center p-8 pt-12">
@@ -82,16 +82,16 @@ const PaymentSuccessModal: React.FC<PaymentSuccessModalProps> = ({
           {/* Manual close button */}
           <button
             onClick={onClose}
-            className="mt-4 px-6 py-2 bg-amber-600 hover:bg-amber-500 text-white font-semibold rounded-lg transition-colors"
+            className="mt-4 px-6 py-2 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold rounded-lg transition-colors"
           >
             Close
           </button>
         </div>
 
         {/* Decorative elements */}
-        <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-amber-400 via-amber-500 to-amber-600"></div>
-        <div className="absolute -top-20 -right-20 w-40 h-40 bg-amber-500/10 rounded-full blur-3xl"></div>
-        <div className="absolute -bottom-20 -left-20 w-40 h-40 bg-amber-500/10 rounded-full blur-3xl"></div>
+        <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-emerald-400 via-emerald-500 to-emerald-600"></div>
+        <div className="absolute -top-20 -right-20 w-40 h-40 bg-emerald-500/10 rounded-full blur-3xl"></div>
+        <div className="absolute -bottom-20 -left-20 w-40 h-40 bg-emerald-500/10 rounded-full blur-3xl"></div>
       </div>
     </div>
   );
