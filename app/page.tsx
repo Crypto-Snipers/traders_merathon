@@ -1048,6 +1048,7 @@ export default function TradersMarathon() {
               <div className="flex gap-6 text-md text-gray-500">
                 <Link href="/privacy-policy" className="hover:text-green-500 transition-colors">Privacy Policy</Link>
                 <Link href="/terms-of-service" className="hover:text-green-500 transition-colors">Terms of Service</Link>
+                <Link href="/cancellations-refunds" className="hover:text-green-500 transition-colors">Cancellations & Refunds</Link>
               </div>
             </div>
             <p className="text-xs text-emerald-700 mt-10 text-center">
