@@ -13,6 +13,21 @@ export async function POST(request: Request) {
             description
         } = body;
 
+        console.log('Verify Route - Received:', {
+            razorpay_payment_id,
+            razorpay_order_id,
+            razorpay_signature: razorpay_signature ? 'Present' : 'Missing',
+            amount
+        });
+
+        if (!process.env.RAZORPAY_KEY_SECRET) {
+            console.error('RAZORPAY_KEY_SECRET is missing in environment variables');
+            return NextResponse.json(
+                { success: false, error: 'Server misconfiguration: Missing Razorpay Secret' },
+                { status: 500 }
+            );
+        }
+
         // Verify signature
         const generatedSignature = crypto
             .createHmac('sha256', process.env.RAZORPAY_KEY_SECRET!)
@@ -53,6 +68,14 @@ export async function POST(request: Request) {
 
     } catch (error) {
         console.error('Error verifying payment:', error);
+
+        // Detailed error logging
+        if (error instanceof Error) {
+            console.error('Error stack:', error.stack);
+            console.error('Error name:', error.name);
+            console.error('Error message:', error.message);
+        }
+
         return NextResponse.json(
             {
                 success: false,
@@ -63,3 +86,5 @@ export async function POST(request: Request) {
         );
     }
 }
+
+
