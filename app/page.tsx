@@ -275,7 +275,7 @@ export default function TradersMarathon() {
       </nav>
 
       {/* Hero Section */}
-      <section id="home" className="relative min-h-screen flex flex-col items-center justify-center px-4 overflow-hidden bg-cover bg-center bg-no-repeat" suppressHydrationWarning>
+      <section id="home" className="py-10 relative min-h-screen flex flex-col items-center justify-center px-4 overflow-hidden bg-cover bg-center bg-no-repeat" suppressHydrationWarning>
         
         {/* Desktop Banner */}
         <Image
@@ -342,26 +342,26 @@ export default function TradersMarathon() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 w-full px-4">
             <div className="bg-linear-to-br from-green-500/10 to-transparent border border-green-500/20 rounded-2xl p-6 text-center">
               <div className="text-3xl md:text-4xl font-bold text-green-500 mb-2">2</div>
-              <div className="text-sm text-gray-400">Weeks Program</div>
+              <div className="text-md text-gray-400">Weeks Program</div>
             </div>
             <div className="bg-linear-to-br from-green-500/10 to-transparent border border-green-500/20 rounded-2xl p-6 text-center">
               <div className="text-3xl md:text-4xl font-bold text-green-500 mb-2">3</div>
-              <div className="text-sm text-gray-400">Markets Covered</div>
+              <div className="text-md text-gray-400">Markets Covered</div>
             </div>
             <div className="bg-linear-to-br from-green-500/10 to-transparent border border-green-500/20 rounded-2xl p-6 text-center">
               <div className="text-3xl md:text-4xl font-bold text-green-500 mb-2">8</div>
-              <div className="text-sm text-gray-400">Strategies Taught</div>
+              <div className="text-md text-gray-400">Strategies Taught</div>
             </div>
             <div className="bg-linear-to-br from-green-500/10 to-transparent border border-green-500/20 rounded-2xl p-6 text-center">
               <div className="text-3xl md:text-4xl font-bold text-green-500 mb-2">5x</div>
-              <div className="text-sm text-gray-400">Growth Target</div>
+              <div className="text-md text-gray-400">Growth Target</div>
             </div>
           </div>
         </div>
       </section>
 
       {/* What is Traders Marathon */}
-      <section className="py-20 px-4 relative">
+      <section className="bg-gray-900 py-20 px-4 relative">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
             <h2 className="text-3xl md:text-5xl font-bold mb-4">What is <span className="text-green-500">Traders Marathon?</span></h2>
@@ -430,7 +430,7 @@ export default function TradersMarathon() {
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
             <h2 className="text-3xl md:text-5xl font-bold mb-4">Prerequisites</h2>
-            <p className="text-gray-400">What you need before joining</p>
+            <p className="text-gray-400 text-lg">What you need before joining</p>
           </div>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -455,6 +455,10 @@ export default function TradersMarathon() {
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
             <h2 className="text-3xl md:text-5xl font-bold mb-4">Markets <span className="text-green-500">Covered</span></h2>
+            <p className="text-gray-400 text-lg mb-2">
+              We cover the most active and profitable markets so you can
+              trade with confidence.
+            </p>
             <div className="w-24 h-1 bg-linear-to-r from-green-600 to-green-400 mx-auto rounded-full"></div>
           </div>
 
@@ -508,11 +512,11 @@ export default function TradersMarathon() {
       </section>
 
       {/* Features/What You'll Learn */}
-      <section id="features" className="py-20 px-4 bg-linear-to-b from-black via-green-950/5 to-black">
+      <section id="features" className="py-20 px-4 bg-gray-900">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
             <h2 className="text-3xl md:text-5xl font-bold mb-4">What You'll <span className="text-green-500">Learn</span></h2>
-            <p className="text-gray-400">Comprehensive curriculum designed for results</p>
+            <p className="text-gray-400 text-lg">Comprehensive curriculum designed for results</p>
           </div>
 
           <div className="space-y-6">
@@ -574,7 +578,7 @@ export default function TradersMarathon() {
       </section>
 
       {/* Why This Marathon */}
-      <section className="py-20 px-4">
+      <section className="py-10 px-4">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
             <h2 className="text-3xl md:text-5xl font-bold mb-4">Why <span className="text-green-500">This Marathon?</span></h2>
@@ -603,11 +607,11 @@ export default function TradersMarathon() {
       </section>
 
       {/* Perks */}
-      <section className="py-20 px-4 bg-linear-to-b from-black via-green-950/5 to-black">
+      <section className="py-10 px-4 bg-gray-200/10">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
             <h2 className="text-3xl md:text-5xl font-bold mb-4">Exclusive <span className="text-green-500">Perks</span></h2>
-            <p className="text-gray-400">Everything you get with enrollment</p>
+            <p className="text-gray-400 text-lg">Everything you get with enrollment</p>
           </div>
 
           <div className="grid md:grid-cols-2 gap-8">
@@ -651,7 +655,7 @@ export default function TradersMarathon() {
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
             <h2 className="text-3xl md:text-5xl font-bold mb-4">Meet Your <span className="text-green-500">Mentors</span></h2>
-            <p className="text-gray-400">Learn from industry experts with proven track records</p>
+            <p className="text-gray-400 text-lg">Learn from industry experts with proven track records</p>
           </div>
 
           <div className="grid md:grid-cols-2 gap-8">
@@ -698,7 +702,7 @@ export default function TradersMarathon() {
       </section>
 
       {/* Join Our Dicord */}
-      <section className="py-20 px-4 bg-linear-to-b from-black via-green-950/5 to-black">
+      <section className="py-10 px-4 bg-linear-to-b from-black via-green-950/5 to-black">
         {/* Main container for the two-column layout */}
         <div className="container mx-auto max-w-7xl">
           <div className="flex flex-col md:flex-row md:space-x-8 lg:space-x-12">
@@ -787,7 +791,7 @@ export default function TradersMarathon() {
       </section>
 
       {/* Profits/Results */}
-      <section className="py-20 px-4 bg-linear-to-b from-black via-green-950/5 to-black">
+      <section className="py-20 px-4 bg-blue-950/40">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
             <h2 className="text-3xl md:text-5xl font-bold mb-4">Proven <span className="text-green-500">Results</span></h2>
@@ -816,7 +820,7 @@ export default function TradersMarathon() {
             </div>
             
             <p className="text-center text-gray-400 text-sm">
-              <strong>Disclaimer:</strong> Trading involves risk. Past performance does not guarantee future results. Only trade with capital you can afford to lose.
+              <strong>Disclaimer:</strong> Trading involves risk. Past performance does not guarantee future results. Only trade with capital you can afford to risk.
             </p>
           </div>
         </div>
@@ -895,7 +899,7 @@ export default function TradersMarathon() {
       </section>
 
       {/* Contact */}
-      <section id="contact" className="py-20 px-4 bg-linear-to-b from-black via-green-950/5 to-black">
+      <section id="contact" className="py-20 px-4 bg-white/10">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
             <h2 className="text-3xl md:text-5xl font-bold mb-4">Ready to <span className="text-green-500">Transform?</span></h2>
@@ -926,7 +930,7 @@ export default function TradersMarathon() {
                 <MapPin className="text-green-500" size={28} />
               </div>
               <h3 className="font-semibold text-lg mb-2">Visit Us</h3>
-              <p className="text-gray-400 mb-2">ERA CASA PICASSO, Tower A, 8th floor, Baharampur Naya, Sector 61, Gurugram, Ghata, Haryana 122098</p>
+              <p className="text-gray-400 mb-2">LEVIOSA GLOBAL SOLUTIONS PRIVATE LIMITED, Tower A, 8th floor, Baharampur Naya, Sector 61, Gurugram, Ghata, Haryana 122098</p>
               <p className="text-sm text-gray-500">11 AM - 7 PM, Mon-Fri</p>
             </div>
           </div>
@@ -967,7 +971,7 @@ export default function TradersMarathon() {
       </section>
 
       {/* Gallery Section */}
-      <section className="py-20 px-4 bg-linear-to-b from-black via-green-950/5 to-black">
+      <section className="py-20 px-4 bg-gray-200/10">
         <div className="w-full max-w-7xl mx-auto">
           <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white mb-6 text-center">
             Explore Our 
@@ -992,10 +996,10 @@ export default function TradersMarathon() {
           <div className="grid md:grid-cols-4 gap-8 mb-8">
             <div>
               <Image src={TradersMarathonLogo} alt="Traders Marathon Logo" width={200} height={100} className="h-12 md:h-12 w-auto mb-2 -ml-4" suppressHydrationWarning />
-              <p className="text-gray-400 text-lg">Your fast-track to profitable trading in Crypto, Forex & Gold markets.</p>
+              <p className="text-gray-400 text-md">Your fast-track to profitable trading in Crypto, Forex & Gold markets.</p>
             </div>
             <div>
-              <h4 className="font-semibold mb-4">Quick Links</h4>
+              <h4 className="font-semibold mb-4 text-md">Quick Links</h4>
               <ul className="space-y-2 text-sm text-gray-400">
                 <li><button onClick={() => scrollToSection('home')} className="hover:text-green-500 transition-colors">Home</button></li>
                 <li><button onClick={() => scrollToSection('features')} className="hover:text-green-500 transition-colors">Features</button></li>
@@ -1004,8 +1008,8 @@ export default function TradersMarathon() {
               </ul>
             </div>
             <div>
-              <h4 className="font-semibold mb-4">Program</h4>
-              <ul className="space-y-2 text-sm text-gray-400">
+              <h4 className="font-semibold mb-4 text-md">Program</h4>
+              <ul className="space-y-2 text-md text-gray-400">
                 <li><button onClick={() => scrollToSection('features')} className="hover:text-green-500 transition-colors">What You'll Learn</button></li>
                 <li><button onClick={() => scrollToSection('mentors')} className="hover:text-green-500 transition-colors">Meet Mentors</button></li>
                 <li><button onClick={() => scrollToSection('pricing')} className="hover:text-green-500 transition-colors">Pricing</button></li>
@@ -1013,8 +1017,8 @@ export default function TradersMarathon() {
               </ul>
             </div>
             <div>
-              <h4 className="font-semibold mb-4">Support</h4>
-              <ul className="space-y-3 text-sm text-gray-400">
+              <h4 className="font-semibold mb-4 text-md">Support</h4>
+              <ul className="space-y-3 text-md text-gray-400">
                 <li className="flex items-center gap-2">
                   <Phone className="w-4 h-4 text-green-500"/> 
                   +91 9266400402
@@ -1027,7 +1031,7 @@ export default function TradersMarathon() {
                   <div className="flex items-start gap-2">
                   <MapPin className="w-4 h-4 text-green-500"/> 
                   </div>
-                  ERA CASA PICASSO, Tower A, 8th floor, Baharampur Naya, Sector 61, Gurugram, Ghata, Haryana 122098
+                  LEVIOSA GLOBAL SOLUTIONS PRIVATE LIMITED, Tower A, 8th floor, Baharampur Naya, Sector 61, Gurugram, Ghata, Haryana 122098
                 </li>
                 <li className="flex items-center gap-2">
                   <Clock className="w-4 h-4 text-green-500"/> 
@@ -1038,14 +1042,14 @@ export default function TradersMarathon() {
           </div>
           <div className="border-t border-green-500/20 pt-8">
             <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-              <p className="text-gray-500 text-sm">© 2024 Trade Cartel. All rights reserved.</p>
-              <div className="flex gap-6 text-sm text-gray-500">
+              <p className="text-gray-500 text-md">© 2024 Trade Cartel. All rights reserved.</p>
+              <div className="flex gap-6 text-md text-gray-500">
                 <Link href="/privacy-policy" className="hover:text-green-500 transition-colors">Privacy Policy</Link>
                 <Link href="/terms-of-service" className="hover:text-green-500 transition-colors">Terms of Service</Link>
               </div>
             </div>
             <p className="text-xs text-emerald-700 mt-10 text-center">
-              Disclaimer: Trading involves risk. Past performance does not guarantee future results. Only trade with capital you can afford to lose.
+              Disclaimer: Trading involves risk. Past performance does not guarantee future results. Only trade with capital you can afford to risk.
             </p>
           </div>
         </div>

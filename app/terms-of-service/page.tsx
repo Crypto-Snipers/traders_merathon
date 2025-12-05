@@ -36,16 +36,16 @@ export default function TermsOfService() {
 
           <section>
             <h2 className="text-2xl font-semibold text-white mb-4">
-              2. Educational Services
+              2. Educational Services Disclaimer
             </h2>
-            <p>
-              The content provided by Trade Cartel is for educational and
-              informational purposes only. It should not be construed as
-              financial advice. Trading in financial markets involves a high
-              level of risk and may not be suitable for all investors. You
-              should carefully consider your investment objectives, level of
-              experience, and risk appetite before deciding to trade.
-            </p>
+            <div className="p-6 bg-gradient-to-br from-[#16b67e]/10 to-[#16b67e]/5 border border-[#16b67e]/30 rounded-xl">
+              <p className="mb-4">
+                The content provided by Trade Cartel is intended solely for educational and informational purposes and should not be interpreted as financial advice. Trading in financial markets carries significant risk and may not be suitable for all individuals. We strongly recommend that you evaluate your investment objectives, experience level, and risk tolerance before engaging in any trading activities.
+              </p>
+              <p className="font-semibold text-white">
+                Please note that all fees paid are non-refundable. In the event that the full course fee is not paid, Trade Cartel reserves the right to terminate your classes without any obligation to issue a refund.
+              </p>
+            </div>
           </section>
 
           <section>

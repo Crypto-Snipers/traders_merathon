@@ -36,7 +36,21 @@ export default function PrivacyPolicy() {
 
           <section>
             <h2 className="text-2xl font-semibold text-white mb-4">
-              2. Information We Collect
+              2. Educational Services Disclaimer
+            </h2>
+            <div className="p-6 bg-gradient-to-br from-[#16b67e]/10 to-[#16b67e]/5 border border-[#16b67e]/30 rounded-xl">
+              <p className="mb-4">
+                The content provided by Trade Cartel is intended solely for educational and informational purposes and should not be interpreted as financial advice. Trading in financial markets carries significant risk and may not be suitable for all individuals. We strongly recommend that you evaluate your investment objectives, experience level, and risk tolerance before engaging in any trading activities.
+              </p>
+              <p className="font-semibold text-white">
+                Please note that all fees paid are non-refundable. In the event that the full course fee is not paid, Trade Cartel reserves the right to terminate your classes without any obligation to issue a refund.
+              </p>
+            </div>
+          </section>
+
+          <section>
+            <h2 className="text-2xl font-semibold text-white mb-4">
+              3. Information We Collect
             </h2>
             <p className="mb-4">
               We may collect, use, store and transfer different kinds of
@@ -67,7 +81,7 @@ export default function PrivacyPolicy() {
 
           <section>
             <h2 className="text-2xl font-semibold text-white mb-4">
-              3. How We Use Your Personal Data
+              4. How We Use Your Personal Data
             </h2>
             <p className="mb-4">
               We will only use your personal data when the law allows us to.
@@ -92,7 +106,7 @@ export default function PrivacyPolicy() {
 
           <section>
             <h2 className="text-2xl font-semibold text-white mb-4">
-              4. Data Security
+              5. Data Security
             </h2>
             <p>
               We have put in place appropriate security measures to prevent your
@@ -106,7 +120,7 @@ export default function PrivacyPolicy() {
 
           <section>
             <h2 className="text-2xl font-semibold text-white mb-4">
-              5. Contact Us
+              6. Contact Us
             </h2>
             <p>
               If you have any questions about this privacy policy or our privacy
