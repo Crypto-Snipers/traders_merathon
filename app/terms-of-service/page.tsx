@@ -50,7 +50,18 @@ export default function TermsOfService() {
 
           <section>
             <h2 className="text-2xl font-semibold text-white mb-4">
-              3. Risk Disclosure
+              3. Refund & Cancellation Policy
+            </h2>
+            <div className="p-6 bg-gradient-to-br from-red-500/10 to-red-500/5 border border-red-500/30 rounded-xl">
+              <p>
+                All fees paid to Trade Cartel for any trading-related courses, programs, or services are strictly non-refundable under any circumstances. Once a student enrolls and makes the payment—whether partial or full—the fee is considered final and cannot be reversed, cancelled, or transferred. If a student fails to complete the full payment within the stipulated timeline, Trade Cartel reserves the right to suspend or terminate access to classes, course materials, or community groups without any obligation to provide a refund or compensation. By enrolling with Trade Cartel, students acknowledge and agree to this policy in full.
+              </p>
+            </div>
+          </section>
+
+          <section>
+            <h2 className="text-2xl font-semibold text-white mb-4">
+              4. Risk Disclosure
             </h2>
             <p className="mb-4">
               <strong>
@@ -71,7 +82,7 @@ export default function TermsOfService() {
 
           <section>
             <h2 className="text-2xl font-semibold text-white mb-4">
-              4. Intellectual Property
+              5. Intellectual Property
             </h2>
             <p>
               All content included on this site, such as text, graphics, logos,
@@ -83,7 +94,7 @@ export default function TermsOfService() {
 
           <section>
             <h2 className="text-2xl font-semibold text-white mb-4">
-              5. User Conduct
+              6. User Conduct
             </h2>
             <p>
               You agree to use the website only for lawful purposes. You agree
@@ -95,7 +106,7 @@ export default function TermsOfService() {
 
           <section>
             <h2 className="text-2xl font-semibold text-white mb-4">
-              6. Limitation of Liability
+              7. Limitation of Liability
             </h2>
             <p>
               Trade Cartel shall not be liable for any direct, indirect,
@@ -108,7 +119,7 @@ export default function TermsOfService() {
 
           <section>
             <h2 className="text-2xl font-semibold text-white mb-4">
-              7. Changes to Terms
+              8. Changes to Terms
             </h2>
             <p>
               Trade Cartel reserves the right to update or modify these Terms of

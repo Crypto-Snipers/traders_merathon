@@ -18,6 +18,7 @@ import ThankYouModal from "./components/ThankYouModal";
 import PaymentModal from "./components/PaymentModal";
 import PaymentSuccessModal from "./components/PaymentSuccessModal";
 import MobileBanner from "./assets/mobile-banner.jpg";
+import ForexIcon from "./assets/forex.png";
 
 
 interface GalleryItemData {
@@ -482,7 +483,9 @@ export default function TradersMarathon() {
             <div className="group relative bg-linear-to-br from-green-500/10 to-transparent border border-green-500/20 rounded-3xl p-8 hover:border-green-500/60 transition-all hover:scale-105">
               <div className="absolute inset-0 bg-linear-to-br from-green-600/10 to-transparent opacity-0 group-hover:opacity-100 rounded-3xl transition-opacity"></div>
               <div className="relative">
-                <div className="text-4xl mb-4">💱</div>
+                <div className="text-4xl mb-4">
+                  <Image src={ForexIcon} alt="Forex" width={40} height={40} className="w-10 h-10" />
+                </div>
                 <h3 className="text-2xl font-bold mb-3">Forex</h3>
                 <p className="text-gray-400 mb-4">All major currency pairs and cross pairs</p>
                 <div className="flex flex-wrap gap-2">
@@ -1000,7 +1003,7 @@ export default function TradersMarathon() {
             </div>
             <div>
               <h4 className="font-semibold mb-4 text-md">Quick Links</h4>
-              <ul className="space-y-2 text-sm text-gray-400">
+              <ul className="space-y-2 text-md text-gray-400">
                 <li><button onClick={() => scrollToSection('home')} className="hover:text-green-500 transition-colors">Home</button></li>
                 <li><button onClick={() => scrollToSection('features')} className="hover:text-green-500 transition-colors">Features</button></li>
                 <li><button onClick={() => scrollToSection('mentors')} className="hover:text-green-500 transition-colors">Mentors</button></li>
@@ -1012,13 +1015,12 @@ export default function TradersMarathon() {
               <ul className="space-y-2 text-md text-gray-400">
                 <li><button onClick={() => scrollToSection('features')} className="hover:text-green-500 transition-colors">What You'll Learn</button></li>
                 <li><button onClick={() => scrollToSection('mentors')} className="hover:text-green-500 transition-colors">Meet Mentors</button></li>
-                <li><button onClick={() => scrollToSection('pricing')} className="hover:text-green-500 transition-colors">Pricing</button></li>
                 <li><button onClick={() => scrollToSection('contact')} className="hover:text-green-500 transition-colors">Contact</button></li>
               </ul>
             </div>
             <div>
               <h4 className="font-semibold mb-4 text-md">Support</h4>
-              <ul className="space-y-3 text-md text-gray-400">
+              <ul className="space-y-2 text-md text-gray-400">
                 <li className="flex items-center gap-2">
                   <Phone className="w-4 h-4 text-green-500"/> 
                   +91 9266400402
