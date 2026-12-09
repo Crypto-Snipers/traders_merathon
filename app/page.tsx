@@ -256,12 +256,12 @@ export default function TradersMarathon() {
     {
       icon: Building2,
       title: "Professional Setup",
-      desc: "ANG Classroom access (11 AM - 7 PM, Mon-Fri)",
+      desc: "Classroom access (11 AM - 7 PM, Mon-Fri)",
     },
     {
       icon: TrendingUp,
       title: "Proven Track Record",
-      desc: "Success stories from Seasons 1, 2, 3 & 4",
+      desc: "Success stories from Seasons 1, 2, 3 , 4, 5 & 6",
     },
     {
       icon: GraduationCap,
@@ -426,7 +426,7 @@ export default function TradersMarathon() {
           muted
           playsInline
           preload="auto"
-          poster="/hero_banner_2.jpg"
+          // poster="/hero_banner_2.jpg"
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-80 z-0"
           suppressHydrationWarning
@@ -480,7 +480,7 @@ export default function TradersMarathon() {
 
               <AnimateIn variant="fadeInUp" delay={200} immediate>
                 <p className="text-base sm:text-lg font-light text-white/90 leading-relaxed mb-8 max-w-2xl">
-                  Master Crypto, Forex &amp; Gold trading in just 2 weeks. Learn
+                  Master Crypto, Forex &amp; Gold trading in just 1 weeks. Learn
                   from experts with 5-12+ years of experience and grow your
                   capital from $1,000 to $5,000+
                 </p>
@@ -559,7 +559,7 @@ export default function TradersMarathon() {
           </div>
           <div className="flex items-center gap-2.5">
             <span className="w-2 h-2 rounded-full bg-[#c6fb3d]" />
-            <span>2 Weeks Intensive + 1 Month Live</span>
+            <span>1 Weeks Intensive + 1 Month Live</span>
           </div>
           <div className="flex items-center gap-2.5">
             <span className="w-2 h-2 rounded-full bg-[#c6fb3d]" />
@@ -645,7 +645,7 @@ export default function TradersMarathon() {
                     </div>
                     <div>
                       <h4 className="text-lg font-semibold text-[#c6fb3d] mb-1">
-                        2 Week Intensive Learning
+                        1 Week Intensive Learning
                       </h4>
                       <p className="text-white/80 text-sm font-light">
                         Master fundamentals and advanced strategies
@@ -1024,8 +1024,8 @@ export default function TradersMarathon() {
             {[
               {
                 icon: <Award size={24} />,
-                title: "ANG Classroom Access",
-                desc: "Get full access to our structured ANG Classroom, designed to take you from basics to advanced trading concepts. Experience practical trading with other students and traders at our office.",
+                title: "Classroom Access",
+                desc: "Get full access to our structured Classroom, designed to take you from basics to advanced trading concepts. Experience practical trading with other students and traders at our office.",
               },
               {
                 icon: <TrendingUp size={24} />,
@@ -1487,7 +1487,7 @@ export default function TradersMarathon() {
 
                 <div className="relative z-10">
                   <h3 className="text-2xl md:text-3xl font-bold mb-8 text-center text-[#151517]">
-                    Success from Seasons 1, 2, 3 &amp; 4
+                    Success from Seasons 1, 2, 3, 4, 5 &amp; 6
                   </h3>
 
                   <div className="grid md:grid-cols-3 gap-6 mb-8">
