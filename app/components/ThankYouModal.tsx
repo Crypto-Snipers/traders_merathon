@@ -5,16 +5,15 @@ interface ThankYouModalProps {
   isOpen: boolean;
   onClose: () => void;
   autoClose?: boolean;
-  autoCloseDelay?: number; // milliseconds
+  autoCloseDelay?: number;
 }
 
 export default function ThankYouModal({
   isOpen,
   onClose,
   autoClose = false,
-  autoCloseDelay = 500000000,
+  autoCloseDelay = 5000,
 }: ThankYouModalProps) {
-  // auto-close feature
   useEffect(() => {
     if (isOpen && autoClose) {
       const timer = setTimeout(() => {
@@ -27,23 +26,24 @@ export default function ThankYouModal({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 bg-transparent flex items-center justify-center z-50 rounded-2xl">
-      <div className="bg-black/95 border border-green-500/20 backdrop-blur-xl rounded-lg shadow-xl max-w-lg w-full mx-4 pt-8 text-center relative">
-        <h2 className="text-xl font-semibold text-white mb-3">
-          Thank You For Contacting Us!
-        </h2>
-        <p className="text-gray-300 text-sm md:text-sm">
-          Our team will reach out to you shortly. In the
-          meantime, feel free to browse our website for the latest updates.
-        </p>
+    <div className="fixed inset-0 bg-[#151517]/75 backdrop-blur-sm flex items-center justify-center z-50 px-4">
+      <div className="izpay-card max-w-lg w-full pt-8 text-center relative overflow-hidden animate-izpay-fadeIn">
+        <div className="px-6">
+          <h2 className="text-xl font-bold text-white mb-3">
+            Thank You For Contacting Us!
+          </h2>
+          <p className="text-white/80 text-sm leading-relaxed">
+            Our team will reach out to you shortly. In the meantime, feel free
+            to browse our website for the latest updates.
+          </p>
+        </div>
 
-        {/* Decorative Gradient Bar */}
-        <div className="h-8 w-full rounded-b-lg mt-6 bg-gradient-to-r from-emerald-600 to-emerald-500"></div>
+        <div className="h-2 w-full mt-7 bg-[#c6fb3d]" />
 
-        {/* Close button */}
         <button
           onClick={onClose}
-          className="absolute top-2 right-2 text-gray-400 hover:text-gray-600"
+          className="absolute top-3 right-3 text-white/60 hover:text-[#c6fb3d] transition-colors"
+          aria-label="Close modal"
         >
           ✖
         </button>
@@ -51,5 +51,3 @@ export default function ThankYouModal({
     </div>
   );
 }
-
-

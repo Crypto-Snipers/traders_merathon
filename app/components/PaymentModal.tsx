@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useState } from 'react';
-import { X, Check } from 'lucide-react';
+import React, { useState } from "react";
+import { X, Check } from "lucide-react";
 
 interface PaymentModalProps {
   isOpen: boolean;
@@ -9,119 +9,40 @@ interface PaymentModalProps {
   onPaymentSuccess: (paymentId: string, amount: number) => void;
 }
 
+interface RazorpaySuccessResponse {
+  razorpay_payment_id: string;
+  razorpay_order_id: string;
+  razorpay_signature: string;
+}
+
+interface RazorpayInstance {
+  open: () => void;
+}
+
 declare global {
   interface Window {
-    Razorpay: any;
+    Razorpay: new (options: Record<string, unknown>) => RazorpayInstance;
   }
 }
 
-const PaymentModal: React.FC<PaymentModalProps> = ({ isOpen, onClose, onPaymentSuccess }) => {
-  const [selectedAmount, setSelectedAmount] = useState<number>(5000);
+const REGISTRATION_AMOUNT = 5000;
+const COMPLETE_PROGRAM_AMOUNT = 118000; // ₹1,00,000 + 18% GST
+
+const PaymentModal: React.FC<PaymentModalProps> = ({
+  isOpen,
+  onClose,
+  onPaymentSuccess,
+}) => {
+  const [selectedAmount, setSelectedAmount] = useState<number>(REGISTRATION_AMOUNT);
   const [isProcessing, setIsProcessing] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   if (!isOpen) return null;
 
-  const handlePayment = async () => {
-    setIsProcessing(true);
-    setError(null);
-
-    try {
-      // Check if Razorpay key is loaded
-      const razorpayKey = process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID;
-      console.log('🔑 Razorpay Key loaded:', razorpayKey ? 'Yes ✅' : 'No ❌');
-      console.log('🔑 Key value:', razorpayKey || 'UNDEFINED - Check .env.local and restart server!');
-      
-      if (!razorpayKey) {
-        throw new Error('Razorpay Key not found! Make sure NEXT_PUBLIC_RAZORPAY_KEY_ID is in .env.local and restart the dev server.');
-      }
-
-      // 1. Load Razorpay script
-      const isScriptLoaded = await loadRazorpayScript();
-      if (!isScriptLoaded) {
-        throw new Error('Razorpay SDK failed to load. Are you online?');
-      }
-
-      // 2. Create Order
-      const response = await fetch('/api/razorpay', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ amount: selectedAmount }),
-      });
-
-      if (!response.ok) {
-        const errorData = await response.json();
-        throw new Error(errorData.error || 'Failed to create order');
-      }
-
-      const order = await response.json();
-
-      // 3. Open Razorpay Checkout
-      const options = {
-        key: razorpayKey,
-        amount: order.amount,
-        currency: order.currency,
-        name: "Traders Marathon",
-        description: selectedAmount === 5000 ? "Registration Fee" : "Complete Program Fee",
-        order_id: order.id,
-        handler: async function (response: any) {
-          try {
-            // Verify payment with backend
-            const verifyResponse = await fetch('/api/razorpay/verify', {
-              method: 'POST',
-              headers: {
-                'Content-Type': 'application/json',
-              },
-              body: JSON.stringify({
-                razorpay_payment_id: response.razorpay_payment_id,
-                razorpay_order_id: response.razorpay_order_id,
-                razorpay_signature: response.razorpay_signature,
-                amount: order.amount,
-                description: selectedAmount === 5000 ? "Registration Fee" : "Complete Program Fee"
-              }),
-            });
-
-            const verifyData = await verifyResponse.json();
-
-            if (verifyData.success) {
-              // Payment verified and stored successfully
-              onClose();
-              onPaymentSuccess(response.razorpay_payment_id, selectedAmount);
-            } else {
-              alert('Payment verification failed. Please contact support.');
-            }
-          } catch (error) {
-            console.error('Error verifying payment:', error);
-            alert('Error verifying payment. Please contact support with your payment ID: ' + response.razorpay_payment_id);
-          }
-        },
-        prefill: {
-          name: "", // You could prefill this if you had user data
-          email: "",
-          contact: ""
-        },
-        theme: {
-          color: "#16b67e" // green-500
-        }
-      };
-      console.log('Razorpay options:', options);
-      const paymentObject = new window.Razorpay(options);
-      paymentObject.open();
-
-    } catch (err: any) {
-      console.error("Payment Error:", err);
-      setError(err.message || "Something went wrong");
-    } finally {
-      setIsProcessing(false);
-    }
-  };
-
   const loadRazorpayScript = () => {
     return new Promise((resolve) => {
-      const script = document.createElement('script');
-      script.src = 'https://checkout.razorpay.com/v1/checkout.js';
+      const script = document.createElement("script");
+      script.src = "https://checkout.razorpay.com/v1/checkout.js";
       script.onload = () => {
         resolve(true);
       };
@@ -132,16 +53,117 @@ const PaymentModal: React.FC<PaymentModalProps> = ({ isOpen, onClose, onPaymentS
     });
   };
 
+  const handlePayment = async () => {
+    setIsProcessing(true);
+    setError(null);
+
+    try {
+      const razorpayKey = process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID;
+      if (!razorpayKey) {
+        throw new Error(
+          "Razorpay Key not found! Make sure NEXT_PUBLIC_RAZORPAY_KEY_ID is in .env.local and restart the dev server."
+        );
+      }
+
+      const isScriptLoaded = await loadRazorpayScript();
+      if (!isScriptLoaded) {
+        throw new Error("Razorpay SDK failed to load. Are you online?");
+      }
+
+      const response = await fetch("/api/razorpay", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ amount: selectedAmount }),
+      });
+
+      if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(errorData.error || "Failed to create order");
+      }
+
+      const order = await response.json();
+
+      const planLabel =
+        selectedAmount === REGISTRATION_AMOUNT
+          ? "Registration Fee (18 Jan 2027 Batch)"
+          : "Complete Program Fee (₹1L + GST)";
+
+      const options = {
+        key: razorpayKey,
+        amount: order.amount,
+        currency: order.currency,
+        name: "Traders Marathon",
+        description: planLabel,
+        order_id: order.id,
+        handler: async function (response: RazorpaySuccessResponse) {
+          try {
+            const verifyResponse = await fetch("/api/razorpay/verify", {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify({
+                razorpay_payment_id: response.razorpay_payment_id,
+                razorpay_order_id: response.razorpay_order_id,
+                razorpay_signature: response.razorpay_signature,
+                amount: order.amount,
+                description: planLabel,
+              }),
+            });
+
+            const verifyData = await verifyResponse.json();
+
+            if (verifyData.success) {
+              onClose();
+              onPaymentSuccess(response.razorpay_payment_id, selectedAmount);
+            } else {
+              alert("Payment verification failed. Please contact support.");
+            }
+          } catch (err) {
+            console.error("Error verifying payment:", err);
+            alert(
+              "Error verifying payment. Please contact support with your payment ID: " +
+                response.razorpay_payment_id
+            );
+          }
+        },
+        prefill: {
+          name: "",
+          email: "",
+          contact: "",
+        },
+        theme: {
+          color: "#c6fb3d",
+        },
+      };
+
+      const paymentObject = new window.Razorpay(options);
+      paymentObject.open();
+    } catch (err: unknown) {
+      console.error("Payment Error:", err);
+      setError(err instanceof Error ? err.message : "Something went wrong");
+    } finally {
+      setIsProcessing(false);
+    }
+  };
+
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-      <div className="relative w-full max-w-md bg-zinc-900 border border-green-500/20 rounded-2xl shadow-2xl overflow-hidden animate-in fade-in zoom-in duration-200">
-        
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#151517]/85 backdrop-blur-md">
+      <div className="relative w-full max-w-md bg-[#1c1b1b] border-2 border-[#c6fb3d]/30 rounded-[24px] shadow-2xl overflow-hidden animate-izpay-fadeIn">
         {/* Header */}
         <div className="flex items-center justify-between p-6 border-b border-white/10">
-          <h2 className="text-xl font-bold text-white">Select Payment Plan</h2>
-          <button 
+          <div>
+            <h2 className="text-xl font-bold text-white">Select Payment Plan</h2>
+            <p className="text-xs text-[#c6fb3d] font-medium mt-0.5">
+              Batch Starts: 18 Jan 2027 • Fees: ₹1L + GST
+            </p>
+          </div>
+          <button
             onClick={onClose}
-            className="p-2 text-gray-400 hover:text-white hover:bg-white/10 rounded-full transition-colors"
+            className="p-2 text-white/70 hover:text-[#151517] hover:bg-[#c6fb3d] rounded-full transition-colors"
+            aria-label="Close payment modal"
           >
             <X size={20} />
           </button>
@@ -149,83 +171,83 @@ const PaymentModal: React.FC<PaymentModalProps> = ({ isOpen, onClose, onPaymentS
 
         {/* Content */}
         <div className="p-6 space-y-4">
-          
           {/* Option 1: Registration */}
-          <div 
-            onClick={() => setSelectedAmount(5000)}
-            className={`relative p-4 rounded-xl border-2 cursor-pointer transition-all ${
-              selectedAmount === 5000 
-                ? 'border-green-500 bg-green-500/10' 
-                : 'border-white/10 hover:border-white/20 bg-white/5'
+          <div
+            onClick={() => setSelectedAmount(REGISTRATION_AMOUNT)}
+            className={`relative p-5 rounded-[18px] border-2 cursor-pointer transition-all ${
+              selectedAmount === REGISTRATION_AMOUNT
+                ? "border-[#c6fb3d] bg-[#c6fb3d]/10"
+                : "border-white/10 hover:border-[#c6fb3d]/40 bg-[#151517]/60"
             }`}
           >
-            <div className="flex items-center justify-between">
+            <div className="flex items-center justify-between pr-6">
               <div>
                 <h3 className="font-semibold text-white">Registration</h3>
-                <p className="text-sm text-gray-400">Secure your seat now</p>
+                <p className="text-sm text-white/70">Secure your seat now</p>
               </div>
               <div className="text-right">
-                <span className="text-xl font-bold text-green-500">₹5,000</span>
+                <span className="text-xl font-bold text-[#c6fb3d]">₹5,000</span>
               </div>
             </div>
-            {selectedAmount === 5000 && (
-              <div className="absolute top-3 right-3 text-green-500">
+            {selectedAmount === REGISTRATION_AMOUNT && (
+              <div className="absolute top-3 right-3 text-[#c6fb3d]">
                 <Check size={16} strokeWidth={3} />
               </div>
             )}
           </div>
 
-          {/* Option 2: Complete */}
-          <div 
-            onClick={() => setSelectedAmount(50000)}
-            className={`relative p-4 rounded-xl border-2 cursor-pointer transition-all ${
-              selectedAmount === 50000 
-                ? 'border-green-500 bg-green-500/10' 
-                : 'border-white/10 hover:border-white/20 bg-white/5'
+          {/* Option 2: Complete Program */}
+          <div
+            onClick={() => setSelectedAmount(COMPLETE_PROGRAM_AMOUNT)}
+            className={`relative p-5 rounded-[18px] border-2 cursor-pointer transition-all ${
+              selectedAmount === COMPLETE_PROGRAM_AMOUNT
+                ? "border-[#c6fb3d] bg-[#c6fb3d]/10"
+                : "border-white/10 hover:border-[#c6fb3d]/40 bg-[#151517]/60"
             }`}
           >
-            <div className="flex items-center justify-between">
+            <div className="flex items-center justify-between pr-6">
               <div>
                 <h3 className="font-semibold text-white">Complete Program</h3>
-                <p className="text-sm text-gray-400">Pay full amount upfront</p>
+                <p className="text-sm text-white/70">₹1,00,000 + 18% GST</p>
               </div>
               <div className="text-right">
-                <span className="text-xl font-bold text-green-500">₹50,000</span>
+                <span className="text-xl font-bold text-[#c6fb3d]">
+                  ₹1,18,000
+                </span>
               </div>
             </div>
-             {selectedAmount === 50000 && (
-              <div className="absolute top-3 right-3 text-green-500">
+            {selectedAmount === COMPLETE_PROGRAM_AMOUNT && (
+              <div className="absolute top-3 right-3 text-[#c6fb3d]">
                 <Check size={16} strokeWidth={3} />
               </div>
             )}
           </div>
 
           {error && (
-            <div className="p-3 text-sm text-red-200 bg-red-500/10 border border-red-500/20 rounded-lg">
+            <div className="p-3 text-sm text-red-200 bg-red-500/10 border border-red-500/30 rounded-xl">
               {error}
             </div>
           )}
-
         </div>
 
         {/* Footer */}
-        <div className="p-6 border-t border-white/10 bg-white/5">
+        <div className="p-6 border-t border-white/10 bg-[#151517]/50">
           <button
             onClick={handlePayment}
             disabled={isProcessing}
-            className="w-full py-3 px-4 bg-gradient-to-r from-green-600 to-green-500 hover:from-green-500 hover:to-green-400 text-white font-bold rounded-xl shadow-lg shadow-green-500/20 disabled:opacity-50 disabled:cursor-not-allowed transition-all transform active:scale-[0.98]"
+            className="w-full py-3.5 px-6 izpay-btn-primary text-sm disabled:opacity-50 disabled:cursor-not-allowed"
           >
-            {isProcessing ? 'Processing...' : `Pay ₹${selectedAmount.toLocaleString()}`}
+            {isProcessing
+              ? "Processing..."
+              : `Pay ₹${selectedAmount.toLocaleString()}`}
           </button>
-          <p className="mt-3 text-xs text-center text-gray-500">
+          <p className="mt-3 text-xs text-center text-white/50">
             Secured by Razorpay
           </p>
         </div>
-
       </div>
     </div>
   );
 };
 
 export default PaymentModal;
-

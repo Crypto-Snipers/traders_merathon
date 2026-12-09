@@ -1,91 +1,216 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #151517;
+  --foreground: #ffffff;
+  --surface: #1c1b1b;
+  --surface-elevated: #202024;
+  --accent: #c6fb3d;
+  --accent-hover: #b2e829;
+  --accent-deep: #98cf12;
+  --text-muted: #d4d4d4;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-  
-  /* Custom green color palette */
-  --color-green-300: #5dd4a8;
-  --color-green-400: #3ac899;
-  --color-green-500: #16b67e;
-  --color-green-600: #12935f;
-  --color-green-700: #0e7048;
-  --color-green-800: #0a4d30;
-  --color-green-900: #073525;
-  --color-green-950: #041f16;
-  
-  --color-emerald-400: #5dd4a8;
-  --color-emerald-500: #3ac899;
-  --color-emerald-600: #16b67e;
-  --color-emerald-700: #12935f;
-  --color-emerald-900: #073525;
-  --color-emerald-950: #041f16;
+  --font-sans: var(--font-roboto), "Roboto", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --color-lime-accent: #c6fb3d;
+  --color-dark-base: #151517;
+  --color-dark-card: #1c1b1b;
 }
 
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+html,
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #151517;
+  color: #ffffff;
+  font-family: var(--font-roboto), "Roboto", sans-serif;
 }
 
-@keyframes shapeMorph {
-  0% {
-    border-radius: 50%;
-    background-color: rgb(220, 38, 38);
-    box-shadow: 0 0 10px rgba(220, 38, 38, 0.9), 0 0 20px rgba(220, 38, 38, 0.3);
+/* iZPAY micro-grain dark texture (matches bg-black@2x.png) */
+.izpay-noise {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+}
+
+/* iZPAY radial-corner glow service/feature card (matches post-3482 .jkit-icon-box-wrapper) */
+.izpay-card {
+  background-color: #1c1b1b;
+  background-image: radial-gradient(
+    at top right,
+    rgba(198, 251, 61, 0.16) 0%,
+    #1c1b1b 70%
+  );
+  border: 2px solid rgba(198, 251, 61, 0.08);
+  border-radius: 20px;
+  box-shadow: 0px 5px 15px 0px rgba(0, 0, 0, 0.25);
+  transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.izpay-card:hover {
+  border-color: rgba(198, 251, 61, 0.7);
+  box-shadow: 0px 14px 35px -5px rgba(198, 251, 61, 0.14),
+    0px 8px 20px rgba(0, 0, 0, 0.35);
+  transform: translateY(-4px);
+}
+
+/* iZPAY floating pill badge (matches a8e5daa) */
+.izpay-pill-card {
+  background-color: #202020;
+  background-image: linear-gradient(210deg, #2a3019 0%, #202020 28%);
+  border: 1px solid rgba(198, 251, 61, 0.25);
+  border-radius: 50px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+}
+
+/* iZPAY primary gradient pill button */
+.izpay-btn-primary {
+  background-image: linear-gradient(30deg, #a6dc1d 0%, #c6fb3d 60%);
+  color: #151517;
+  border-radius: 50px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+}
+
+.izpay-btn-primary:hover {
+  filter: brightness(1.06);
+  box-shadow: 0 10px 28px rgba(198, 251, 61, 0.32);
+  transform: translateY(-2px);
+}
+
+.izpay-btn-primary:active {
+  transform: translateY(0);
+}
+
+/* iZPAY stacked circular icon glow (matches d8762db) */
+.izpay-icon-circle {
+  background-color: #c6fb3d;
+  color: #151517;
+  border-radius: 9999px;
+  box-shadow: 0px 4px 18px 0px rgba(198, 251, 61, 0.35);
+}
+
+/* iZPAY angled card image shadow (matches 6398468d / 1d41c1bd) */
+.izpay-float-shadow {
+  box-shadow: 10px 10px 35px 0px rgba(198, 251, 61, 0.16),
+    0px 12px 28px rgba(0, 0, 0, 0.5);
+}
+
+/* iZPAY Elementor entrance animations */
+@keyframes izpayFadeInUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 32px, 0);
   }
-  25% {
-    border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
-    background-color: rgb(249, 115, 22);
-    box-shadow: 0 0 15px rgba(249, 115, 22, 0.8), 0 0 30px rgba(249, 115, 22, 0.4);
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
   }
-  50% {
-    border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
-    background-color: rgb(234, 179, 8);
-    box-shadow: 0 0 15px rgba(234, 179, 8, 0.8), 0 0 30px rgba(234, 179, 8, 0.4);
+}
+
+@keyframes izpayFadeInLeft {
+  from {
+    opacity: 0;
+    transform: translate3d(-36px, 0, 0);
   }
-  75% {
-    border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
-    background-color: rgb(249, 115, 22);
-    box-shadow: 0 0 15px rgba(249, 115, 22, 0.8), 0 0 30px rgba(249, 115, 22, 0.4);
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
   }
+}
+
+@keyframes izpayFadeInRight {
+  from {
+    opacity: 0;
+    transform: translate3d(36px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes izpayFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes izpayFloat {
+  0%,
   100% {
-    border-radius: 50%;
-    background-color: rgb(220, 38, 38);
-    box-shadow: 0 0 10px rgba(220, 38, 38, 0.6), 0 0 20px rgba(220, 38, 38, 0.3);
-  }
-}
-
-.animate-shape-morph {
-  animation: shapeMorph 3s ease-in-out infinite;
-}
-
-@keyframes textPulse {
-  0%, 100% {
-    color: rgb(247, 9, 5);
-    text-shadow: 0 0 10px rgba(247, 9, 5, 0.5);
+    transform: translateY(0px);
   }
   50% {
-    color: rgb(5, 21, 247);
-    text-shadow: 0 0 20px rgb(255, 255, 255), 0 0 30px rgb(255, 255, 255);
+    transform: translateY(-8px);
   }
 }
 
-.animate-text-pulse {
-  animation: textPulse 2s ease-in-out infinite;
+.animate-izpay-fadeInUp {
+  animation: izpayFadeInUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-izpay-fadeInLeft {
+  animation: izpayFadeInLeft 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-izpay-fadeInRight {
+  animation: izpayFadeInRight 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-izpay-fadeIn {
+  animation: izpayFadeIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-izpay-float {
+  animation: izpayFloat 4.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-izpay-fadeInUp,
+  .animate-izpay-fadeInLeft,
+  .animate-izpay-fadeInRight,
+  .animate-izpay-fadeIn,
+  .animate-izpay-float {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+@keyframes grow-arrow {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(2px, -3px) scale(1.2); }
+}
+.animate-grow-arrow {
+  animation: grow-arrow 1.6s ease-in-out infinite;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-satoshi), var(--font-roboto), sans-serif;
+}
+
+@keyframes avatar-pop {
+  from { opacity: 0; transform: scale(0.4); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes avatar-drift {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(var(--dx), var(--dy)); }
+}
+.avatar-bubble {
+  animation:
+    avatar-pop 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) var(--delay) backwards,
+    avatar-drift var(--dur) ease-in-out calc(var(--delay) + 0.7s) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .avatar-bubble { animation: none; }
 }

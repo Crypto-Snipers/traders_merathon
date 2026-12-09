@@ -6,18 +6,18 @@ import { ArrowLeft } from "lucide-react";
 
 export default function PrivacyPolicy() {
   return (
-    <div className="min-h-screen bg-black text-slate-50 font-sans">
+    <div className="min-h-screen bg-[#151517] text-white font-sans izpay-noise">
       <div className="max-w-4xl mx-auto px-4 py-12 md:py-20">
         <Link
           href="/"
-          className="inline-flex items-center text-[#16b67e] hover:text-[#16b67e]/80 mb-8 transition-colors"
+          className="inline-flex items-center text-[#c6fb3d] hover:text-[#c6fb3d]/80 mb-8 transition-colors"
         >
           <ArrowLeft className="w-4 h-4 mr-2" />
           Back to Home
         </Link>
 
         <h1 className="text-4xl md:text-5xl font-bold mb-8 text-white">
-          Privacy <span className="text-[#16b67e]">Policy</span>
+          Privacy <span className="text-[#c6fb3d]">Policy</span>
         </h1>
 
         <div className="space-y-8 text-gray-300 leading-relaxed">
@@ -38,7 +38,7 @@ export default function PrivacyPolicy() {
             <h2 className="text-2xl font-semibold text-white mb-4">
               2. Educational Services Disclaimer
             </h2>
-            <div className="p-6 bg-gradient-to-br from-[#16b67e]/10 to-[#16b67e]/5 border border-[#16b67e]/30 rounded-xl">
+            <div className="p-6 izpay-card">
               <p className="mb-4">
                 The content provided by Trade Cartel is intended solely for educational and informational purposes and should not be interpreted as financial advice. Trading in financial markets carries significant risk and may not be suitable for all individuals. We strongly recommend that you evaluate your investment objectives, experience level, and risk tolerance before engaging in any trading activities.
               </p>
@@ -137,7 +137,7 @@ export default function PrivacyPolicy() {
               If you have any questions about this privacy policy or our privacy
               practices, please contact us at:
             </p>
-            <div className="mt-4 p-6 bg-slate-900/50 border border-[#16b67e]/20 rounded-xl">
+            <div className="mt-4 p-6 izpay-card">
               <p className="mb-2">
                 <strong className="text-white">Email:</strong>{" "}
                 admissions@aspirenowglobal.com

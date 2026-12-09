@@ -7,18 +7,18 @@ import Footer from "@/app/components/Footer";
 
 export default function ShippingPolicy() {
     return (
-        <div className="min-h-screen bg-black text-slate-50 font-sans">
+        <div className="min-h-screen bg-[#151517] text-white font-sans izpay-noise">
             <div className="max-w-4xl mx-auto px-4 py-12 md:py-20">
                 <Link
                     href="/"
-                    className="inline-flex items-center text-[#16b67e] hover:text-[#16b67e]/80 mb-8 transition-colors"
+                    className="inline-flex items-center text-[#c6fb3d] hover:text-[#c6fb3d]/80 mb-8 transition-colors"
                 >
                     <ArrowLeft className="w-4 h-4 mr-2" />
                     Back to Home
                 </Link>
 
                 <h1 className="text-4xl md:text-5xl font-bold mb-8 text-white">
-                    Shipping <span className="text-[#16b67e]">Policy</span>
+                    Shipping <span className="text-[#c6fb3d]">Policy</span>
                 </h1>
 
                 <div className="space-y-8 text-gray-300 leading-relaxed">
@@ -111,7 +111,7 @@ export default function ShippingPolicy() {
                             For questions related to digital delivery or payments, please
                             contact us at:
                         </p>
-                        <div className="mt-4 p-6 bg-slate-900/50 border border-[#16b67e]/20 rounded-xl">
+                        <div className="mt-4 p-6 izpay-card">
                             <p className="mb-2">
                                 <strong className="text-white">Email:</strong>{" "}
                                 support@tradecartel.in
