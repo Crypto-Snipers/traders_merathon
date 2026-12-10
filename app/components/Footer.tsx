@@ -25,7 +25,7 @@ const Footer: React.FC<FooterProps> = ({ scrollToSection }) => {
               suppressHydrationWarning
             />
             <p className="text-white/75 text-sm font-light leading-relaxed">
-              Your fast-track to profitable trading in Crypto, Forex &amp; Gold
+              Your fast-track to profitable trading in Gold &amp; Crypto
               markets.
             </p>
           </div>

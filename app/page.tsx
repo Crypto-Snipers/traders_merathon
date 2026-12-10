@@ -64,7 +64,6 @@ function CountUp({
   );
 }
 import YashSirImg from "./assets/yash_sir_profile.jpg";
-import NiteshSirImg from "./assets/nitesh_sir_profile.jpg";
 import ClassroomImg from "./assets/gallery/1A6A0151.jpg";
 import TeachingPortraitImg from "./assets/gallery/1A6A0150.jpg";
 import Chill from "./assets/gallery/1A6A0193.jpg";
@@ -76,7 +75,6 @@ import AngLogo from "../public/tc_logo.png";
 import ThankYouModal from "./components/ThankYouModal";
 import PaymentModal from "./components/PaymentModal";
 import PaymentSuccessModal from "./components/PaymentSuccessModal";
-import ForexIcon from "./assets/forex.png";
 import Footer from "./components/Footer";
 import AnimateIn from "./components/AnimateIn";
 import {
@@ -235,8 +233,8 @@ export default function TradersMarathon() {
   const whyMarathonItems = [
     {
       icon: Target,
-      title: "Missed Traders' Villa?",
-      desc: "Get the same world-class training at an affordable price",
+      title: "Offline, In-Person Training",
+      desc: "4 days of classroom learning with mentors who trade live markets",
     },
     {
       icon: Sparkles,
@@ -246,32 +244,32 @@ export default function TradersMarathon() {
     {
       icon: Zap,
       title: "Fast-Track Results",
-      desc: "15 days intensive to accelerate your trading success",
+      desc: "4 days intensive to accelerate your trading success",
     },
     {
       icon: Users,
       title: "Ongoing Support",
-      desc: "Lifetime access to mentorship and community",
+      desc: "Lifetime access to the 5x community",
     },
     {
       icon: Building2,
       title: "Professional Setup",
-      desc: "Classroom access (11 AM - 7 PM, Mon-Fri)",
+      desc: "Offline classroom with live market discussions & Q&A sessions",
     },
     {
       icon: TrendingUp,
       title: "Proven Track Record",
-      desc: "Success stories from Seasons 1, 2, 3 , 4, 5 & 6",
+      desc: "Success stories from Seasons 1 to 5",
     },
     {
       icon: GraduationCap,
-      title: "Same Strategies Used by Our Mentors",
-      desc: "Learn same strategies used by our mentors",
+      title: "Verified Mentor Trades",
+      desc: "Check the trades given by our mentors at verifiedtrades.thetradercircle.com",
     },
     {
       icon: DollarSign,
-      title: "Risk Management Capital Multiplier",
-      desc: "See how the Risk Management Capital Multiplier helps traders scale smarter, protect capital, and achieve steady long-term growth.",
+      title: "Risk & Capital Management",
+      desc: "Know how much to risk on every trade, grow your money steadily and protect it.",
     },
   ];
 
@@ -480,9 +478,9 @@ export default function TradersMarathon() {
 
               <AnimateIn variant="fadeInUp" delay={200} immediate>
                 <p className="text-base sm:text-lg font-light text-white/90 leading-relaxed mb-8 max-w-2xl">
-                  Master Crypto, Forex &amp; Gold trading in just 1 weeks. Learn
-                  from experts with 5-12+ years of experience and grow your
-                  capital from $1,000 to $5,000+
+                  A 4-day offline trading program to build consistency,
+                  discipline and a complete understanding of Gold &amp; Crypto
+                  markets. Learn from mentors with 12+ years of experience.
                 </p>
               </AnimateIn>
 
@@ -554,16 +552,16 @@ export default function TradersMarathon() {
           <div className="flex items-center gap-2.5">
             <span className="w-2 h-2 rounded-full bg-[#c6fb3d]" />
             <span>
-              Program Fee: <strong className="text-[#c6fb3d]">₹1L + GST</strong>
+              Program Fee: <strong className="text-[#c6fb3d]">₹1,00,000 + GST</strong>
             </span>
           </div>
           <div className="flex items-center gap-2.5">
             <span className="w-2 h-2 rounded-full bg-[#c6fb3d]" />
-            <span>1 Weeks Intensive + 1 Month Live</span>
+            <span>4-Day Offline Program</span>
           </div>
           <div className="flex items-center gap-2.5">
             <span className="w-2 h-2 rounded-full bg-[#c6fb3d]" />
-            <span>Crypto • Forex • Gold</span>
+            <span>Crypto • Gold</span>
           </div>
         </div>
       </section>
@@ -613,25 +611,26 @@ export default function TradersMarathon() {
                 <p className="text-white/80 font-light leading-relaxed mb-4">
                   An intensive{" "}
                   <span className="text-[#c6fb3d] font-semibold">
-                    2-week trading bootcamp
+                    4-day offline trading program
                   </span>{" "}
-                  designed for serious traders who want to master Crypto, Forex,
-                  and Gold markets.
+                  designed to help traders build consistency, discipline and a
+                  complete understanding of the markets, from fundamentals to
+                  advanced concepts in Gold and Crypto.
                 </p>
                 <p className="text-white/80 font-light leading-relaxed mb-6">
                   This isn&apos;t just another theory-heavy course—it&apos;s a{" "}
                   <span className="text-[#c6fb3d] font-semibold">
                     hands-on, profit-focused program
                   </span>{" "}
-                  where you&apos;ll learn proven strategies and trade alongside
-                  experienced mentors in real market conditions.
+                  where you become a self-sufficient trader who understands why
+                  trades work, how to manage risk, and how to stay consistent.
                 </p>
 
                 <div className="bg-[#1c1b1b] border border-[#c6fb3d]/35 rounded-2xl p-4 mb-8">
                   <p className="text-sm text-white leading-relaxed">
                     <strong className="text-[#c6fb3d]">Our Mission:</strong>{" "}
-                    Help you grow your trading capital from $1,000 to $5,000+
-                    using professional strategies
+                    Help you become a disciplined, self-sufficient trader,
+                    beginner or experienced
                   </p>
                 </div>
               </AnimateIn>
@@ -645,10 +644,10 @@ export default function TradersMarathon() {
                     </div>
                     <div>
                       <h4 className="text-lg font-semibold text-[#c6fb3d] mb-1">
-                        1 Week Intensive Learning
+                        4 Days Offline Learning
                       </h4>
                       <p className="text-white/80 text-sm font-light">
-                        Master fundamentals and advanced strategies
+                        From fundamentals to advanced Gold &amp; Crypto concepts
                       </p>
                     </div>
                   </div>
@@ -661,10 +660,10 @@ export default function TradersMarathon() {
                     </div>
                     <div>
                       <h4 className="text-lg font-semibold text-[#c6fb3d] mb-1">
-                        1 Month Live Trading
+                        Live Market Discussions
                       </h4>
                       <p className="text-white/80 text-sm font-light">
-                        Practice with real money under mentor guidance
+                        Live Q&amp;A sessions and trade reviews with your mentors
                       </p>
                     </div>
                   </div>
@@ -680,7 +679,7 @@ export default function TradersMarathon() {
                         Lifetime Community Access
                       </h4>
                       <p className="text-white/80 text-sm font-light">
-                        Join exclusive trader network and ongoing support
+                        Lifetime access to the 5x community
                       </p>
                     </div>
                   </div>
@@ -708,16 +707,16 @@ export default function TradersMarathon() {
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {[
               {
-                title: "Basic Trading Knowledge",
-                desc: "Understanding of support/resistance, candlesticks",
+                title: "Open to All Levels",
+                desc: "Whether you're a beginner or an experienced trader",
               },
               {
-                title: "Minimum Capital",
-                desc: "At least $1,000 for live trading",
+                title: "Offline Attendance",
+                desc: "Attend all 4 days in person with your laptop",
               },
               {
                 title: "Time Commitment",
-                desc: "8 hours daily for learning and practice",
+                desc: "Full-day attendance for all 4 days",
               },
               {
                 title: "Serious Mindset",
@@ -763,7 +762,7 @@ export default function TradersMarathon() {
             </div>
           </AnimateIn>
 
-          <div className="grid md:grid-cols-3 gap-7">
+          <div className="grid md:grid-cols-2 gap-7 max-w-4xl mx-auto">
             {/* Cryptocurrency */}
             <AnimateIn variant="fadeInLeft" delay={0}>
               <div className="izpay-card p-8 h-full flex flex-col justify-between">
@@ -801,42 +800,8 @@ export default function TradersMarathon() {
               </div>
             </AnimateIn>
 
-            {/* Forex */}
-            <AnimateIn variant="fadeInLeft" delay={250}>
-              <div className="izpay-card p-8 h-full flex flex-col justify-between">
-                <div>
-                  <div className="mb-5">
-                    <Image
-                      src={ForexIcon}
-                      alt="Forex"
-                      width={44}
-                      height={44}
-                      className="w-11 h-11"
-                    />
-                  </div>
-                  <h3 className="text-2xl font-semibold text-[#c6fb3d] mb-3">
-                    Forex
-                  </h3>
-                  <p className="text-white/80 font-light mb-5">
-                    All major currency pairs and cross pairs
-                  </p>
-                </div>
-                <div className="flex flex-wrap gap-2">
-                  <span className="px-3.5 py-1 bg-[#c6fb3d]/15 border border-[#c6fb3d]/30 text-[#c6fb3d] rounded-full text-xs font-medium">
-                    EUR/USD
-                  </span>
-                  <span className="px-3.5 py-1 bg-[#c6fb3d]/15 border border-[#c6fb3d]/30 text-[#c6fb3d] rounded-full text-xs font-medium">
-                    GBP/USD
-                  </span>
-                  <span className="px-3.5 py-1 bg-[#c6fb3d]/15 border border-[#c6fb3d]/30 text-[#c6fb3d] rounded-full text-xs font-medium">
-                    USD/JPY
-                  </span>
-                </div>
-              </div>
-            </AnimateIn>
-
             {/* Gold */}
-            <AnimateIn variant="fadeInLeft" delay={500}>
+            <AnimateIn variant="fadeInLeft" delay={250}>
               <div className="izpay-card p-8 h-full flex flex-col justify-between">
                 <div>
                   <div className="mb-5">
@@ -889,42 +854,41 @@ export default function TradersMarathon() {
           <div className="grid md:grid-cols-2 gap-7">
             {[
               {
-                title: "Foundation Modules",
+                title: "Master the Trader's Mindset",
                 items: [
-                  "Technical Analysis Fundamentals",
-                  "Support & Resistance Mastery",
-                  "Trendlines & Market Psychology",
-                  "Candlestick Pattern Analysis",
-                  "Live Chart Application",
+                  "Risk Management",
+                  "Capital Management",
+                  "Trading Psychology",
+                  "Control Greed",
+                  "Stop Overtrading",
+                  "Develop Your Own Trading Style",
                 ],
               },
               {
-                title: "Advanced Techniques",
+                title: "Strategies for Every Market",
                 items: [
-                  "Advanced Technical Analysis",
-                  "Smart Money Concepts",
-                  "Price Action Mastery",
-                  "Institutional Trading Strategies",
+                  "Volume-Based Strategies",
+                  "Time-Based Strategies",
+                  "Asset-Based Strategies: Crypto, Gold & US Markets",
                 ],
               },
               {
-                title: "Exclusive Mentor Strategies",
+                title: "Gold & Crypto Trading",
                 items: [
-                  "Dow Theory Strategy",
-                  "DJ Zone Strategy",
-                  "Intraday Fibonacci Strategy",
-                  "Sure$hot Strategy",
-                  "Tri$hul Strategy",
-                  "New York Intraday Strategy",
+                  "Gold Trading (Beginner to Advanced)",
+                  "Crypto Trading (Beginner to Advanced)",
+                  "Market Structure & Price Action",
+                  "Daily Bias & Trade Planning",
                 ],
               },
               {
-                title: "Execution & Risk Management",
+                title: "Systems, Reviews & Live Sessions",
                 items: [
-                  "Order Execution Mastery",
-                  "Live Market Monitoring",
+                  "Risk Management & Capital Preservation",
                   "Trading Psychology & Discipline",
-                  "Mentored Live Trading Sessions",
+                  "Trade Reviews & Performance Analysis",
+                  "How to Build and Follow a Trading System",
+                  "Live Market Discussions & Q&A Sessions",
                 ],
               },
             ].map((section, idx) => (
@@ -973,7 +937,7 @@ export default function TradersMarathon() {
                 Why <span className="text-[#c6fb3d]">This Marathon?</span>
               </h2>
               <p className="text-white/80 text-base font-light">
-                Built to deliver practical, repeatable trading mastery in 15
+                Built to deliver practical, repeatable trading mastery in 4
                 intensive days
               </p>
             </div>
@@ -1024,33 +988,23 @@ export default function TradersMarathon() {
             {[
               {
                 icon: <Award size={24} />,
-                title: "Classroom Access",
-                desc: "Get full access to our structured Classroom, designed to take you from basics to advanced trading concepts. Experience practical trading with other students and traders at our office.",
+                title: "Offline Classroom Program",
+                desc: "4 days of in-person training, from fundamentals to advanced concepts in Gold and Crypto, with other serious traders.",
               },
               {
                 icon: <TrendingUp size={24} />,
-                title: "Live Trading Sessions",
-                desc: "Join live market sessions where mentors analyse charts, take trades, and explain real-time strategies. Experience practical learning and learn to trade with confidence.",
-              },
-              {
-                icon: <Users size={24} />,
-                title: "Direct Mentorship",
-                desc: "Learn directly from expert traders who guide you step-by-step with personalised support. Resolve doubts instantly and follow a clear roadmap built for your growth.",
+                title: "Live Market Discussions & Q&A",
+                desc: "Join live sessions where mentors discuss the markets, review trades and answer your questions.",
               },
               {
                 icon: <HousePlus size={24} />,
-                title: "Exclusive Community",
-                desc: "Be part of a private, high-value trader community where learners, experts, and mentors share insights daily. Stay motivated and grow together with like-minded traders.",
-              },
-              {
-                icon: <BookOpen size={24} />,
-                title: "Lifetime Access",
-                desc: "Enjoy lifetime access to all course materials, updates, and new modules. Revisit lessons anytime so your learning stays relevant as markets evolve.",
+                title: "Premium Indicators ($1,000 value)",
+                desc: "Get our premium indicators free with enrollment to support your trade planning.",
               },
               {
                 icon: <DollarSign size={24} />,
-                title: "Capital Growth Focus",
-                desc: "Every lesson, strategy, and session is designed with one aim—building your trading capital. Learn practical methods to scale smartly, reduce risks, and grow sustainably.",
+                title: "Verified Mentor Trades",
+                desc: "See the proof: check the trades given by our mentors at verifiedtrades.thetradercircle.com.",
               },
             ].map((perk, idx) => (
               <AnimateIn key={idx} variant="fadeInUp" delay={idx * 100}>
@@ -1073,6 +1027,74 @@ export default function TradersMarathon() {
         </div>
       </section>
 
+      {/* Exclusive Bonuses + Program Fee */}
+      <section id="bonuses" className="py-12 px-5 sm:px-8 bg-[#151517]">
+        <div className="max-w-[1290px] mx-auto space-y-6">
+          <AnimateIn variant="fadeInUp">
+            <div className="rounded-2xl overflow-hidden border-2 border-[#c6fb3d] bg-[#1a1c1a]">
+              <div className="bg-[#c6fb3d] px-6 sm:px-8 py-4">
+                <h2 className="text-lg sm:text-xl font-bold uppercase text-[#151517]">
+                  Exclusive Bonuses
+                </h2>
+              </div>
+              <div className="grid md:grid-cols-[1.4fr_1fr] gap-8 p-6 sm:p-8 items-center">
+                <div>
+                  <div className="flex justify-between text-xs font-bold uppercase tracking-[0.5px] text-[#c6fb3d] pb-2 border-b border-[#c6fb3d]">
+                    <span>Bonus</span>
+                    <span>Value</span>
+                  </div>
+                  <div className="py-4 border-b border-white/10">
+                    <div className="flex justify-between font-bold text-white">
+                      <span>5x: Lifetime Access</span>
+                      <span>$2,000</span>
+                    </div>
+                    <p className="text-xs text-white/60 mt-1.5 max-w-sm">
+                      Lifetime access to the 5x community, built around growing
+                      your capital from x to 5x
+                    </p>
+                  </div>
+                  <div className="flex justify-between font-bold text-white py-4 border-b border-[#c6fb3d]">
+                    <span>Premium Indicators</span>
+                    <span>$1,000</span>
+                  </div>
+                  <div className="flex justify-between font-bold text-white pt-4">
+                    <span>Total Bonus Value</span>
+                    <span className="text-[#c6fb3d]">$3,000 FREE</span>
+                  </div>
+                </div>
+                <div className="text-center md:text-right">
+                  <p className="text-xs font-bold uppercase tracking-[0.5px] text-white/60">
+                    Total Bonus Value
+                  </p>
+                  <p className="text-6xl sm:text-7xl font-bold text-[#c6fb3d] leading-tight">
+                    $3,000
+                  </p>
+                  <span className="inline-block mt-2 px-6 py-1.5 rounded-full bg-[#f2f2ee] text-[#151517] text-sm font-bold uppercase">
+                    Free
+                  </span>
+                </div>
+              </div>
+            </div>
+          </AnimateIn>
+
+          <AnimateIn variant="fadeInUp" delay={100}>
+            <div className="rounded-2xl border-2 border-[#c6fb3d]/80 bg-black px-6 sm:px-8 py-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-[0.5px] text-[#c6fb3d] mb-1">
+                  Program Fee
+                </p>
+                <p className="text-sm text-white/65">
+                  Traders Marathon Season 6, including all bonuses above
+                </p>
+              </div>
+              <p className="text-4xl sm:text-5xl font-bold text-white whitespace-nowrap">
+                ₹1,00,000 + GST
+              </p>
+            </div>
+          </AnimateIn>
+        </div>
+      </section>
+
       {/* Meet Your Mentors */}
       <section id="mentors" className="py-20 px-5 sm:px-8 bg-[#151517]">
         <div className="max-w-[1290px] mx-auto">
@@ -1084,47 +1106,19 @@ export default function TradersMarathon() {
               <p className="text-white/80 text-base md:text-lg font-light">
                 Learn from industry experts with proven track records
               </p>
+              <a
+                href="https://verifiedtrades.thetradercircle.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 mt-5 text-[#c6fb3d] font-semibold hover:underline"
+              >
+                See the proof: verifiedtrades.thetradercircle.com <ArrowRight size={16} />
+              </a>
             </div>
           </AnimateIn>
 
           <div className="grid md:grid-cols-2 gap-8">
             <AnimateIn variant="fadeInLeft">
-              <div className="izpay-card p-8 md:p-10 h-full">
-                <div className="w-60 h-64 rounded-[22px] overflow-hidden border-2 border-[#c6fb3d]/40 mb-6 izpay-float-shadow">
-                  <Image
-                    src={NiteshSirImg}
-                    alt="Nitesh Choudhary"
-                    width={300}
-                    height={320}
-                    className="w-full h-full object-cover"
-                    suppressHydrationWarning
-                  />
-                </div>
-                <h3 className="text-2xl font-bold text-white mb-1.5">
-                  Nitesh Choudhary
-                </h3>
-                <div className="text-[#c6fb3d] font-semibold text-sm uppercase tracking-[1px] mb-3">
-                  5+ Years of Experience
-                </div>
-                <p className="text-white font-medium mb-3">
-                  Specialization: Forex &amp; Crypto Trading
-                </p>
-                <p className="text-sm text-white/80 font-light leading-relaxed">
-                  Mr. Nitesh Choudhary fondly known as the Wizard of the Forex
-                  Market, brings over 5 years of hands-on trading experience to
-                  Aspire Now Global. Throughout his journey, he has crafted a
-                  series of powerful trading strategies — referred to as his
-                  “magical spells” — including NC ZONES, Tri$hul, $ureshot, and
-                  many more. These strategies have been built, tested, and
-                  refined over the years, and are known for delivering
-                  consistent results in the Forex market. As a mentor, he is
-                  known for his clear, practical teaching style and his ability
-                  to simplify even the most complex market concepts.
-                </p>
-              </div>
-            </AnimateIn>
-
-            <AnimateIn variant="fadeInRight">
               <div className="izpay-card p-8 md:p-10 h-full">
                 <div className="w-60 h-64 rounded-[22px] overflow-hidden border-2 border-[#c6fb3d]/40 mb-6 izpay-float-shadow">
                   <Image
@@ -1146,15 +1140,29 @@ export default function TradersMarathon() {
                   Specialization: Crypto &amp; Gold Markets
                 </p>
                 <p className="text-sm text-white/80 font-light leading-relaxed">
-                  With over 10+ years of experience in the Crypto and Financial
-                  markets, Yash Gupta has established himself as a leading
-                  expert in scalping, swing trading, capital management, and
-                  risk management. His deep market knowledge, sharp analytical
-                  skills and practical approach to trading have made him a
-                  trusted mentor for aspiring and seasoned traders alike. Yash’s
-                  commitment to helping others succeed in the fast-paced world
-                  of crypto trading has earned him a reputation for delivering
-                  results-driven strategies and insights.
+                  More than 12 years of experience in the Crypto and Gold
+                  markets.
+                </p>
+              </div>
+            </AnimateIn>
+
+            <AnimateIn variant="fadeInRight">
+              <div className="izpay-card p-8 md:p-10 h-full">
+                <div className="w-60 h-64 rounded-[22px] overflow-hidden border-2 border-[#c6fb3d]/40 mb-6 izpay-float-shadow bg-[#1c1b1b] flex items-center justify-center">
+                  <span className="text-7xl font-bold text-[#c6fb3d]">SA</span>
+                </div>
+                <h3 className="text-2xl font-bold text-white mb-1.5">
+                  Sayyam Agarwal
+                </h3>
+                <div className="text-[#c6fb3d] font-semibold text-sm uppercase tracking-[1px] mb-3">
+                  12+ Years of Experience
+                </div>
+                <p className="text-white font-medium mb-3">
+                  Specialization: Crypto &amp; Gold Markets
+                </p>
+                <p className="text-sm text-white/80 font-light leading-relaxed">
+                  More than 12 years of experience in the Crypto and Gold
+                  markets.
                 </p>
               </div>
             </AnimateIn>
@@ -1487,7 +1495,7 @@ export default function TradersMarathon() {
 
                 <div className="relative z-10">
                   <h3 className="text-2xl md:text-3xl font-bold mb-8 text-center text-[#151517]">
-                    Success from Seasons 1, 2, 3, 4, 5 &amp; 6
+                    Success from Seasons 1 to 5
                   </h3>
 
                   <div className="grid md:grid-cols-3 gap-6 mb-8">
@@ -1678,7 +1686,7 @@ export default function TradersMarathon() {
                     Ready to Transform Your Trading Career?
                   </h2>
                   <p className="text-base md:text-lg text-[#151517]/85 font-medium mt-3">
-                    Program Fee: ₹1L + GST • Next Cohort Starts 18 Jan 2027
+                    Program Fee: ₹1,00,000 + GST (includes $3,000 bonuses) • Next Cohort Starts 18 Jan 2027
                   </p>
                 </div>
                 <div className="shrink-0">
@@ -1704,7 +1712,7 @@ export default function TradersMarathon() {
                 Ready to <span className="text-[#c6fb3d]">Transform?</span>
               </h2>
               <p className="text-white/80 text-base md:text-lg font-light">
-                Join Traders Marathon 5.0 and start your journey toward
+                Join Traders Marathon Season 6 and start your journey toward
                 consistent profits
               </p>
             </div>
