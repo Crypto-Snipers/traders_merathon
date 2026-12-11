@@ -7,7 +7,7 @@ import Footer from "@/app/components/Footer";
 
 export default function ShippingPolicy() {
     return (
-        <div className="min-h-screen bg-[#151517] text-white font-sans izpay-noise">
+        <div className="min-h-screen bg-[#0b0e0d] text-white font-sans izpay-noise">
             <div className="max-w-4xl mx-auto px-4 py-12 md:py-20">
                 <Link
                     href="/"

@@ -1,6 +1,5 @@
 "use client";
 import Image from "next/image";
-import ShinyText from "./components/ShinyText";
 import React, { useState, useEffect } from "react";
 import {
   Menu,
@@ -63,7 +62,9 @@ function CountUp({
     </>
   );
 }
-import YashSirImg from "./assets/yash_sir_profile.jpg";
+import HeroCardImg from "./assets/gallery/1A6A9991.jpg";
+import YashSirImg from "./assets/yg-v1.png";
+import SayyamImg from "./assets/sayiam.jpeg";
 import ClassroomImg from "./assets/gallery/1A6A0151.jpg";
 import TeachingPortraitImg from "./assets/gallery/1A6A0150.jpg";
 import Chill from "./assets/gallery/1A6A0193.jpg";
@@ -136,14 +137,14 @@ const GalleryItem: React.FC<GalleryItemData> = ({
   const gridClasses = `${gridSpanDesktop || ""} ${gridSpanTablet || ""}`;
   return (
     <div
-      className={`relative group h-full w-full overflow-hidden rounded-[20px] border-2 border-white/10 hover:border-[#c6fb3d]/70 bg-[#1c1b1b] shadow-lg transition-all duration-300 ${gridClasses} min-h-[210px]`}
+      className={`relative group h-full w-full overflow-hidden rounded-[20px] border-2 border-white/10 hover:border-[#c6fb3d]/70 bg-[#131716] shadow-lg transition-all duration-300 ${gridClasses} min-h-[210px]`}
     >
       <img
         src={imageUrl}
         alt={`Gallery Item ${imageUrl.slice(-20)}`}
         className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
       />
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#151517]/50 via-transparent to-transparent opacity-60 group-hover:opacity-20 transition-opacity" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0b0e0d]/50 via-transparent to-transparent opacity-60 group-hover:opacity-20 transition-opacity" />
     </div>
   );
 };
@@ -183,24 +184,33 @@ export default function TradersMarathon() {
     event.preventDefault();
     const form = event.currentTarget;
     const formData = new FormData(form);
+    const get = (k: string) => formData.get(k)?.toString().trim() || "";
 
     const payload = {
-      name: formData.get("name")?.toString().trim() || "",
-      email: formData.get("email")?.toString().trim() || "",
-      phone: formData.get("phone")?.toString().trim() || "",
-      experience: formData.get("experience")?.toString().trim() || "",
-      message: formData.get("message")?.toString().trim() || "",
+      name: get("name"),
+      phone: get("phone"),
+      email: get("email"),
+      occupation: get("occupation"),
+      city: get("city"),
+      state: get("state"),
+      experience: get("experience"),
     };
 
-    if (Object.values(payload).every((value) => value === "")) {
-      setFormError("cannot submit form with empty fields");
+    if (
+      !payload.name ||
+      !payload.phone ||
+      !payload.email ||
+      !payload.occupation ||
+      !payload.experience
+    ) {
+      setFormError("Please fill in all required fields");
       return;
     }
 
     try {
       setFormError("");
       setIsSubmitting(true);
-      const response = await fetch("/api/resistor", {
+      const response = await fetch("/api/register", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -209,14 +219,14 @@ export default function TradersMarathon() {
       });
 
       if (!response.ok) {
-        throw new Error(`Failed to submit enquiry: ${response.status}`);
+        throw new Error(`Failed to submit registration: ${response.status}`);
       }
 
       setIsThankYouOpen(true);
       form.reset();
-      setFormError("");
     } catch (error) {
-      console.error("Failed to submit enquiry", error);
+      console.error("Failed to submit registration", error);
+      setFormError("Something went wrong. Please try again.");
     } finally {
       setIsSubmitting(false);
     }
@@ -234,7 +244,7 @@ export default function TradersMarathon() {
     {
       icon: Target,
       title: "Offline, In-Person Training",
-      desc: "4 days of classroom learning with mentors who trade live markets",
+      desc: "96 hours of classroom learning with mentors who trade live markets",
     },
     {
       icon: Sparkles,
@@ -244,7 +254,7 @@ export default function TradersMarathon() {
     {
       icon: Zap,
       title: "Fast-Track Results",
-      desc: "4 days intensive to accelerate your trading success",
+      desc: "96 hours intensive to accelerate your trading success",
     },
     {
       icon: Users,
@@ -275,7 +285,7 @@ export default function TradersMarathon() {
 
   return (
     <div
-      className="bg-[#151517] text-white min-h-screen overflow-x-hidden izpay-noise"
+      className="bg-[#0b0e0d] text-white min-h-screen overflow-x-hidden izpay-noise"
       suppressHydrationWarning
     >
       <ThankYouModal
@@ -310,7 +320,7 @@ export default function TradersMarathon() {
       <nav
         className={`fixed top-0 w-full z-50 transition-all duration-300 ${
           isScrolled
-            ? "bg-[#151517]/95 backdrop-blur-xl border-b border-[#c6fb3d]/20 shadow-lg"
+            ? "bg-[#0b0e0d]/95 backdrop-blur-xl border-b border-[#c6fb3d]/20 shadow-lg"
             : "bg-transparent"
         }`}
       >
@@ -354,7 +364,7 @@ export default function TradersMarathon() {
                 Pricing
               </button> */}
               <button
-                onClick={() => scrollToSection("reserve")}
+                onClick={() => scrollToSection("register")}
                 className="izpay-btn-primary px-7 py-3 text-xs cursor-pointer"
               >
                 Book Seat Now
@@ -374,7 +384,7 @@ export default function TradersMarathon() {
 
         {/* Mobile Drawer */}
         {isMobileMenuOpen && (
-          <div className="md:hidden bg-[#1c1b1b]/98 backdrop-blur-xl border-t border-[#c6fb3d]/20">
+          <div className="md:hidden bg-[#131716]/98 backdrop-blur-xl border-t border-[#c6fb3d]/20">
             <div className="px-5 pt-3 pb-6 space-y-3">
               <button
                 onClick={() => scrollToSection("home")}
@@ -401,7 +411,7 @@ export default function TradersMarathon() {
                 Pricing
               </button>
               <button
-                onClick={() => scrollToSection("pricing")}
+                onClick={() => scrollToSection("register")}
                 className="w-full izpay-btn-primary px-6 py-3.5 text-xs mt-2"
               >
                 Get Started
@@ -411,13 +421,14 @@ export default function TradersMarathon() {
         )}
       </nav>
 
-      {/* Hero Section (iZPAY 62d26a65 split layout + corner gradient aura) */}
+      {/* ===== HERO SECTION 1 (centered, background video) — kept for future use =====
+       Hero Section (iZPAY 62d26a65 split layout + corner gradient aura) 
       <section
         id="home"
-        className="relative min-h-[calc(100svh-76px)] flex flex-col justify-center pt-18 pb-12 px-5 sm:px-8 overflow-hidden bg-[#151517]"
+        className="relative min-h-[calc(100svh-76px)] flex flex-col justify-center pt-18 pb-12 px-5 sm:px-8 overflow-hidden bg-[#0b0e0d]"
         suppressHydrationWarning
       >
-        {/* Looping Chart Background Video */}
+         Looping Chart Background Video 
         <video
           autoPlay
           loop
@@ -432,13 +443,13 @@ export default function TradersMarathon() {
           <source src="/chart-bg-hero-dark.mp4" type="video/mp4" />
         </video>
 
-        {/* iZPAY Hero Overlay Gradient (subtle lime edge -> #151517) */}
+         iZPAY Hero Overlay Gradient (subtle lime edge -> #151517) 
         <div
           aria-hidden="true"
           className="absolute inset-0 z-0"
           style={{
             backgroundImage:
-              "linear-gradient(190deg, rgba(198, 251, 61, 0.05) 0%, rgba(21, 21, 23, 0.72) 40%, #151517 88%)",
+              "linear-gradient(190deg, rgba(198, 251, 61, 0.05) 0%, rgba(11, 14, 13, 0.72) 40%, #0b0e0d 88%)",
           }}
         />
         <div
@@ -448,19 +459,19 @@ export default function TradersMarathon() {
 
         <div className="relative z-10 max-w-[1290px] w-full mx-auto">
           <div className="flex justify-center">
-            {/* Hero Centered Content */}
+             Hero Centered Content 
             <div className="max-w-5xl text-center flex flex-col items-center">
               <AnimateIn variant="fadeInUp" immediate>
                 <div className="flex flex-wrap items-center justify-center gap-3 mb-6">
-                  <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#c6fb3d]/40 bg-[#1c1b1b]/90 text-white text-xs font-medium uppercase tracking-[1px]">
+                  <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#c6fb3d]/40 bg-[#131716]/90 text-white text-xs font-medium uppercase tracking-[1px]">
                     <Calendar size={14} className="text-[#c6fb3d]" />
                     Batch Starts: 18 Jan 2027
                   </span>
-                  {/* <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#c6fb3d]/40 bg-[#c6fb3d]/10 text-[#c6fb3d] text-xs font-bold uppercase tracking-[1px]">
+                   <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#c6fb3d]/40 bg-[#c6fb3d]/10 text-[#c6fb3d] text-xs font-bold uppercase tracking-[1px]">
                     <TrendingUp size={14} strokeWidth={2.5} className="animate-grow-arrow" />
                     5x Growth Target
-                  </span> */}
-                  <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-white/15 bg-[#1c1b1b]/70 text-xs font-semibold text-white">
+                  </span> 
+                  <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-white/15 bg-[#131716]/70 text-xs font-semibold text-white">
                     <span className="relative flex size-2.5">
                       <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#c6fb3d] opacity-75" />
                       <span className="relative inline-flex size-2.5 rounded-full bg-[#c6fb3d]" />
@@ -478,17 +489,17 @@ export default function TradersMarathon() {
 
               <AnimateIn variant="fadeInUp" delay={200} immediate>
                 <p className="text-base sm:text-lg font-light text-white/90 leading-relaxed mb-8 max-w-2xl">
-                  A 4-day offline trading program to build consistency,
+                  A 96-hour offline trading program to build consistency,
                   discipline and a complete understanding of Gold &amp; Crypto
                   markets. Learn from mentors with 12+ years of experience.
                 </p>
               </AnimateIn>
 
-              {/* Dual iZPAY CTA Buttons */}
+               Dual iZPAY CTA Buttons 
               <AnimateIn variant="fadeInUp" delay={300} immediate>
                 <div className="flex flex-wrap items-center justify-center gap-5 mb-8">
                   <button
-                    onClick={() => scrollToSection("reserve")}
+                    onClick={() => scrollToSection("register")}
                     className="izpay-btn-primary px-8 py-4 text-sm inline-flex items-center gap-2.5 cursor-pointer"
                   >
                     Enroll Now <ArrowRight size={18} />
@@ -505,8 +516,8 @@ export default function TradersMarathon() {
 
           </div>
 
-          {/* Stats Grid (iZPAY radial-glow cards) */}
-         {/*<div className="grid grid-cols-2 lg:grid-cols-4 gap-5 mt-14">
+           Stats Grid (iZPAY radial-glow cards) 
+         <div className="grid grid-cols-2 lg:grid-cols-4 gap-5 mt-14">
             {[
               { value: 2, suffix: "", label: "Weeks Program", Icon: CalendarDays },
               { value: 3, suffix: "", label: "Markets Covered", Icon: Globe },
@@ -536,38 +547,139 @@ export default function TradersMarathon() {
                 </div>
               </AnimateIn>
             ))}
-          </div>*/}
+          </div>
+        </div>
+      </section>
+      ===== END HERO SECTION 1 ===== */}
+
+      {/* ===== HERO SECTION 2 (title left, image/video card right) ===== */}
+      <section
+        id="home"
+        className="relative min-h-[calc(100svh-76px)] flex items-center pt-28 pb-14 px-5 sm:px-8 overflow-hidden bg-[#0b0e0d]"
+        suppressHydrationWarning
+      >
+        {/* Looping Chart Background Video */}
+        <video
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="auto"
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-80 z-0"
+          suppressHydrationWarning
+        >
+          <source src="/chart-bg-hero-dark.mp4" type="video/mp4" />
+        </video>
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 z-0"
+          style={{
+            backgroundImage:
+              "linear-gradient(190deg, rgba(198, 251, 61, 0.05) 0%, rgba(11, 14, 13, 0.72) 40%, #0b0e0d 88%)",
+          }}
+        />
+        <div
+          aria-hidden="true"
+          className="absolute -top-24 right-[-10%] w-[540px] h-[540px] rounded-full bg-[#c6fb3d]/5 blur-[140px] pointer-events-none z-0"
+        />
+        <div className="relative z-10 max-w-[1290px] w-full mx-auto flex flex-col lg:flex-row items-center gap-10 lg:gap-14">
+          {/* Left: titles */}
+          <div className="w-full lg:w-1/2 flex flex-col items-start text-left">
+            <AnimateIn variant="fadeInUp" immediate>
+              <div className="flex flex-wrap items-center gap-3 mb-6">
+                <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#c6fb3d]/40 bg-[#131716]/90 text-white text-xs font-medium uppercase tracking-[1px]">
+                  <Calendar size={14} className="text-[#c6fb3d]" />
+                  Batch Starts: 18 Jan 2027
+                </span>
+                <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-white/15 bg-[#131716]/70 text-xs font-semibold text-white">
+                  <span className="relative flex size-2.5">
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#c6fb3d] opacity-75" />
+                    <span className="relative inline-flex size-2.5 rounded-full bg-[#c6fb3d]" />
+                  </span>
+                  Limited Seats Available
+                </span>
+              </div>
+            </AnimateIn>
+
+            <AnimateIn variant="fadeInUp" delay={100} immediate>
+              <h1 className="text-[44px] sm:text-[64px] lg:text-[80px] font-medium leading-[1.03] tracking-tight mb-6 text-white">
+                Traders <span className="text-[#c6fb3d]">Marathon</span>
+              </h1>
+            </AnimateIn>
+
+            <AnimateIn variant="fadeInUp" delay={200} immediate>
+              <p className="text-base sm:text-lg font-light text-white/90 leading-relaxed mb-8 max-w-xl">
+                A 96-hour offline trading program to build consistency,
+                discipline and a complete understanding of Gold &amp; Crypto
+                markets. Learn from mentors with 12+ years of experience.
+              </p>
+            </AnimateIn>
+
+            <AnimateIn variant="fadeInUp" delay={300} immediate>
+              <div className="flex flex-wrap items-center gap-5">
+                <button
+                  onClick={() => scrollToSection("register")}
+                  className="izpay-btn-primary px-8 py-4 text-sm inline-flex items-center gap-2.5 cursor-pointer"
+                >
+                  Enroll Now <ArrowRight size={18} />
+                </button>
+                <button
+                  onClick={() => scrollToSection("features")}
+                  className="px-6 py-4 rounded-full text-sm uppercase tracking-[1.5px] font-medium text-white hover:text-[#c6fb3d] border border-white/20 hover:border-[#c6fb3d]/60 transition-all duration-300 inline-flex items-center gap-2 cursor-pointer"
+                >
+                  Learn More <ArrowRight size={16} />
+                </button>
+              </div>
+            </AnimateIn>
+          </div>
+
+          {/* Right: image card */}
+          <div className="w-full lg:w-1/2">
+            <AnimateIn variant="fadeInRight" delay={200} immediate>
+              <div className="relative w-full aspect-[4/3] sm:aspect-video rounded-3xl overflow-hidden border-2 border-[#c6fb3d]/40 bg-[#131716] izpay-float-shadow">
+                <Image
+                  src={HeroCardImg}
+                  alt="Traders Marathon"
+                  fill
+                  priority
+                  sizes="(min-width: 1024px) 50vw, 100vw"
+                  className="object-cover"
+                />
+              </div>
+            </AnimateIn>
+          </div>
         </div>
       </section>
 
       {/* iZPAY Highlight Strip (matches section 1ae7e955) */}
-      <section className="bg-[#151517] border-y border-white/10 py-6 px-5 sm:px-8 relative z-10">
-        <div className="max-w-[1290px] mx-auto flex flex-wrap items-center justify-center md:justify-between gap-6 text-sm uppercase tracking-[1.2px] font-medium text-white/80">
+      <section className="bg-[#c6fb3d] py-6 px-5 sm:px-8 relative z-10">
+        <div className="max-w-[1290px] mx-auto flex flex-wrap items-center justify-center md:justify-between gap-6 text-sm uppercase tracking-[1.2px] font-medium text-[#0b0e0d]">
           <div className="flex items-center gap-2.5">
-            <span className="w-2 h-2 rounded-full bg-[#c6fb3d]" />
+            <span className="w-2 h-2 rounded-full bg-[#0b0e0d]" />
             <span>
-              Next Batch: <strong className="text-[#c6fb3d]">18 Jan 2027</strong>
+              Next Batch: <strong className="font-extrabold text-[#0b0e0d]">18 Jan 2027</strong>
             </span>
           </div>
           <div className="flex items-center gap-2.5">
-            <span className="w-2 h-2 rounded-full bg-[#c6fb3d]" />
+            <span className="w-2 h-2 rounded-full bg-[#0b0e0d]" />
             <span>
-              Program Fee: <strong className="text-[#c6fb3d]">₹1,00,000 + GST</strong>
+              Program Fee: <strong className="font-extrabold text-[#0b0e0d]">₹1,00,000 + GST</strong>
             </span>
           </div>
           <div className="flex items-center gap-2.5">
-            <span className="w-2 h-2 rounded-full bg-[#c6fb3d]" />
-            <span>4-Day Offline Program</span>
+            <span className="w-2 h-2 rounded-full bg-[#0b0e0d]" />
+            <span>96-Hour Offline Program</span>
           </div>
           <div className="flex items-center gap-2.5">
-            <span className="w-2 h-2 rounded-full bg-[#c6fb3d]" />
+            <span className="w-2 h-2 rounded-full bg-[#0b0e0d]" />
             <span>Crypto • Gold</span>
           </div>
         </div>
       </section>
 
       {/* What is Traders Marathon (iZPAY 1f142113 2-col split + stacked icon rows) */}
-      <section className="py-20 md:py-24 px-5 sm:px-8 bg-[#151517] relative overflow-hidden">
+      <section className="py-20 md:py-24 px-5 sm:px-8 bg-[#0b0e0d] relative overflow-hidden">
         <div className="max-w-[1290px] mx-auto">
           <div className="grid lg:grid-cols-12 gap-12 lg:gap-14 items-center">
             {/* Left Tilted Visual */}
@@ -581,7 +693,7 @@ export default function TradersMarathon() {
                     className="aspect-[4/3]"
                   />
                   {/* Floating Corner Card */}
-                  <div className="hidden sm:flex items-center gap-3 absolute -bottom-5 right-4 bg-[#1c1b1b] border border-[#c6fb3d]/40 rounded-2xl px-5 py-3.5 izpay-float-shadow">
+                  <div className="hidden sm:flex items-center gap-3 absolute -bottom-5 right-4 bg-[#131716] border border-[#c6fb3d]/40 rounded-2xl px-5 py-3.5 izpay-float-shadow">
                     <div className="w-10 h-10 rounded-full bg-[#c6fb3d] text-[#151517] flex items-center justify-center">
                       <TrendingUp size={14} strokeWidth={2.5} className="animate-grow-arrow" />
                     </div>
@@ -611,7 +723,7 @@ export default function TradersMarathon() {
                 <p className="text-white/80 font-light leading-relaxed mb-4">
                   An intensive{" "}
                   <span className="text-[#c6fb3d] font-semibold">
-                    4-day offline trading program
+                    96-hour offline trading program
                   </span>{" "}
                   designed to help traders build consistency, discipline and a
                   complete understanding of the markets, from fundamentals to
@@ -626,7 +738,7 @@ export default function TradersMarathon() {
                   trades work, how to manage risk, and how to stay consistent.
                 </p>
 
-                <div className="bg-[#1c1b1b] border border-[#c6fb3d]/35 rounded-2xl p-4 mb-8">
+                <div className="bg-[#131716] border border-[#c6fb3d]/35 rounded-2xl p-4 mb-8">
                   <p className="text-sm text-white leading-relaxed">
                     <strong className="text-[#c6fb3d]">Our Mission:</strong>{" "}
                     Help you become a disciplined, self-sufficient trader,
@@ -644,7 +756,7 @@ export default function TradersMarathon() {
                     </div>
                     <div>
                       <h4 className="text-lg font-semibold text-[#c6fb3d] mb-1">
-                        4 Days Offline Learning
+                        96 Hours Offline Learning
                       </h4>
                       <p className="text-white/80 text-sm font-light">
                         From fundamentals to advanced Gold &amp; Crypto concepts
@@ -691,7 +803,7 @@ export default function TradersMarathon() {
       </section>
 
       {/* Prerequisites (iZPAY 4-column radial glow grid) */}
-      <section className="py-20 px-5 sm:px-8 bg-[#151517] relative">
+      <section className="py-20 px-5 sm:px-8 bg-[#0b0e0d] relative">
         <div className="max-w-[1290px] mx-auto">
           <AnimateIn variant="fadeInUp">
             <div className="text-center mb-14 max-w-2xl mx-auto">
@@ -712,11 +824,11 @@ export default function TradersMarathon() {
               },
               {
                 title: "Offline Attendance",
-                desc: "Attend all 4 days in person with your laptop",
+                desc: "Attend all 96 hours in person with your laptop",
               },
               {
                 title: "Time Commitment",
-                desc: "Full-day attendance for all 4 days",
+                desc: "Full-day attendance throughout the program",
               },
               {
                 title: "Serious Mindset",
@@ -742,7 +854,7 @@ export default function TradersMarathon() {
       </section>
 
       {/* Markets Covered + Wave Halftone Backdrop (iZPAY 7c2e5ee6) */}
-      <section className="py-20 md:py-24 px-5 sm:px-8 bg-[#151517] relative overflow-hidden">
+      <section className="py-20 md:py-24 px-5 sm:px-8 bg-[#0b0e0d] relative overflow-hidden">
         <WaveHalftoneBackdrop
           className="absolute inset-0 w-full h-full z-0"
           color="#c6fb3d"
@@ -838,7 +950,7 @@ export default function TradersMarathon() {
       </section>
 
       {/* What You'll Learn (iZPAY Curriculum Cards) */}
-      <section id="features" className="py-20 px-5 sm:px-8 bg-[#151517]">
+      <section id="features" className="py-20 px-5 sm:px-8 bg-[#0b0e0d]">
         <div className="max-w-[1290px] mx-auto">
           <AnimateIn variant="fadeInUp">
             <div className="text-center mb-14 max-w-2xl mx-auto">
@@ -923,7 +1035,7 @@ export default function TradersMarathon() {
       </section>
 
       {/* Why This Marathon (iZPAY 7c2e5ee6 Services Grid with Wave Halftone) */}
-      <section className="py-20 md:py-24 px-5 sm:px-8 bg-[#151517] relative overflow-hidden">
+      <section className="py-20 md:py-24 px-5 sm:px-8 bg-[#0b0e0d] relative overflow-hidden">
         <WaveHalftoneBackdrop
           className="absolute inset-0 w-full h-full z-0"
           color="#c6fb3d"
@@ -937,8 +1049,8 @@ export default function TradersMarathon() {
                 Why <span className="text-[#c6fb3d]">This Marathon?</span>
               </h2>
               <p className="text-white/80 text-base font-light">
-                Built to deliver practical, repeatable trading mastery in 4
-                intensive days
+                Built to deliver practical, repeatable trading mastery in 96
+                intensive hours
               </p>
             </div>
           </AnimateIn>
@@ -971,7 +1083,7 @@ export default function TradersMarathon() {
       </section>
 
       {/* Exclusive Perks (iZPAY 2-Column Stacked Circular Icon Boxes) */}
-      <section className="py-20 px-5 sm:px-8 bg-[#151517]">
+      <section className="py-20 px-5 sm:px-8 bg-[#0b0e0d]">
         <div className="max-w-[1290px] mx-auto">
           <AnimateIn variant="fadeInUp">
             <div className="text-center mb-14 max-w-2xl mx-auto">
@@ -989,7 +1101,7 @@ export default function TradersMarathon() {
               {
                 icon: <Award size={24} />,
                 title: "Offline Classroom Program",
-                desc: "4 days of in-person training, from fundamentals to advanced concepts in Gold and Crypto, with other serious traders.",
+                desc: "96 hours of in-person training, from fundamentals to advanced concepts in Gold and Crypto, with other serious traders.",
               },
               {
                 icon: <TrendingUp size={24} />,
@@ -1028,7 +1140,7 @@ export default function TradersMarathon() {
       </section>
 
       {/* Exclusive Bonuses + Program Fee */}
-      <section id="bonuses" className="py-12 px-5 sm:px-8 bg-[#151517]">
+      <section id="bonuses" className="py-12 px-5 sm:px-8 bg-[#0b0e0d]">
         <div className="max-w-[1290px] mx-auto space-y-6">
           <AnimateIn variant="fadeInUp">
             <div className="rounded-2xl overflow-hidden border-2 border-[#c6fb3d] bg-[#1a1c1a]">
@@ -1096,7 +1208,7 @@ export default function TradersMarathon() {
       </section>
 
       {/* Meet Your Mentors */}
-      <section id="mentors" className="py-20 px-5 sm:px-8 bg-[#151517]">
+      <section id="mentors" className="py-20 px-5 sm:px-8 bg-[#0b0e0d]">
         <div className="max-w-[1290px] mx-auto">
           <AnimateIn variant="fadeInUp">
             <div className="text-center mb-14 max-w-2xl mx-auto">
@@ -1148,8 +1260,15 @@ export default function TradersMarathon() {
 
             <AnimateIn variant="fadeInRight">
               <div className="izpay-card p-8 md:p-10 h-full">
-                <div className="w-60 h-64 rounded-[22px] overflow-hidden border-2 border-[#c6fb3d]/40 mb-6 izpay-float-shadow bg-[#1c1b1b] flex items-center justify-center">
-                  <span className="text-7xl font-bold text-[#c6fb3d]">SA</span>
+                <div className="w-60 h-64 rounded-[22px] overflow-hidden border-2 border-[#c6fb3d]/40 mb-6 izpay-float-shadow">
+                  <Image
+                    src={SayyamImg}
+                    alt="Sayyam Agarwal"
+                    width={300}
+                    height={320}
+                    className="w-full h-full object-cover"
+                    suppressHydrationWarning
+                  />
                 </div>
                 <h3 className="text-2xl font-bold text-white mb-1.5">
                   Sayyam Agarwal
@@ -1171,7 +1290,7 @@ export default function TradersMarathon() {
       </section>
 
       {/* Join Our Trading Community / Discord (iZPAY 21a8f71b split layout) */}
-      <section className="py-20 px-5 sm:px-8 bg-[#151517] relative overflow-hidden">
+      <section className="py-20 px-5 sm:px-8 bg-[#0b0e0d] relative overflow-hidden">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/candle-chart-animated.svg"
@@ -1257,7 +1376,7 @@ export default function TradersMarathon() {
                       alt="Community member 1"
                       width={80}
                       height={80}
-                      className="w-16 h-16 rounded-full object-cover border-4 border-[#1c1b1b] ring-2 ring-[#c6fb3d]/40 shadow-lg hover:scale-110 transition-transform duration-300"
+                      className="w-16 h-16 rounded-full object-cover border-4 border-[#131716] ring-2 ring-[#c6fb3d]/40 shadow-lg hover:scale-110 transition-transform duration-300"
                     />
                   </span>
                   <span
@@ -1275,7 +1394,7 @@ export default function TradersMarathon() {
                       alt="Community member 2"
                       width={80}
                       height={80}
-                      className="w-20 h-20 rounded-full object-cover border-4 border-[#1c1b1b] ring-2 ring-[#c6fb3d]/40 shadow-lg hover:scale-110 transition-transform duration-300"
+                      className="w-20 h-20 rounded-full object-cover border-4 border-[#131716] ring-2 ring-[#c6fb3d]/40 shadow-lg hover:scale-110 transition-transform duration-300"
                     />
                   </span>
                   <span
@@ -1293,7 +1412,7 @@ export default function TradersMarathon() {
                       alt="Community member 3"
                       width={80}
                       height={80}
-                      className="w-14 h-14 rounded-full object-cover border-4 border-[#1c1b1b] ring-2 ring-[#c6fb3d]/40 shadow-lg hover:scale-110 transition-transform duration-300"
+                      className="w-14 h-14 rounded-full object-cover border-4 border-[#131716] ring-2 ring-[#c6fb3d]/40 shadow-lg hover:scale-110 transition-transform duration-300"
                     />
                   </span>
                   <span
@@ -1311,7 +1430,7 @@ export default function TradersMarathon() {
                       alt="Community member 4"
                       width={80}
                       height={80}
-                      className="w-14 h-14 rounded-full object-cover border-4 border-[#1c1b1b] ring-2 ring-[#c6fb3d]/40 shadow-lg hover:scale-110 transition-transform duration-300"
+                      className="w-14 h-14 rounded-full object-cover border-4 border-[#131716] ring-2 ring-[#c6fb3d]/40 shadow-lg hover:scale-110 transition-transform duration-300"
                     />
                   </span>
                   <span
@@ -1329,7 +1448,7 @@ export default function TradersMarathon() {
                       alt="Community member 5"
                       width={80}
                       height={80}
-                      className="w-16 h-16 rounded-full object-cover border-4 border-[#1c1b1b] ring-2 ring-[#c6fb3d]/40 shadow-lg hover:scale-110 transition-transform duration-300"
+                      className="w-16 h-16 rounded-full object-cover border-4 border-[#131716] ring-2 ring-[#c6fb3d]/40 shadow-lg hover:scale-110 transition-transform duration-300"
                     />
                   </span>
                   <span
@@ -1347,7 +1466,7 @@ export default function TradersMarathon() {
                       alt="Community member 6"
                       width={80}
                       height={80}
-                      className="w-12 h-12 rounded-full object-cover border-4 border-[#1c1b1b] ring-2 ring-[#c6fb3d]/40 shadow-lg hover:scale-110 transition-transform duration-300"
+                      className="w-12 h-12 rounded-full object-cover border-4 border-[#131716] ring-2 ring-[#c6fb3d]/40 shadow-lg hover:scale-110 transition-transform duration-300"
                     />
                   </span>
                   <span
@@ -1365,7 +1484,7 @@ export default function TradersMarathon() {
                       alt="Community member 7"
                       width={80}
                       height={80}
-                      className="w-16 h-16 rounded-full object-cover border-4 border-[#1c1b1b] ring-2 ring-[#c6fb3d]/40 shadow-lg hover:scale-110 transition-transform duration-300"
+                      className="w-16 h-16 rounded-full object-cover border-4 border-[#131716] ring-2 ring-[#c6fb3d]/40 shadow-lg hover:scale-110 transition-transform duration-300"
                     />
                   </span>
                   <span
@@ -1383,7 +1502,7 @@ export default function TradersMarathon() {
                       alt="Community member 8"
                       width={80}
                       height={80}
-                      className="w-12 h-12 rounded-full object-cover border-4 border-[#1c1b1b] ring-2 ring-[#c6fb3d]/40 shadow-lg hover:scale-110 transition-transform duration-300"
+                      className="w-12 h-12 rounded-full object-cover border-4 border-[#131716] ring-2 ring-[#c6fb3d]/40 shadow-lg hover:scale-110 transition-transform duration-300"
                     />
                   </span>
                   <span
@@ -1401,7 +1520,7 @@ export default function TradersMarathon() {
                       alt="Community member 9"
                       width={80}
                       height={80}
-                      className="w-16 h-16 rounded-full object-cover border-4 border-[#1c1b1b] ring-2 ring-[#c6fb3d]/40 shadow-lg hover:scale-110 transition-transform duration-300"
+                      className="w-16 h-16 rounded-full object-cover border-4 border-[#131716] ring-2 ring-[#c6fb3d]/40 shadow-lg hover:scale-110 transition-transform duration-300"
                     />
                   </span>
                   <span
@@ -1419,7 +1538,7 @@ export default function TradersMarathon() {
                       alt="Community member 10"
                       width={80}
                       height={80}
-                      className="w-14 h-14 rounded-full object-cover border-4 border-[#1c1b1b] ring-2 ring-[#c6fb3d]/40 shadow-lg hover:scale-110 transition-transform duration-300"
+                      className="w-14 h-14 rounded-full object-cover border-4 border-[#131716] ring-2 ring-[#c6fb3d]/40 shadow-lg hover:scale-110 transition-transform duration-300"
                       style={{ objectPosition: "center 30%" }}
                     />
                   </span>
@@ -1438,7 +1557,7 @@ export default function TradersMarathon() {
                       alt="Community member 11"
                       width={80}
                       height={80}
-                      className="w-14 h-14 rounded-full object-cover border-4 border-[#1c1b1b] ring-2 ring-[#c6fb3d]/40 shadow-lg hover:scale-110 transition-transform duration-300"
+                      className="w-14 h-14 rounded-full object-cover border-4 border-[#131716] ring-2 ring-[#c6fb3d]/40 shadow-lg hover:scale-110 transition-transform duration-300"
                     />
                   </span>
                 </div>
@@ -1460,7 +1579,7 @@ export default function TradersMarathon() {
       </section>
 
       {/* Proven Results (iZPAY Angled Trapezoid Banner — matches testi-bg@2x.png / 79756e21) */}
-      <section className="py-20 px-5 sm:px-8 bg-[#151517]">
+      <section className="py-20 px-5 sm:px-8 bg-[#0b0e0d]">
         <div className="max-w-[1290px] mx-auto">
           <AnimateIn variant="fadeInUp">
             <div className="text-center mb-16">
@@ -1476,7 +1595,7 @@ export default function TradersMarathon() {
           <AnimateIn variant="fadeIn">
             <div className="relative pt-8">
               {/* Top-Center Floating Emblem (matches iZPAY quote icon 7e3b5043) */}
-              <div className="absolute top-0 left-1/2 -translate-x-1/2 z-20 w-16 h-16 rounded-full bg-[#151517] border-4 border-[#c6fb3d] flex items-center justify-center shadow-xl">
+              <div className="absolute top-0 left-1/2 -translate-x-1/2 z-20 w-16 h-16 rounded-full bg-[#0b0e0d] border-4 border-[#c6fb3d] flex items-center justify-center shadow-xl">
                 <Trophy size={28} className="text-[#c6fb3d]" />
               </div>
 
@@ -1499,7 +1618,7 @@ export default function TradersMarathon() {
                   </h3>
 
                   <div className="grid md:grid-cols-3 gap-6 mb-8">
-                    <div className="bg-[#151517] text-white rounded-2xl p-6 text-center shadow-lg">
+                    <div className="bg-[#0b0e0d] text-white rounded-2xl p-6 text-center shadow-lg">
                       <div className="text-[#c6fb3d] text-3xl md:text-4xl font-bold mb-2">
                         2x
                       </div>
@@ -1508,7 +1627,7 @@ export default function TradersMarathon() {
                         Within first month
                       </p>
                     </div>
-                    <div className="bg-[#151517] text-white rounded-2xl p-6 text-center shadow-lg">
+                    <div className="bg-[#0b0e0d] text-white rounded-2xl p-6 text-center shadow-lg">
                       <div className="text-[#c6fb3d] text-3xl md:text-4xl font-bold mb-2">
                         3-4%
                       </div>
@@ -1517,7 +1636,7 @@ export default function TradersMarathon() {
                         Consistent profits
                       </p>
                     </div>
-                    <div className="bg-[#151517] text-white rounded-2xl p-6 text-center shadow-lg">
+                    <div className="bg-[#0b0e0d] text-white rounded-2xl p-6 text-center shadow-lg">
                       <div className="text-[#c6fb3d] text-3xl md:text-4xl font-bold mb-2">
                         100+
                       </div>
@@ -1543,7 +1662,7 @@ export default function TradersMarathon() {
       </section>
 
       {/* Simple Pricing (Updated: Date 18 Jan 2027, Fees: 1L + GST) */}
-      {/* <section id="pricing" className="py-20 px-5 sm:px-8 bg-[#151517] relative overflow-hidden">
+      {/* <section id="pricing" className="py-20 px-5 sm:px-8 bg-[#0b0e0d] relative overflow-hidden">
         <img
           src="/candle-chart-animated.svg"
           alt=""
@@ -1617,7 +1736,7 @@ export default function TradersMarathon() {
                   Payment Methods
                 </h3>
                 <div className="space-y-3.5">
-                  <div className="flex items-center justify-between gap-3 p-4 bg-[#151517]/75 rounded-xl border border-white/10 hover:border-[#c6fb3d]/40 transition-colors">
+                  <div className="flex items-center justify-between gap-3 p-4 bg-[#0b0e0d]/75 rounded-xl border border-white/10 hover:border-[#c6fb3d]/40 transition-colors">
                     <div className="flex items-center gap-3">
                       <span className="text-2xl">💳</span>
                       <span className="text-white">Credit/Debit Cards</span>
@@ -1626,7 +1745,7 @@ export default function TradersMarathon() {
                       *Charges applicable
                     </span>
                   </div>
-                  <div className="flex items-center justify-between gap-3 p-4 bg-[#151517]/75 rounded-xl border border-white/10 hover:border-[#c6fb3d]/40 transition-colors">
+                  <div className="flex items-center justify-between gap-3 p-4 bg-[#0b0e0d]/75 rounded-xl border border-white/10 hover:border-[#c6fb3d]/40 transition-colors">
                     <div className="flex items-center gap-3">
                       <span className="text-2xl">🏦</span>
                       <span className="text-white">Net Banking</span>
@@ -1635,7 +1754,7 @@ export default function TradersMarathon() {
                       *Available
                     </span>
                   </div>
-                  <div className="flex items-center justify-between gap-3 p-4 bg-[#151517]/75 rounded-xl border border-white/10 hover:border-[#c6fb3d]/40 transition-colors">
+                  <div className="flex items-center justify-between gap-3 p-4 bg-[#0b0e0d]/75 rounded-xl border border-white/10 hover:border-[#c6fb3d]/40 transition-colors">
                     <div className="flex items-center gap-3">
                       <span className="text-2xl">📱</span>
                       <span className="text-white">UPI Payment</span>
@@ -1644,7 +1763,7 @@ export default function TradersMarathon() {
                       *No charges
                     </span>
                   </div>
-                  <div className="flex items-center justify-between gap-3 p-4 bg-[#151517]/75 rounded-xl border border-white/10 hover:border-[#c6fb3d]/40 transition-colors">
+                  <div className="flex items-center justify-between gap-3 p-4 bg-[#0b0e0d]/75 rounded-xl border border-white/10 hover:border-[#c6fb3d]/40 transition-colors">
                     <div className="flex items-center gap-3">
                       <span className="text-2xl">💰</span>
                       <span className="text-white">Bank Transfer</span>
@@ -1668,7 +1787,7 @@ export default function TradersMarathon() {
       </section> */}
 
       {/* iZPAY Highlight CTA Banner (matches bf69e52 + halftone-subs-white@2x.png) */}
-      <section className="py-12 px-5 sm:px-8 bg-[#151517]" id="reserve">
+      <section className="py-12 px-5 sm:px-8 bg-[#0b0e0d]" id="reserve">
         <div className="max-w-[1290px] mx-auto">
           <AnimateIn variant="fadeInUp">
             <div className="relative rounded-[30px] overflow-hidden bg-gradient-to-br from-[#c6fb3d] to-[#9cd316] text-[#151517] px-8 py-12 md:px-14 md:py-14 shadow-2xl">
@@ -1691,8 +1810,8 @@ export default function TradersMarathon() {
                 </div>
                 <div className="shrink-0">
                   <button
-                    onClick={() => setIsPaymentModalOpen(true)}
-                    className="px-9 py-4 rounded-full bg-[#151517] text-white hover:bg-black font-bold text-sm uppercase tracking-[1.5px] transition-all hover:scale-105 shadow-xl cursor-pointer inline-flex items-center gap-2.5"
+                    onClick={() => scrollToSection("register")}
+                    className="px-9 py-4 rounded-full bg-[#0b0e0d] text-white hover:bg-black font-bold text-sm uppercase tracking-[1.5px] transition-all hover:scale-105 shadow-xl cursor-pointer inline-flex items-center gap-2.5"
                   >
                     Reserve Your Seat <ArrowRight size={18} />
                   </button>
@@ -1704,7 +1823,7 @@ export default function TradersMarathon() {
       </section>
 
       {/* Contact Section */}
-      <section id="contact" className="py-20 px-5 sm:px-8 bg-[#151517]">
+      <section id="contact" className="py-20 px-5 sm:px-8 bg-[#0b0e0d]">
         <div className="max-w-[1290px] mx-auto">
           <AnimateIn variant="fadeInUp">
             <div className="text-center mb-14 max-w-2xl mx-auto">
@@ -1769,17 +1888,16 @@ export default function TradersMarathon() {
           </div>
 
           <AnimateIn variant="fadeInUp">
-            <div className="izpay-card p-8 md:p-12">
+            <div id="register" className="izpay-card p-8 md:p-12 scroll-mt-24">
               <h3 className="text-2xl md:text-3xl font-bold mb-6 text-center text-white">
-                Enquire <span className="text-[#c6fb3d]">Now</span>
+                Registration <span className="text-[#c6fb3d]">Form</span>
               </h3>
               <form
-                className={`space-y-5 max-w-2xl mx-auto transition-opacity duration-300 ${
+                className={`space-y-6 max-w-2xl mx-auto transition-opacity duration-300 ${
                   isSubmitting ? "opacity-60" : ""
                 }`}
                 onSubmit={handleEnquirySubmit}
-              >
-                {formError && (
+              >{formError && (
                   <div
                     role="alert"
                     className="w-full rounded-xl border border-red-500/60 bg-red-500/10 px-4 py-3 text-sm text-red-200"
@@ -1787,44 +1905,53 @@ export default function TradersMarathon() {
                     {formError}
                   </div>
                 )}
+                <input name="name" type="text" placeholder="Name *" required className="w-full bg-[#0b0e0d] border-b-2 border-[#c6fb3d]/60 focus:border-[#c6fb3d] rounded-t-xl px-4 py-3.5 text-white placeholder-white/45 focus:outline-none transition-all" />
                 <div className="grid md:grid-cols-2 gap-5">
-                  <input
-                    name="name"
-                    type="text"
-                    placeholder="Your Full Name"
-                    className="bg-[#151517] border-b-2 border-[#c6fb3d]/60 focus:border-[#c6fb3d] rounded-t-xl px-4 py-3.5 text-white placeholder-white/45 focus:outline-none transition-all"
-                  />
-                  <input
-                    name="email"
-                    type="email"
-                    placeholder="Your Email"
-                    className="bg-[#151517] border-b-2 border-[#c6fb3d]/60 focus:border-[#c6fb3d] rounded-t-xl px-4 py-3.5 text-white placeholder-white/45 focus:outline-none transition-all"
-                    suppressHydrationWarning
-                    autoComplete="off"
-                  />
+                  <input name="phone" type="tel" placeholder="Contact No. *" required pattern="[0-9+\- ]{10,15}" className="bg-[#0b0e0d] border-b-2 border-[#c6fb3d]/60 focus:border-[#c6fb3d] rounded-t-xl px-4 py-3.5 text-white placeholder-white/45 focus:outline-none transition-all" />
+                  <input name="email" type="email" placeholder="Email *" required autoComplete="off" suppressHydrationWarning className="bg-[#0b0e0d] border-b-2 border-[#c6fb3d]/60 focus:border-[#c6fb3d] rounded-t-xl px-4 py-3.5 text-white placeholder-white/45 focus:outline-none transition-all" />
                 </div>
+                <fieldset className="space-y-3">
+                  <legend className="text-white font-medium mb-3">
+                    What is your current occupation? <span className="text-[#c6fb3d]">*</span>
+                  </legend>
+                  <div className="flex flex-col gap-3">
+                    <label className="flex items-center gap-3 cursor-pointer text-white/90">
+                      <input type="radio" name="occupation" value="Student" required className="accent-[#c6fb3d] w-4 h-4" />
+                      Student
+                    </label>
+                    <label className="flex items-center gap-3 cursor-pointer text-white/90">
+                      <input type="radio" name="occupation" value="Working Professional" required className="accent-[#c6fb3d] w-4 h-4" />
+                      Working Professional
+                    </label>
+                    <label className="flex items-center gap-3 cursor-pointer text-white/90">
+                      <input type="radio" name="occupation" value="Business" required className="accent-[#c6fb3d] w-4 h-4" />
+                      Business
+                    </label>
+                  </div>
+                </fieldset>
                 <div className="grid md:grid-cols-2 gap-5">
-                  <input
-                    name="phone"
-                    type="tel"
-                    placeholder="+91"
-                    pattern="[0-9]{10}"
-                    className="bg-[#151517] border-b-2 border-[#c6fb3d]/60 focus:border-[#c6fb3d] rounded-t-xl px-4 py-3.5 text-white placeholder-white/45 focus:outline-none transition-all"
-                  />
-                  <input
-                    name="experience"
-                    type="number"
-                    placeholder="Trading Experience"
-                    pattern="[0-1]{2}"
-                    className="bg-[#151517] border-b-2 border-[#c6fb3d]/60 focus:border-[#c6fb3d] rounded-t-xl px-4 py-3.5 text-white placeholder-white/45 focus:outline-none transition-all"
-                  />
+                  <input name="city" type="text" placeholder="City" className="bg-[#0b0e0d] border-b-2 border-[#c6fb3d]/60 focus:border-[#c6fb3d] rounded-t-xl px-4 py-3.5 text-white placeholder-white/45 focus:outline-none transition-all" />
+                  <input name="state" type="text" placeholder="State" className="bg-[#0b0e0d] border-b-2 border-[#c6fb3d]/60 focus:border-[#c6fb3d] rounded-t-xl px-4 py-3.5 text-white placeholder-white/45 focus:outline-none transition-all" />
                 </div>
-                <textarea
-                  name="message"
-                  placeholder="Any questions or comments?"
-                  rows={4}
-                  className="w-full bg-[#151517] border-b-2 border-[#c6fb3d]/60 focus:border-[#c6fb3d] rounded-t-xl px-4 py-3.5 text-white placeholder-white/45 focus:outline-none transition-all"
-                />
+                <fieldset className="space-y-3">
+                  <legend className="text-white font-medium mb-3">
+                    How many years of experience you have in trading? <span className="text-[#c6fb3d]">*</span>
+                  </legend>
+                  <div className="flex flex-col gap-3">
+                    <label className="flex items-center gap-3 cursor-pointer text-white/90">
+                      <input type="radio" name="experience" value="0 to 1 Year" required className="accent-[#c6fb3d] w-4 h-4" />
+                      0 to 1 Year
+                    </label>
+                    <label className="flex items-center gap-3 cursor-pointer text-white/90">
+                      <input type="radio" name="experience" value="1 to 3 Years" required className="accent-[#c6fb3d] w-4 h-4" />
+                      1 to 3 Years
+                    </label>
+                    <label className="flex items-center gap-3 cursor-pointer text-white/90">
+                      <input type="radio" name="experience" value="More than 3 Years" required className="accent-[#c6fb3d] w-4 h-4" />
+                      More than 3 Years
+                    </label>
+                  </div>
+                </fieldset>
                 <button
                   type="submit"
                   className="w-full izpay-btn-primary px-8 py-4 text-sm disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer"
@@ -1839,7 +1966,7 @@ export default function TradersMarathon() {
       </section>
 
       {/* Gallery Section */}
-      <section className="py-20 px-5 sm:px-8 bg-[#151517]">
+      <section className="py-20 px-5 sm:px-8 bg-[#0b0e0d]">
         <div className="max-w-[1290px] mx-auto">
           <AnimateIn variant="fadeInUp">
             <h2 className="text-[32px] md:text-[46px] font-semibold text-white mb-10 text-center">
@@ -1847,7 +1974,7 @@ export default function TradersMarathon() {
             </h2>
           </AnimateIn>
 
-          <div className="rounded-[24px] p-4 bg-[#1c1b1b] border border-white/10">
+          <div className="rounded-[24px] p-4 bg-[#131716] border border-white/10">
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 lg:auto-rows-[210px] lg:grid-flow-row-dense gap-4">
               {galleryData.map((item) => (
                 <GalleryItem key={item.id} {...item} />

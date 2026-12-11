@@ -26,7 +26,7 @@ export default function ThankYouModal({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 bg-[#151517]/75 backdrop-blur-sm flex items-center justify-center z-50 px-4">
+    <div className="fixed inset-0 bg-[#0b0e0d]/75 backdrop-blur-sm flex items-center justify-center z-50 px-4">
       <div className="izpay-card max-w-lg w-full pt-8 text-center relative overflow-hidden animate-izpay-fadeIn">
         <div className="px-6">
           <h2 className="text-xl font-bold text-white mb-3">

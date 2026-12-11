@@ -30,7 +30,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${roboto.variable} ${satoshi.variable} scroll-smooth`} suppressHydrationWarning>
       <body
-        className={`${roboto.className} bg-[#151517] text-white antialiased selection:bg-[#c6fb3d] selection:text-[#151517]`}
+        className={`${roboto.className} bg-[#0b0e0d] text-white antialiased selection:bg-[#c6fb3d] selection:text-[#151517]`}
         suppressHydrationWarning
       >
         {children}

@@ -1,10 +1,10 @@
 @import "tailwindcss";
 
 :root {
-  --background: #151517;
+  --background: #0b0e0d;
   --foreground: #ffffff;
-  --surface: #1c1b1b;
-  --surface-elevated: #202024;
+  --surface: #0b0e0d;
+  --surface-elevated: #0b0e0d;
   --accent: #c6fb3d;
   --accent-hover: #b2e829;
   --accent-deep: #98cf12;
@@ -18,13 +18,13 @@
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   --color-lime-accent: #c6fb3d;
-  --color-dark-base: #151517;
-  --color-dark-card: #1c1b1b;
+  --color-dark-base: #0b0e0d;
+  --color-dark-card: #131716;
 }
 
 html,
 body {
-  background-color: #151517;
+  background-color: #0b0e0d;
   color: #ffffff;
   font-family: var(--font-roboto), "Roboto", sans-serif;
 }
@@ -36,11 +36,11 @@ body {
 
 /* iZPAY radial-corner glow service/feature card (matches post-3482 .jkit-icon-box-wrapper) */
 .izpay-card {
-  background-color: #1c1b1b;
+  background-color: #131716;
   background-image: radial-gradient(
     at top right,
     rgba(198, 251, 61, 0.16) 0%,
-    #1c1b1b 70%
+    #131716 70%
   );
   border: 2px solid rgba(198, 251, 61, 0.08);
   border-radius: 20px;

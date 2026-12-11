@@ -36,7 +36,7 @@ const PaymentSuccessModal: React.FC<PaymentSuccessModalProps> = ({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#151517]/85 backdrop-blur-md animate-izpay-fadeIn">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0b0e0d]/85 backdrop-blur-md animate-izpay-fadeIn">
       <div className="relative w-full max-w-md izpay-card overflow-hidden">
         {/* Success Icon */}
         <div className="flex flex-col items-center justify-center p-8 pt-12">
@@ -57,7 +57,7 @@ const PaymentSuccessModal: React.FC<PaymentSuccessModalProps> = ({
           </p>
 
           {/* Payment Details */}
-          <div className="w-full bg-[#151517]/70 border border-white/10 rounded-xl p-4 space-y-2 mb-6">
+          <div className="w-full bg-[#0b0e0d]/70 border border-white/10 rounded-xl p-4 space-y-2 mb-6">
             <div className="flex justify-between items-center">
               <span className="text-white/70 text-sm">Amount Paid:</span>
               <span className="text-white font-bold text-lg">

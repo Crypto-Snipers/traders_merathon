@@ -162,7 +162,7 @@ export function TiltedFrameImage({
 
       {/* Skewed rounded-corner photo container */}
       <div
-        className="relative overflow-hidden rounded-[28px] border border-[#c6fb3d]/25 bg-[#1c1b1b] shadow-2xl"
+        className="relative overflow-hidden rounded-[28px] border border-[#c6fb3d]/25 bg-[#131716] shadow-2xl"
         style={{ clipPath: clipPolygon }}
       >
         <img
@@ -170,7 +170,7 @@ export function TiltedFrameImage({
           alt={alt}
           className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
         />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#151517]/75 via-transparent to-[#c6fb3d]/10" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0b0e0d]/75 via-transparent to-[#c6fb3d]/10" />
       </div>
     </div>
   );

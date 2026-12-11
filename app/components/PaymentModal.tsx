@@ -150,8 +150,8 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#151517]/85 backdrop-blur-md">
-      <div className="relative w-full max-w-md bg-[#1c1b1b] border-2 border-[#c6fb3d]/30 rounded-[24px] shadow-2xl overflow-hidden animate-izpay-fadeIn">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0b0e0d]/85 backdrop-blur-md">
+      <div className="relative w-full max-w-md bg-[#131716] border-2 border-[#c6fb3d]/30 rounded-[24px] shadow-2xl overflow-hidden animate-izpay-fadeIn">
         {/* Header */}
         <div className="flex items-center justify-between p-6 border-b border-white/10">
           <div>
@@ -177,7 +177,7 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
             className={`relative p-5 rounded-[18px] border-2 cursor-pointer transition-all ${
               selectedAmount === REGISTRATION_AMOUNT
                 ? "border-[#c6fb3d] bg-[#c6fb3d]/10"
-                : "border-white/10 hover:border-[#c6fb3d]/40 bg-[#151517]/60"
+                : "border-white/10 hover:border-[#c6fb3d]/40 bg-[#0b0e0d]/60"
             }`}
           >
             <div className="flex items-center justify-between pr-6">
@@ -202,7 +202,7 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
             className={`relative p-5 rounded-[18px] border-2 cursor-pointer transition-all ${
               selectedAmount === COMPLETE_PROGRAM_AMOUNT
                 ? "border-[#c6fb3d] bg-[#c6fb3d]/10"
-                : "border-white/10 hover:border-[#c6fb3d]/40 bg-[#151517]/60"
+                : "border-white/10 hover:border-[#c6fb3d]/40 bg-[#0b0e0d]/60"
             }`}
           >
             <div className="flex items-center justify-between pr-6">
@@ -231,7 +231,7 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
         </div>
 
         {/* Footer */}
-        <div className="p-6 border-t border-white/10 bg-[#151517]/50">
+        <div className="p-6 border-t border-white/10 bg-[#0b0e0d]/50">
           <button
             onClick={handlePayment}
             disabled={isProcessing}

@@ -12,7 +12,7 @@ interface FooterProps {
 
 const Footer: React.FC<FooterProps> = ({ scrollToSection }) => {
   return (
-    <footer className="py-14 px-5 sm:px-8 bg-[#151517] border-t border-white/10">
+    <footer className="py-14 px-5 sm:px-8 bg-[#0b0e0d] border-t border-white/10">
       <div className="max-w-[1290px] mx-auto">
         <div className="grid md:grid-cols-4 gap-10 mb-10">
           <div>
