@@ -77,6 +77,8 @@ import ThankYouModal from "./components/ThankYouModal";
 import PaymentModal from "./components/PaymentModal";
 import PaymentSuccessModal from "./components/PaymentSuccessModal";
 import Footer from "./components/Footer";
+import Testimonial from "./components/Testimonial";
+import MobileCarousel from "./components/MobileCarousel";
 import AnimateIn from "./components/AnimateIn";
 import {
   WaveHalftoneBackdrop,
@@ -324,7 +326,7 @@ export default function TradersMarathon() {
             : "bg-transparent"
         }`}
       >
-        <div className="max-w-[1290px] mx-auto px-5 sm:px-8">
+        <div className="max-w-[1354px] mx-auto px-5 sm:px-8">
           <div className="flex justify-between items-center h-20">
             <div className="shrink-0">
               <Image
@@ -652,30 +654,41 @@ export default function TradersMarathon() {
         </div>
       </section>
 
-      {/* iZPAY Highlight Strip (matches section 1ae7e955) */}
-      <section className="bg-[#c6fb3d] py-6 px-5 sm:px-8 relative z-10">
-        <div className="max-w-[1290px] mx-auto flex flex-wrap items-center justify-center md:justify-between gap-6 text-sm uppercase tracking-[1.2px] font-medium text-[#0b0e0d]">
-          <div className="flex items-center gap-2.5">
-            <span className="w-2 h-2 rounded-full bg-[#0b0e0d]" />
-            <span>
-              Next Batch: <strong className="font-extrabold text-[#0b0e0d]">18 Jan 2027</strong>
-            </span>
-          </div>
-          <div className="flex items-center gap-2.5">
-            <span className="w-2 h-2 rounded-full bg-[#0b0e0d]" />
-            <span>
-              Program Fee: <strong className="font-extrabold text-[#0b0e0d]">₹1,00,000 + GST</strong>
-            </span>
-          </div>
-          <div className="flex items-center gap-2.5">
-            <span className="w-2 h-2 rounded-full bg-[#0b0e0d]" />
-            <span>96-Hour Offline Program</span>
-          </div>
-          <div className="flex items-center gap-2.5">
-            <span className="w-2 h-2 rounded-full bg-[#0b0e0d]" />
-            <span>Crypto • Gold</span>
-          </div>
-        </div>
+      {/* Highlight Strip: static row on md+, auto-scrolling marquee on phones */}
+      <section className="bg-[#c6fb3d] py-6 relative z-10 overflow-hidden">
+        {(() => {
+          const stripItems = [
+            <>Next Batch: <strong className="font-extrabold">18 Jan 2027</strong></>,
+            <>Program Fee: <strong className="font-extrabold">₹1,00,000 + GST</strong></>,
+            <>96-Hour Offline Program</>,
+            <>Crypto • Gold</>,
+          ];
+          return (
+            <>
+              <div className="hidden md:flex max-w-[1290px] mx-auto px-8 flex-wrap items-center justify-between gap-6 text-sm uppercase tracking-[1.2px] font-medium text-[#0b0e0d]">
+                {stripItems.map((item, i) => (
+                  <div key={i} className="flex items-center gap-2.5">
+                    <span className="w-2 h-2 rounded-full bg-[#0b0e0d]" />
+                    <span>{item}</span>
+                  </div>
+                ))}
+              </div>
+
+              <div className="md:hidden flex w-max animate-marquee text-sm uppercase tracking-[1.2px] font-medium text-[#0b0e0d]">
+                {[0, 1].map((dup) => (
+                  <div key={dup} className="flex shrink-0 items-center gap-10 pr-10" aria-hidden={dup === 1}>
+                    {stripItems.map((item, i) => (
+                      <div key={i} className="flex items-center gap-2.5 whitespace-nowrap">
+                        <span className="w-2 h-2 rounded-full bg-[#0b0e0d]" />
+                        <span>{item}</span>
+                      </div>
+                    ))}
+                  </div>
+                ))}
+              </div>
+            </>
+          );
+        })()}
       </section>
 
       {/* What is Traders Marathon (iZPAY 1f142113 2-col split + stacked icon rows) */}
@@ -1055,7 +1068,7 @@ export default function TradersMarathon() {
             </div>
           </AnimateIn>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <MobileCarousel desktopClassName="grid-cols-2 lg:grid-cols-4 gap-6" slideClassName="w-[85%]">
             {whyMarathonItems.map((item, idx) => {
               const IconComp = item.icon;
               return (
@@ -1078,7 +1091,7 @@ export default function TradersMarathon() {
                 </AnimateIn>
               );
             })}
-          </div>
+          </MobileCarousel>
         </div>
       </section>
 
@@ -1301,7 +1314,7 @@ export default function TradersMarathon() {
         <div className="max-w-[1290px] mx-auto relative z-10">
           <div className="grid lg:grid-cols-12 gap-10 items-center">
             {/* Left Column (Discord Card) */}
-            <div className="lg:col-span-6 flex justify-center">
+            <div className="lg:col-span-6 flex justify-center order-2 lg:order-1">
               <AnimateIn variant="fadeInLeft" className="w-full max-w-lg">
                 <div className="izpay-card p-8 md:p-10 w-full">
                   <div className="flex flex-col items-center mb-6">
@@ -1358,8 +1371,8 @@ export default function TradersMarathon() {
             </div>
 
             {/* Right Column (Floating Community Avatars + Copy) */}
-            <div className="lg:col-span-6 flex flex-col justify-center">
-              <AnimateIn variant="fadeInRight">
+            <div className="lg:col-span-6 flex flex-col justify-center order-1 lg:order-2">
+              <AnimateIn variant="fadeInRight" className="flex flex-col">
                 <div className="relative w-full h-72 md:h-80 mb-10">
                   <span
                     className="avatar-bubble absolute"
@@ -1562,7 +1575,7 @@ export default function TradersMarathon() {
                   </span>
                 </div>
 
-                <div className="text-center lg:text-left">
+                <div className="text-center lg:text-left order-first lg:order-none mb-8 lg:mb-0">
                   <h2 className="text-3xl md:text-4xl font-semibold text-white mb-4">
                     Join Our{" "}
                     <span className="text-[#c6fb3d]">Trading Community</span>
@@ -1660,6 +1673,9 @@ export default function TradersMarathon() {
           </AnimateIn>
         </div>
       </section>
+
+      {/* Testimonials */}
+      <Testimonial />
 
       {/* Simple Pricing (Updated: Date 18 Jan 2027, Fees: 1L + GST) */}
       {/* <section id="pricing" className="py-20 px-5 sm:px-8 bg-[#0b0e0d] relative overflow-hidden">
@@ -1975,11 +1991,14 @@ export default function TradersMarathon() {
           </AnimateIn>
 
           <div className="rounded-[24px] p-4 bg-[#131716] border border-white/10">
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 lg:auto-rows-[210px] lg:grid-flow-row-dense gap-4">
+            <MobileCarousel
+              desktopClassName="grid-cols-2 lg:grid-cols-4 lg:auto-rows-[210px] lg:grid-flow-row-dense gap-4"
+              slideClassName="w-[88%] h-64"
+            >
               {galleryData.map((item) => (
                 <GalleryItem key={item.id} {...item} />
               ))}
-            </div>
+            </MobileCarousel>
           </div>
         </div>
       </section>
