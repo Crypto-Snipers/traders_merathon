@@ -77,7 +77,7 @@ const MobileCarousel: React.FC<MobileCarouselProps> = ({
                 aria-selected={i === active}
                 onClick={() => goTo(i)}
                 className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
-                  i === active ? "w-6 bg-[#c6fb3d]" : "w-2 bg-white/25"
+                  i === active ? "w-6 bg-[#1e50d9]" : "w-2 bg-[#c5cee0]"
                 }`}
               />
             ))}

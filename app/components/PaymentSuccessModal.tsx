@@ -36,44 +36,44 @@ const PaymentSuccessModal: React.FC<PaymentSuccessModalProps> = ({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0b0e0d]/85 backdrop-blur-md animate-izpay-fadeIn">
-      <div className="relative w-full max-w-md izpay-card overflow-hidden">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0a1224]/70 backdrop-blur-md animate-izpay-fadeIn">
+      <div className="relative w-full max-w-md izpay-card card-static overflow-hidden">
         {/* Success Icon */}
         <div className="flex flex-col items-center justify-center p-8 pt-12">
           <div className="relative mb-6">
             <div className="absolute inset-0 animate-ping">
-              <div className="w-20 h-20 bg-[#c6fb3d]/30 rounded-full" />
+              <div className="w-20 h-20 bg-[#1e50d9]/30 rounded-full" />
             </div>
-            <div className="relative w-20 h-20 bg-[#c6fb3d] rounded-full flex items-center justify-center shadow-lg shadow-[#c6fb3d]/40">
-              <Check size={40} className="text-[#151517]" strokeWidth={3} />
+            <div className="relative w-20 h-20 bg-[#1e50d9] rounded-full flex items-center justify-center shadow-lg shadow-[#1e50d9]/40">
+              <Check size={40} className="text-[#fff]" strokeWidth={3} />
             </div>
           </div>
 
-          <h2 className="text-2xl font-bold text-white mb-2">
+          <h2 className="text-2xl font-bold text-[#0a1122] mb-2">
             Payment Successful!
           </h2>
-          <p className="text-white/80 text-center mb-6">
+          <p className="text-[#475067] text-center mb-6">
             Your payment has been processed successfully
           </p>
 
           {/* Payment Details */}
-          <div className="w-full bg-[#0b0e0d]/70 border border-white/10 rounded-xl p-4 space-y-2 mb-6">
+          <div className="w-full bg-[#f4f7fd] border border-[#e3e9f5] rounded-xl p-4 space-y-2 mb-6">
             <div className="flex justify-between items-center">
-              <span className="text-white/70 text-sm">Amount Paid:</span>
-              <span className="text-white font-bold text-lg">
+              <span className="text-[#667089] text-sm">Amount Paid:</span>
+              <span className="text-[#0a1122] font-bold text-lg">
                 ₹{amount.toLocaleString()}
               </span>
             </div>
             <div className="flex justify-between items-center">
-              <span className="text-white/70 text-sm">Payment ID:</span>
-              <span className="text-[#c6fb3d] font-mono text-xs">
+              <span className="text-[#667089] text-sm">Payment ID:</span>
+              <span className="text-[#1e50d9] font-mono text-xs">
                 {paymentId}
               </span>
             </div>
           </div>
 
           {autoClose && (
-            <p className="text-xs text-white/60 text-center">
+            <p className="text-xs text-[#667089] text-center">
               This will close automatically in {autoCloseDelay / 1000} seconds
             </p>
           )}
@@ -86,7 +86,7 @@ const PaymentSuccessModal: React.FC<PaymentSuccessModalProps> = ({
           </button>
         </div>
 
-        <div className="absolute top-0 left-0 w-full h-1 bg-[#c6fb3d]" />
+        <div className="absolute top-0 left-0 w-full h-1 bg-[#1e50d9]" />
       </div>
     </div>
   );

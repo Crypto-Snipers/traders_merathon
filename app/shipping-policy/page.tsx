@@ -7,23 +7,23 @@ import Footer from "@/app/components/Footer";
 
 export default function ShippingPolicy() {
     return (
-        <div className="min-h-screen bg-[#0b0e0d] text-white font-sans izpay-noise">
+        <div className="min-h-screen bg-white text-[#0a1122] font-sans izpay-noise">
             <div className="max-w-4xl mx-auto px-4 py-12 md:py-20">
                 <Link
                     href="/"
-                    className="inline-flex items-center text-[#c6fb3d] hover:text-[#c6fb3d]/80 mb-8 transition-colors"
+                    className="inline-flex items-center text-[#1e50d9] hover:text-[#1e50d9]/80 mb-8 transition-colors"
                 >
                     <ArrowLeft className="w-4 h-4 mr-2" />
                     Back to Home
                 </Link>
 
-                <h1 className="text-4xl md:text-5xl font-bold mb-8 text-white">
-                    Shipping <span className="text-[#c6fb3d]">Policy</span>
+                <h1 className="text-4xl md:text-5xl font-bold mb-8 text-[#0a1122]">
+                    Shipping <span className="tc-gradient-text">Policy</span>
                 </h1>
 
-                <div className="space-y-8 text-gray-300 leading-relaxed">
+                <div className="space-y-8 text-[#475067] leading-relaxed">
                     <section>
-                        <h2 className="text-2xl font-semibold text-white mb-4">
+                        <h2 className="text-2xl font-semibold text-[#0a1122] mb-4">
                             1. No Physical Shipping
                         </h2>
                         <p>
@@ -35,7 +35,7 @@ export default function ShippingPolicy() {
                     </section>
 
                     <section>
-                        <h2 className="text-2xl font-semibold text-white mb-4">
+                        <h2 className="text-2xl font-semibold text-[#0a1122] mb-4">
                             2. Digital Delivery Method
                         </h2>
                         <p>
@@ -46,7 +46,7 @@ export default function ShippingPolicy() {
                     </section>
 
                     <section>
-                        <h2 className="text-2xl font-semibold text-white mb-4">
+                        <h2 className="text-2xl font-semibold text-[#0a1122] mb-4">
                             3. Delivery Timeline
                         </h2>
                         <p>
@@ -58,7 +58,7 @@ export default function ShippingPolicy() {
                     </section>
 
                     <section>
-                        <h2 className="text-2xl font-semibold text-white mb-4">
+                        <h2 className="text-2xl font-semibold text-[#0a1122] mb-4">
                             4. What Is Delivered
                         </h2>
                         <p className="mb-4">
@@ -81,7 +81,7 @@ export default function ShippingPolicy() {
                     </section>
 
                     <section>
-                        <h2 className="text-2xl font-semibold text-white mb-4">
+                        <h2 className="text-2xl font-semibold text-[#0a1122] mb-4">
                             5. Shipping & Delivery Charges
                         </h2>
                         <p>
@@ -92,7 +92,7 @@ export default function ShippingPolicy() {
                     </section>
 
                     <section>
-                        <h2 className="text-2xl font-semibold text-white mb-4">
+                        <h2 className="text-2xl font-semibold text-[#0a1122] mb-4">
                             6. Non-Receipt of Delivery Email
                         </h2>
                         <p>
@@ -104,25 +104,25 @@ export default function ShippingPolicy() {
                     </section>
 
                     <section>
-                        <h2 className="text-2xl font-semibold text-white mb-4">
+                        <h2 className="text-2xl font-semibold text-[#0a1122] mb-4">
                             7. Contact Information
                         </h2>
                         <p>
                             For questions related to digital delivery or payments, please
                             contact us at:
                         </p>
-                        <div className="mt-4 p-6 izpay-card">
+                        <div className="mt-4 p-6 izpay-card card-static">
                             <p className="mb-2">
-                                <strong className="text-white">Email:</strong>{" "}
+                                <strong className="text-[#0a1122]">Email:</strong>{" "}
                                 support@tradecartel.in
                             </p>
                             <p className="mb-2">
-                                <strong className="text-white">Phone:</strong> +91 9266400402
+                                <strong className="text-[#0a1122]">Phone:</strong> +91 9266400402
                             </p>
                         </div>
                     </section>
 
-                    <p className="text-sm text-gray-500 mt-12 pt-8 border-t border-slate-800">
+                    <p className="text-sm text-[#667089] mt-12 pt-8 border-t border-[#e3e9f5]">
                         Last Updated: January 2026
                     </p>
                 </div>

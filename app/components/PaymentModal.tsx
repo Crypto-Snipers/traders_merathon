@@ -135,7 +135,7 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
           contact: "",
         },
         theme: {
-          color: "#c6fb3d",
+          color: "#1e50d9",
         },
       };
 
@@ -150,19 +150,19 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0b0e0d]/85 backdrop-blur-md">
-      <div className="relative w-full max-w-md bg-[#131716] border-2 border-[#c6fb3d]/30 rounded-[24px] shadow-2xl overflow-hidden animate-izpay-fadeIn">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0a1224]/70 backdrop-blur-md">
+      <div className="relative w-full max-w-md bg-white border-2 border-[#1e50d9]/30 rounded-[24px] shadow-2xl overflow-hidden animate-izpay-fadeIn">
         {/* Header */}
-        <div className="flex items-center justify-between p-6 border-b border-white/10">
+        <div className="flex items-center justify-between p-6 border-b border-[#e3e9f5]">
           <div>
-            <h2 className="text-xl font-bold text-white">Select Payment Plan</h2>
-            <p className="text-xs text-[#c6fb3d] font-medium mt-0.5">
+            <h2 className="text-xl font-bold text-[#0a1122]">Select Payment Plan</h2>
+            <p className="text-xs text-[#1e50d9] font-medium mt-0.5">
               Batch Starts: 18 Jan 2027 • Fees: ₹1L + GST
             </p>
           </div>
           <button
             onClick={onClose}
-            className="p-2 text-white/70 hover:text-[#151517] hover:bg-[#c6fb3d] rounded-full transition-colors"
+            className="p-2 text-[#667089] hover:text-[#fff] hover:bg-[#1e50d9] rounded-full transition-colors"
             aria-label="Close payment modal"
           >
             <X size={20} />
@@ -176,21 +176,21 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
             onClick={() => setSelectedAmount(REGISTRATION_AMOUNT)}
             className={`relative p-5 rounded-[18px] border-2 cursor-pointer transition-all ${
               selectedAmount === REGISTRATION_AMOUNT
-                ? "border-[#c6fb3d] bg-[#c6fb3d]/10"
-                : "border-white/10 hover:border-[#c6fb3d]/40 bg-[#0b0e0d]/60"
+                ? "border-[#1e50d9] bg-[#1e50d9]/10"
+                : "border-[#e3e9f5] hover:border-[#1e50d9]/40 bg-[#f4f7fd]"
             }`}
           >
             <div className="flex items-center justify-between pr-6">
               <div>
-                <h3 className="font-semibold text-white">Registration</h3>
-                <p className="text-sm text-white/70">Secure your seat now</p>
+                <h3 className="font-semibold text-[#0a1122]">Registration</h3>
+                <p className="text-sm text-[#667089]">Secure your seat now</p>
               </div>
               <div className="text-right">
-                <span className="text-xl font-bold text-[#c6fb3d]">₹5,000</span>
+                <span className="text-xl font-bold text-[#1e50d9]">₹5,000</span>
               </div>
             </div>
             {selectedAmount === REGISTRATION_AMOUNT && (
-              <div className="absolute top-3 right-3 text-[#c6fb3d]">
+              <div className="absolute top-3 right-3 text-[#1e50d9]">
                 <Check size={16} strokeWidth={3} />
               </div>
             )}
@@ -201,37 +201,37 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
             onClick={() => setSelectedAmount(COMPLETE_PROGRAM_AMOUNT)}
             className={`relative p-5 rounded-[18px] border-2 cursor-pointer transition-all ${
               selectedAmount === COMPLETE_PROGRAM_AMOUNT
-                ? "border-[#c6fb3d] bg-[#c6fb3d]/10"
-                : "border-white/10 hover:border-[#c6fb3d]/40 bg-[#0b0e0d]/60"
+                ? "border-[#1e50d9] bg-[#1e50d9]/10"
+                : "border-[#e3e9f5] hover:border-[#1e50d9]/40 bg-[#f4f7fd]"
             }`}
           >
             <div className="flex items-center justify-between pr-6">
               <div>
-                <h3 className="font-semibold text-white">Complete Program</h3>
-                <p className="text-sm text-white/70">₹1,00,000 + 18% GST</p>
+                <h3 className="font-semibold text-[#0a1122]">Complete Program</h3>
+                <p className="text-sm text-[#667089]">₹1,00,000 + 18% GST</p>
               </div>
               <div className="text-right">
-                <span className="text-xl font-bold text-[#c6fb3d]">
+                <span className="text-xl font-bold text-[#1e50d9]">
                   ₹1,18,000
                 </span>
               </div>
             </div>
             {selectedAmount === COMPLETE_PROGRAM_AMOUNT && (
-              <div className="absolute top-3 right-3 text-[#c6fb3d]">
+              <div className="absolute top-3 right-3 text-[#1e50d9]">
                 <Check size={16} strokeWidth={3} />
               </div>
             )}
           </div>
 
           {error && (
-            <div className="p-3 text-sm text-red-200 bg-red-500/10 border border-red-500/30 rounded-xl">
+            <div className="p-3 text-sm text-red-700 bg-red-500/10 border border-red-500/30 rounded-xl">
               {error}
             </div>
           )}
         </div>
 
         {/* Footer */}
-        <div className="p-6 border-t border-white/10 bg-[#0b0e0d]/50">
+        <div className="p-6 border-t border-[#e3e9f5] bg-[#f4f7fd]">
           <button
             onClick={handlePayment}
             disabled={isProcessing}
@@ -241,7 +241,7 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
               ? "Processing..."
               : `Pay ₹${selectedAmount.toLocaleString()}`}
           </button>
-          <p className="mt-3 text-xs text-center text-white/50">
+          <p className="mt-3 text-xs text-center text-[#667089]">
             Secured by Razorpay
           </p>
         </div>

@@ -7,7 +7,7 @@ import React from "react";
  */
 export function WaveHalftoneBackdrop({
   className = "",
-  color = "#c6fb3d",
+  color = "#1e50d9",
   opacity = 0.22,
 }: {
   className?: string;
@@ -68,7 +68,7 @@ export function WaveHalftoneBackdrop({
  */
 export function BannerHalftoneWave({
   className = "",
-  color = "#151517",
+  color = "#ffffff",
   opacity = 0.16,
 }: {
   className?: string;
@@ -124,7 +124,7 @@ export function BannerHalftoneWave({
 
 /**
  * Renders an angled rounded-trapezoid masked visual matching iZPAY's shape-1 / shape-img2 cutouts
- * with a tilted lime pill accent behind it.
+ * with a tilted blue pill accent behind it.
  */
 export function TiltedFrameImage({
   src,
@@ -144,10 +144,10 @@ export function TiltedFrameImage({
 
   return (
     <div className={`relative ${className}`}>
-      {/* Tilted lime pill backdrop (iZPAY home-img-big / hero accent arch) */}
+      {/* Tilted blue pill backdrop (iZPAY home-img-big / hero accent arch) */}
       <div
         aria-hidden="true"
-        className={`absolute -inset-3 rounded-[44px] bg-gradient-to-br from-[#c6fb3d]/35 via-[#c6fb3d]/10 to-transparent blur-sm transition-transform duration-500 ${
+        className={`absolute -inset-3 rounded-[44px] bg-gradient-to-br from-[#1e50d9]/35 via-[#1e50d9]/10 to-transparent blur-sm transition-transform duration-500 ${
           variant === "left" ? "-rotate-3" : "rotate-3"
         }`}
       />
@@ -155,14 +155,14 @@ export function TiltedFrameImage({
         aria-hidden="true"
         className={`absolute -bottom-4 ${
           variant === "left" ? "-right-3" : "-left-3"
-        } w-14 h-40 rounded-full bg-gradient-to-b from-[#c6fb3d] to-[#c6fb3d]/10 opacity-80 ${
+        } w-14 h-40 rounded-full bg-gradient-to-b from-[#1e50d9] to-[#1e50d9]/10 opacity-80 ${
           variant === "left" ? "-rotate-12" : "rotate-12"
         }`}
       />
 
       {/* Skewed rounded-corner photo container */}
       <div
-        className="relative overflow-hidden rounded-[28px] border border-[#c6fb3d]/25 bg-[#131716] shadow-2xl"
+        className="relative overflow-hidden rounded-[28px] border border-[#1e50d9]/25 bg-white shadow-2xl"
         style={{ clipPath: clipPolygon }}
       >
         <img
@@ -170,7 +170,7 @@ export function TiltedFrameImage({
           alt={alt}
           className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
         />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0b0e0d]/75 via-transparent to-[#c6fb3d]/10" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0a1224]/35 via-transparent to-[#1e50d9]/10" />
       </div>
     </div>
   );

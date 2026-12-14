@@ -87,22 +87,22 @@ const Testimonial: React.FC = () => {
   };
 
   const btn =
-    "size-10 rounded-lg border border-[#c6fb3d] flex items-center justify-center transition-all cursor-pointer";
+    "size-10 rounded-lg border border-[#1e50d9] flex items-center justify-center transition-all cursor-pointer";
 
   return (
-    <section className="py-16 lg:py-24 px-5 sm:px-8 bg-[#0b0e0d]">
+    <section id="feedback" className="py-16 lg:py-24 px-5 sm:px-8 bg-[#f4f7fd]">
       <div className="max-w-[1290px] mx-auto flex flex-col lg:flex-row lg:items-center gap-12 md:gap-16 lg:gap-24">
         {/* Left: heading + controls */}
         <AnimateIn variant="fadeInLeft" className="lg:w-[340px] shrink-0">
           <div className="space-y-4">
-            <p className="text-[#c6fb3d] text-sm font-medium uppercase tracking-[1px]">
+            <p className="text-[#1e50d9] text-sm font-medium uppercase tracking-[1px]">
               Real Traders
             </p>
-            <h2 className="text-[32px] md:text-[46px] font-semibold leading-[1.15] text-white">
-              What Our <span className="text-[#c6fb3d]">5x Community</span>{" "}
+            <h2 className="text-[32px] md:text-[46px] font-semibold leading-[1.15] text-[#0a1122]">
+              What Our <span className="tc-gradient-text">5x Community</span>{" "}
               Says
             </h2>
-            <p className="text-white/80 text-lg font-light">
+            <p className="text-[#475067] text-lg font-light">
               Feedback on our mentors from members of the 5x community.
             </p>
           </div>
@@ -114,8 +114,8 @@ const Testimonial: React.FC = () => {
               disabled={!canPrev}
               className={`${btn} ${
                 canPrev
-                  ? "bg-[#c6fb3d] text-[#0b0e0d] hover:brightness-110"
-                  : "text-[#c6fb3d] opacity-40 cursor-not-allowed"
+                  ? "bg-[#1e50d9] text-[#fff] hover:brightness-110"
+                  : "text-[#1e50d9] opacity-40 cursor-not-allowed"
               }`}
             >
               <ArrowLeft size={20} />
@@ -127,8 +127,8 @@ const Testimonial: React.FC = () => {
               disabled={!canNext}
               className={`${btn} ${
                 canNext
-                  ? "bg-[#c6fb3d] text-[#0b0e0d] hover:brightness-110"
-                  : "text-[#c6fb3d] opacity-40 cursor-not-allowed"
+                  ? "bg-[#1e50d9] text-[#fff] hover:brightness-110"
+                  : "text-[#1e50d9] opacity-40 cursor-not-allowed"
               }`}
             >
               <ArrowRight size={20} />
@@ -148,9 +148,9 @@ const Testimonial: React.FC = () => {
                 data-slide
                 className="snap-start shrink-0 w-full md:w-[calc(50%-12px)]"
               >
-                <div className="izpay-card h-full min-h-[460px] md:min-h-[520px] p-7 flex flex-col gap-4 border border-white/10 hover:border-[#c6fb3d]/70 transition-colors duration-300">
+                <div className="izpay-card h-full min-h-[460px] md:min-h-[520px] p-7 flex flex-col gap-4 border border-[#e3e9f5] hover:border-[#1e50d9]/70 transition-colors duration-300">
                   {t.video && (
-                    <div className={`relative w-full ${t.feedback ? "aspect-video" : "flex-1 min-h-[220px]"} rounded-xl overflow-hidden bg-black border border-white/10`}>
+                    <div className={`relative w-full ${t.feedback ? "aspect-video" : "flex-1 min-h-[220px]"} rounded-xl overflow-hidden bg-black border border-[#e3e9f5]`}>
                       {getEmbedUrl(t.video) ? (
                         <iframe
                           src={getEmbedUrl(t.video)!}
@@ -189,13 +189,13 @@ const Testimonial: React.FC = () => {
                         className="size-10 rounded-full object-cover"
                       />
                     ) : (
-                      <div className="size-10 rounded-full bg-[#c6fb3d]/20 border border-[#c6fb3d]/40 text-[#c6fb3d] flex items-center justify-center font-semibold">
+                      <div className="size-10 rounded-full bg-[#1e50d9]/20 border border-[#1e50d9]/40 text-[#1e50d9] flex items-center justify-center font-semibold">
                         {t.name.charAt(0)}
                       </div>
                     )}
                     <div>
-                      <h4 className="text-white font-medium">{t.name}</h4>
-                      <p className="text-white/70 text-sm">{t.role}</p>
+                      <h4 className="text-[#0a1122] font-medium">{t.name}</h4>
+                      <p className="text-[#667089] text-sm">{t.role}</p>
                     </div>
                   </div>
                   {t.rating !== undefined && (
@@ -206,15 +206,15 @@ const Testimonial: React.FC = () => {
                           size={16}
                           className={
                             s < t.rating!
-                              ? "text-[#c6fb3d] fill-[#c6fb3d]"
-                              : "text-white/25"
+                              ? "text-[#1e50d9] fill-[#1e50d9]"
+                              : "text-[#c5cee0]"
                           }
                         />
                       ))}
                     </div>
                   )}
                   {t.feedback && (
-                    <p className="text-white/80 text-sm leading-relaxed font-light italic">
+                    <p className="text-[#475067] text-sm leading-relaxed font-light italic">
                       {t.feedback}
                     </p>
                   )}

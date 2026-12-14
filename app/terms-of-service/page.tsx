@@ -6,23 +6,23 @@ import { ArrowLeft } from "lucide-react";
 
 export default function TermsOfService() {
   return (
-    <div className="min-h-screen bg-[#0b0e0d] text-white font-sans izpay-noise">
+    <div className="min-h-screen bg-white text-[#0a1122] font-sans izpay-noise">
       <div className="max-w-4xl mx-auto px-4 py-12 md:py-20">
         <Link
           href="/"
-          className="inline-flex items-center text-[#c6fb3d] hover:text-[#c6fb3d]/80 mb-8 transition-colors"
+          className="inline-flex items-center text-[#1e50d9] hover:text-[#1e50d9]/80 mb-8 transition-colors"
         >
           <ArrowLeft className="w-4 h-4 mr-2" />
           Back to Home
         </Link>
 
-        <h1 className="text-4xl md:text-5xl font-bold mb-8 text-white">
-          Terms of <span className="text-[#c6fb3d]">Service</span>
+        <h1 className="text-4xl md:text-5xl font-bold mb-8 text-[#0a1122]">
+          Terms of <span className="tc-gradient-text">Service</span>
         </h1>
 
-        <div className="space-y-8 text-gray-300 leading-relaxed">
+        <div className="space-y-8 text-[#475067] leading-relaxed">
           <section>
-            <h2 className="text-2xl font-semibold text-white mb-4">
+            <h2 className="text-2xl font-semibold text-[#0a1122] mb-4">
               1. Acceptance of Terms
             </h2>
             <p>
@@ -35,21 +35,21 @@ export default function TermsOfService() {
           </section>
 
           <section>
-            <h2 className="text-2xl font-semibold text-white mb-4">
+            <h2 className="text-2xl font-semibold text-[#0a1122] mb-4">
               2. Educational Services Disclaimer
             </h2>
-            <div className="p-6 izpay-card">
+            <div className="p-6 izpay-card card-static">
               <p className="mb-4">
                 The content provided by Trade Cartel is intended solely for educational and informational purposes and should not be interpreted as financial advice. Trading in financial markets carries significant risk and may not be suitable for all individuals. We strongly recommend that you evaluate your investment objectives, experience level, and risk tolerance before engaging in any trading activities.
               </p>
-              <p className="font-semibold text-white">
+              <p className="font-semibold text-[#0a1122]">
                 Please note that all fees paid are non-refundable. In the event that the full course fee is not paid, Trade Cartel reserves the right to terminate your classes without any obligation to issue a refund.
               </p>
             </div>
           </section>
 
           <section>
-            <h2 className="text-2xl font-semibold text-white mb-4">
+            <h2 className="text-2xl font-semibold text-[#0a1122] mb-4">
               3. Refund & Cancellation Policy
             </h2>
             <div className="p-6 bg-gradient-to-br from-red-500/10 to-red-500/5 border border-red-500/30 rounded-xl">
@@ -60,7 +60,7 @@ export default function TermsOfService() {
           </section>
 
           <section>
-            <h2 className="text-2xl font-semibold text-white mb-4">
+            <h2 className="text-2xl font-semibold text-[#0a1122] mb-4">
               4. Risk Disclosure
             </h2>
             <p className="mb-4">
@@ -73,7 +73,7 @@ export default function TermsOfService() {
               The impact of seasonal and geopolitical events is already factored
               into market prices.
             </p>
-            <div className="p-4 bg-red-900/20 border border-red-500/30 rounded-lg text-red-200 text-sm">
+            <div className="p-4 bg-red-50 border border-red-500/30 rounded-lg text-red-700 text-sm">
               Past performance is not indicative of future results. No
               representation is being made that any account will or is likely to
               achieve profits or losses similar to those shown.
@@ -81,7 +81,7 @@ export default function TermsOfService() {
           </section>
 
           <section>
-            <h2 className="text-2xl font-semibold text-white mb-4">
+            <h2 className="text-2xl font-semibold text-[#0a1122] mb-4">
               5. Intellectual Property
             </h2>
             <p>
@@ -93,7 +93,7 @@ export default function TermsOfService() {
           </section>
 
           <section>
-            <h2 className="text-2xl font-semibold text-white mb-4">
+            <h2 className="text-2xl font-semibold text-[#0a1122] mb-4">
               6. User Conduct
             </h2>
             <p>
@@ -105,7 +105,7 @@ export default function TermsOfService() {
           </section>
 
           <section>
-            <h2 className="text-2xl font-semibold text-white mb-4">
+            <h2 className="text-2xl font-semibold text-[#0a1122] mb-4">
               7. Limitation of Liability
             </h2>
             <p>
@@ -118,7 +118,7 @@ export default function TermsOfService() {
           </section>
 
           <section>
-            <h2 className="text-2xl font-semibold text-white mb-4">
+            <h2 className="text-2xl font-semibold text-[#0a1122] mb-4">
               8. Changes to Terms
             </h2>
             <p>
@@ -129,7 +129,7 @@ export default function TermsOfService() {
             </p>
           </section>
 
-          <p className="text-sm text-gray-500 mt-12 pt-8 border-t border-slate-800">
+          <p className="text-sm text-[#667089] mt-12 pt-8 border-t border-[#e3e9f5]">
             Last Updated: December 2025
           </p>
         </div>
