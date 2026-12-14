@@ -6,8 +6,8 @@ import AnimateIn from "./AnimateIn";
 interface TestimonialItem {
   name: string;
   role: string;
-  feedback: string;
-  rating: number;
+  feedback?: string;
+  rating?: number;
   avatar?: string;
   /** Optional video: an .mp4 path/URL (e.g. "/testimonials/ravi.mp4") or a YouTube link. */
   video?: string;
@@ -15,46 +15,44 @@ interface TestimonialItem {
   poster?: string;
 }
 
-// Converts a YouTube watch/short link to an embeddable URL, or returns null.
-const getYouTubeEmbed = (url: string): string | null => {
-  const m = url.match(
+// Converts a YouTube or Google Drive link to an embeddable URL, or returns null.
+const getEmbedUrl = (url: string): string | null => {
+  const yt = url.match(
     /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})/
   );
-  return m ? `https://www.youtube.com/embed/${m[1]}` : null;
+  if (yt) return `https://www.youtube.com/embed/${yt[1]}`;
+  const drive = url.match(/drive\.google\.com\/file\/d\/([\w-]+)/);
+  if (drive) return `https://drive.google.com/file/d/${drive[1]}/preview`;
+  return null;
 };
 
 // TODO: DEMO CONTENT. Replace these entries (names and feedback) with real 5x community feedback before launch.
 // To add a video to a card, set `video` (and optionally `poster`), e.g.
-//   video: "/testimonials/ravi.mp4"  or  video: "https://youtu.be/xxxxxxxxxxx"
+//   video: "/testimonials/ravi.mp4", "https://youtu.be/xxxxxxxxxxx" or a Google Drive file link
 const testimonials: TestimonialItem[] = [
   {
-    name: "Member name",
+    name: "Kunal",
     role: "5x community member",
-    feedback:
-      "The 96-hour offline format really worked for me. The mentors explained risk management and capital management in a way I could apply immediately. I stopped overtrading and now plan every trade before entering. The live Q&A sessions cleared a lot of my doubts.",
+    video:
+      "https://drive.google.com/file/d/1O4_frfk_UvjwPSzzaJbxLSaVEmTbKryO/view",
     rating: 5,
   },
-  {
-    name: "Member name",
+  ...(
+    [
+      ["Prince Kaushik", "1UUWWLBVQCOcObMLcGMYum_4k7IW7ZuGv"],
+      ["Ajit", "1_i0ZAiCGIGHcKBCF_gF7_hQQb9SqHeA_"],
+      ["Jatin Paliwal", "1S_Sym-rz-c0mkAGKW9NaDkwDzRZC0Xu_"],
+      ["Rawal", "1ybEdtpsCYasFmTTvLI4FMsYw6UgbWWV4"],
+      ["Astithva Aggrawal", "172oFcY2pOvtlkMjAXQa9k4n0MzLeefmq"],
+      ["Kuldeep", "1fLqs58T8ygQeX2SDH-18WlHZZS7yItFq"],
+      ["Devanand", "1cffThFQzEGDn18bDv6gBU_N22BAH8yiY"],
+    ] as const
+  ).map(([name, id]) => ({
+    name,
     role: "5x community member",
-    feedback:
-      "I came in as a beginner and was nervous about Gold and Crypto. The classes went step by step, from market structure to daily bias and trade planning. Reviewing real trades with the mentors showed me exactly where I was going wrong. Highly recommend it to new traders.",
     rating: 5,
-  },
-  {
-    name: "Member name",
-    role: "5x community member",
-    feedback:
-      "What stood out was the focus on psychology and discipline, not just strategies. I learned when to take profit and walk away instead of getting greedy. The 5x community has been a great support since the program ended.",
-    rating: 5,
-  },
-  {
-    name: "Member name",
-    role: "5x community member",
-    feedback:
-      "I had been trading for a couple of years without a proper system. This program helped me build and follow my own trading style. The volume-based and time-based strategies were very practical. The mentors are approachable and always ready to help.",
-    rating: 5,
-  },
+    video: `https://drive.google.com/file/d/${id}/view`,
+  })),
 ];
 
 const Testimonial: React.FC = () => {
@@ -150,19 +148,27 @@ const Testimonial: React.FC = () => {
                 data-slide
                 className="snap-start shrink-0 w-full md:w-[calc(50%-12px)]"
               >
-                <div className="izpay-card h-full p-7 flex flex-col gap-5 border border-white/10 hover:border-[#c6fb3d]/70 transition-colors duration-300">
+                <div className="izpay-card h-full min-h-[460px] md:min-h-[520px] p-7 flex flex-col gap-4 border border-white/10 hover:border-[#c6fb3d]/70 transition-colors duration-300">
                   {t.video && (
-                    <div className="relative w-full aspect-video rounded-xl overflow-hidden bg-black border border-white/10">
-                      {getYouTubeEmbed(t.video) ? (
+                    <div className={`relative w-full ${t.feedback ? "aspect-video" : "flex-1 min-h-[220px]"} rounded-xl overflow-hidden bg-black border border-white/10`}>
+                      {getEmbedUrl(t.video) ? (
                         <iframe
-                          src={getYouTubeEmbed(t.video)!}
+                          src={getEmbedUrl(t.video)!}
                           title={`${t.name} testimonial`}
                           loading="lazy"
-                          allow="accelerometer; encrypted-media; picture-in-picture"
+                          allow="autoplay; accelerometer; encrypted-media; picture-in-picture"
                           allowFullScreen
                           className="absolute inset-0 w-full h-full"
                         />
-                      ) : (
+                      ) : null}
+                      {getEmbedUrl(t.video)?.includes("drive.google.com") && (
+                        // Covers Drive's "open in new window" button (top-right) so it can't be seen or clicked.
+                        <div
+                          aria-hidden
+                          className="absolute top-0 right-0 w-16 h-16 bg-black z-10"
+                        />
+                      )}
+                      {getEmbedUrl(t.video) ? null : (
                         <video
                           src={t.video}
                           poster={t.poster}
@@ -192,22 +198,26 @@ const Testimonial: React.FC = () => {
                       <p className="text-white/70 text-sm">{t.role}</p>
                     </div>
                   </div>
-                  <div className="flex gap-1" aria-label={`${t.rating} out of 5 stars`}>
-                    {Array.from({ length: 5 }).map((_, s) => (
-                      <Star
-                        key={s}
-                        size={22}
-                        className={
-                          s < t.rating
-                            ? "text-[#c6fb3d] fill-[#c6fb3d]"
-                            : "text-white/25"
-                        }
-                      />
-                    ))}
-                  </div>
-                  <p className="text-white/80 font-light italic">
-                    {t.feedback}
-                  </p>
+                  {t.rating !== undefined && (
+                    <div className="flex gap-1" aria-label={`${t.rating} out of 5 stars`}>
+                      {Array.from({ length: 5 }).map((_, s) => (
+                        <Star
+                          key={s}
+                          size={16}
+                          className={
+                            s < t.rating!
+                              ? "text-[#c6fb3d] fill-[#c6fb3d]"
+                              : "text-white/25"
+                          }
+                        />
+                      ))}
+                    </div>
+                  )}
+                  {t.feedback && (
+                    <p className="text-white/80 text-sm leading-relaxed font-light italic">
+                      {t.feedback}
+                    </p>
+                  )}
                 </div>
               </div>
             ))}
