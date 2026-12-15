@@ -1,3 +1,5 @@
+import { promises as fs } from "fs";
+import path from "path";
 import { NextResponse } from "next/server";
 
 const SHEET_URL =
@@ -7,6 +9,30 @@ const OCCUPATIONS = ["Student", "Working Professional", "Business"];
 const EXPERIENCES = ["0 to 1 Year", "1 to 3 Years", "More than 3 Years"];
 
 const clean = (v: unknown) => String(v ?? "").trim().slice(0, 200);
+
+const BACKUP_FILE = path.join(process.cwd(), "registration.json");
+let writeQueue: Promise<void> = Promise.resolve();
+
+// Appends a lead to registration.json. Never throws, so a backup failure
+// (e.g. read-only filesystem on serverless hosts) can't block the registration.
+function saveBackup(lead: Record<string, string>) {
+  writeQueue = writeQueue.then(async () => {
+    try {
+      let leads: unknown[] = [];
+      try {
+        const parsed = JSON.parse(await fs.readFile(BACKUP_FILE, "utf8"));
+        if (Array.isArray(parsed)) leads = parsed;
+      } catch {
+        // missing or empty file: start fresh
+      }
+      leads.push({ ...lead, submittedAt: new Date().toISOString() });
+      await fs.writeFile(BACKUP_FILE, JSON.stringify(leads, null, 2) + "\n", "utf8");
+    } catch (err) {
+      console.error("Failed to write registration backup", err);
+    }
+  });
+  return writeQueue;
+}
 
 export async function POST(request: Request) {
   try {
@@ -31,6 +57,8 @@ export async function POST(request: Request) {
         { status: 400 },
       );
     }
+
+    await saveBackup({ name, email, phone, occupation, city, state, experience });
 
     const res = await fetch(SHEET_URL, {
       method: "POST",
