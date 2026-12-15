@@ -363,7 +363,7 @@ export default function TradersMarathon() {
                 Pricing
               </button> */}
               <button
-                onClick={() => scrollToSection("registeration")}
+                onClick={() => scrollToSection("register")}
                 className="izpay-btn-primary px-7 py-3 text-xs cursor-pointer"
               >
                 Book Your Seat
@@ -404,7 +404,7 @@ export default function TradersMarathon() {
                 Mentors
               </button>
               <button
-                onClick={() => scrollToSection("registeration")}
+                onClick={() => scrollToSection("register")}
                 className="w-full izpay-btn-primary px-6 py-3.5 text-xs mt-2"
               >
                 Book Your Seat
@@ -1693,8 +1693,8 @@ export default function TradersMarathon() {
           </div>
 
           <AnimateIn variant="fadeInUp">
-            <div id="registeration" className="izpay-card card-static p-8 md:p-12 scroll-mt-24">
-              <h3 className="text-2xl md:text-3xl font-bold mb-6 text-center text-[#0a1122]">
+            <div id="register" className="izpay-card card-static p-8 md:p-12 scroll-mt-24">
+              <h3 id="registration" className="text-2xl md:text-3xl font-bold mb-6 text-center text-[#0a1122]" >
                 Registration <span className="tc-gradient-text">Form</span>
               </h3>
               <form
