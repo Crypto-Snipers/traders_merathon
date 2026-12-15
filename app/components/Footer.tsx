@@ -98,30 +98,30 @@ const Footer: React.FC<FooterProps> = ({ scrollToSection }) => {
             <ul className="space-y-3 text-sm text-white/80 font-light">
               <li className="flex items-center gap-2.5">
                 <Phone className="w-4 h-4 text-[#3dacf6] shrink-0" />
-                +91 9266400402
+                +91 9516814034
               </li>
               <li className="flex items-center gap-2.5">
                 <Mail className="w-4 h-4 text-[#3dacf6] shrink-0" />
-                support@tradecartel.in
+                abin@elevanaconsultancy.com
               </li>
               <li className="flex items-start gap-2.5">
                 <MapPin className="w-4 h-4 text-[#3dacf6] shrink-0 mt-0.5" />
                 <span>
-                  LEVIOSA GLOBAL SOLUTIONS PRIVATE LIMITED, Tower A, 8th floor,
+                 ELEVANA CONSULTANCY PRIVATE LIMITED, Tower A, 8th floor,
                   Baharampur Naya, Sector 61, Gurugram, Ghata, Haryana 122098
                 </span>
               </li>
-              <li className="flex items-center gap-2.5">
+              {/* <li className="flex items-center gap-2.5">
                 <Clock className="w-4 h-4 text-[#3dacf6] shrink-0" />
                 Mon-Fri, 11 AM - 7 PM
-              </li>
+              </li> */}
             </ul>
           </div>
         </div>
         <div className="border-t border-white/10 pt-8">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
             <p className="text-white/60 text-sm">
-              © 2024 Trade Cartel. All rights reserved.
+              © 2024 ELEVANA CONSULTANCY. All rights reserved.
             </p>
             <div className="flex flex-wrap justify-center gap-6 text-sm text-white/65">
               <Link

@@ -363,7 +363,7 @@ export default function TradersMarathon() {
                 Pricing
               </button> */}
               <button
-                onClick={() => scrollToSection("register")}
+                onClick={() => scrollToSection("registeration")}
                 className="izpay-btn-primary px-7 py-3 text-xs cursor-pointer"
               >
                 Book Your Seat
@@ -404,7 +404,7 @@ export default function TradersMarathon() {
                 Mentors
               </button>
               <button
-                onClick={() => scrollToSection("register")}
+                onClick={() => scrollToSection("registeration")}
                 className="w-full izpay-btn-primary px-6 py-3.5 text-xs mt-2"
               >
                 Book Your Seat
@@ -612,7 +612,7 @@ export default function TradersMarathon() {
             <AnimateIn variant="fadeInUp" delay={300} immediate>
               <div className="flex flex-wrap items-center gap-5">
                 <button
-                  onClick={() => scrollToSection("register")}
+                  onClick={() => scrollToSection("registration")}
                   className="izpay-btn-primary px-8 py-4 text-sm inline-flex items-center gap-2.5 cursor-pointer"
                 >
                   Enroll Now <ArrowRight size={18} />
@@ -1615,7 +1615,7 @@ export default function TradersMarathon() {
                 </div>
                 <div className="shrink-0">
                   <button
-                    onClick={() => scrollToSection("register")}
+                    onClick={() => scrollToSection("registration")}
                     className="px-9 py-4 rounded-full bg-white text-[#1e50d9] hover:bg-[#eaf1ff] font-bold text-sm uppercase tracking-[1.5px] transition-all hover:scale-105 shadow-xl cursor-pointer inline-flex items-center gap-2.5"
                   >
                     Reserve Your Seat <ArrowRight size={18} />
@@ -1651,7 +1651,7 @@ export default function TradersMarathon() {
                 <h3 className="font-semibold text-lg text-[#1e50d9] mb-2">
                   Call Us
                 </h3>
-                <p className="text-[#0a1122] mb-1.5">+91 9266400402</p>
+                <p className="text-[#0a1122] mb-1.5">+91 9516814034</p>
                 <p className="text-sm text-[#667089] font-light">
                   Available Mon-Fri, 10 AM - 6 PM
                 </p>
@@ -1666,7 +1666,7 @@ export default function TradersMarathon() {
                 <h3 className="font-semibold text-lg text-[#1e50d9] mb-2">
                   Email Us
                 </h3>
-                <p className="text-[#0a1122] mb-1.5">support@tradecartel.in</p>
+                <p className="text-[#0a1122] mb-1.5">abin@elevanaconsultancy.com</p>
                 <p className="text-sm text-[#667089] font-light">
                   We&apos;ll respond within 24 hours
                 </p>
@@ -1682,18 +1682,18 @@ export default function TradersMarathon() {
                   Visit Us
                 </h3>
                 <p className="text-[#475067] text-sm mb-2 leading-relaxed">
-                  LEVIOSA GLOBAL SOLUTIONS PRIVATE LIMITED, Tower A, 8th floor,
+                  ELEVANA CONSULTANCY PRIVATE LIMITED, Tower A, 8th floor,
                   Baharampur Naya, Sector 61, Gurugram, Ghata, Haryana 122098
                 </p>
-                <p className="text-sm text-[#667089] font-light">
+                {/* <p className="text-sm text-[#667089] font-light">
                   11 AM - 7 PM, Mon-Fri
-                </p>
+                </p> */}
               </div>
             </AnimateIn>
           </div>
 
           <AnimateIn variant="fadeInUp">
-            <div id="register" className="izpay-card card-static p-8 md:p-12 scroll-mt-24">
+            <div id="registeration" className="izpay-card card-static p-8 md:p-12 scroll-mt-24">
               <h3 className="text-2xl md:text-3xl font-bold mb-6 text-center text-[#0a1122]">
                 Registration <span className="tc-gradient-text">Form</span>
               </h3>

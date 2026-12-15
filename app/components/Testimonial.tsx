@@ -29,31 +29,26 @@ const getEmbedUrl = (url: string): string | null => {
 // TODO: DEMO CONTENT. Replace these entries (names and feedback) with real 5x community feedback before launch.
 // To add a video to a card, set `video` (and optionally `poster`), e.g.
 //   video: "/testimonials/ravi.mp4", "https://youtu.be/xxxxxxxxxxx" or a Google Drive file link
-const testimonials: TestimonialItem[] = [
-  {
-    name: "Kunal",
-    role: "5x community member",
-    video:
-      "https://drive.google.com/file/d/1O4_frfk_UvjwPSzzaJbxLSaVEmTbKryO/view",
-    rating: 5,
-  },
-  ...(
-    [
-      ["Prince Kaushik", "1UUWWLBVQCOcObMLcGMYum_4k7IW7ZuGv"],
-      ["Ajit", "1_i0ZAiCGIGHcKBCF_gF7_hQQb9SqHeA_"],
-      ["Jatin Paliwal", "1S_Sym-rz-c0mkAGKW9NaDkwDzRZC0Xu_"],
-      ["Rawal", "1ybEdtpsCYasFmTTvLI4FMsYw6UgbWWV4"],
-      ["Astithva Aggrawal", "172oFcY2pOvtlkMjAXQa9k4n0MzLeefmq"],
-      ["Kuldeep", "1fLqs58T8ygQeX2SDH-18WlHZZS7yItFq"],
-      ["Devanand", "1cffThFQzEGDn18bDv6gBU_N22BAH8yiY"],
-    ] as const
-  ).map(([name, id]) => ({
-    name,
-    role: "5x community member",
-    rating: 5,
-    video: `https://drive.google.com/file/d/${id}/view`,
-  })),
-];
+const VIDEO_BASE =
+  "https://pub-7d2ef0e44930414e90ed682f502e22ba.r2.dev/feedback-videos/";
+
+const testimonials: TestimonialItem[] = (
+  [
+    ["Kunal", "kunal%20feedback%20.mp4"],
+    ["Prince Kaushik", "prince%20kauhsik%20feedback%20.mp4"],
+    ["Ajit", "Untitled%20Project%2019.mp4"],
+    ["Jatin Paliwal", "Untitled%20Project%2024.mp4"],
+    ["Rahul", "Untitled%20Project%2025.mp4"],
+    ["Astithva Aggrawal", "Untitled%20Project%2026.mp4"],
+    ["Kuldeep", "Untitled%20Project%2027.mp4"],
+    ["Devanand", "Untitled%20Project%2028.mp4"],
+  ] as const
+).map(([name, file]) => ({
+  name,
+  role: "5x community member",
+  rating: 5,
+  video: VIDEO_BASE + file,
+}));
 
 const Testimonial: React.FC = () => {
   const trackRef = useRef<HTMLDivElement>(null);
